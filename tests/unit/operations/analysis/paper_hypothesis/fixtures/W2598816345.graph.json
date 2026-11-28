@@ -1,0 +1,181 @@
+{
+  "nodes": [
+    {
+      "name": "plain text",
+      "page_num": 0,
+      "ignore": false,
+      "node_id": "elem_1",
+      "text": "И.А Колчин, А. Фенцель, Д.И. Муромцев, С.О. Попов, Д.С. Павлов, Н.В. Климов, А.А. Андреев, Д.С. Гарайзуев\nа Университет ИТМО, Санкт-Петербург, 197101, Российская Федерация\nb Семантический технологический институт, Университет Инсбрука, Инсбрук, 6020, Австрия\nАдрес для переписки: kolchinmax@gmail.com\nИнформация о статье\nПоступила в редакцию 11.02.15, принята к печати 24.02.15\ndoi:10.17586/2226-1494-2015-15-2-285-292\nЯзык статьи – русский\nСсылка для цитирования: Колчин М.А., Фенцель А., Муромцев Д.И., Попов С.О., Павлов Д.С., Климов Н.В., Андреев А.А., Гарайзуев Д.С. Мониторинг потребления энергии в умных сетях электроснабжения (Smart grid) на основе семантического анализа потоковых данных // Научно-технический вестник информационных технологий, механики и оптики. 2015. Том 15. № 2. С. 285–292.\nПостановка проблемы. В настоящий момент задачи повышения энергоэффективности решаются, главным образом, за счет создания более экономичных устройств и приборов, использования нетрадиционных источников энергии, применением специального дополнительного оборудования для контроля над энергопотреблением и другими технологическими способами. Все эти решения достаточно дорогостоящи и зачастую экономически трудноокупаемы. В то же время вопросы автоматизированного интегрального анализа существующих данных контрольно-измерительного оборудования изучены мало. Но именно эти данные содержат всю необходимую информацию для поиска узких мест и сбоев в работе оборудования, приводящих к росту энергопотребления.\nМетоды. Рассмотрены методы построения веб-сервисов для мониторинга текущего состояния электрической сети, используя CQELS для интеграции статических и потоковых данных интеллектуальных счетчиков. В качестве основного способа представления данных используется модель данных RDF.\nРезультаты. Предложена архитектура системы мониторинга энергопотребления на основе семантического анализа потоковых данных Smart grid. Для построения информационной модели предметной области разработана онтология, описывающая данные измерений и возможные ситуации для отслеживания системой с помощью семантических запросов. Показан пример работы системы и описание интерфейсов визуализации потоковых данных и журнала сообщений.\nПрактическая значимость. Промышленное внедрение предложенного подхода позволит добиться значимого повышения энергоэффективности за счет интегрального анализа данных умных счетчиков на существующей инфраструктуре контрольно-измерительного оборудования. Дополнительным эффектом является возможность построения гибкой системы мониторинга интеллектуальных электрических сетей и визуализации их состояний за счет применения онтологического подхода к моделированию предметной области.\nКлючевые слова: онтологии, RDF, семантический анализ потоковых данных, интеллектуальный счетчик, интеграция данных, визуализация, Smart grid.\nти. Работа выполнена при государственной финансовой поддержке ведущих университетов Российск\nзубсидия 074-U01).",
+      "node_type": "element",
+      "reading_rank": 5
+    },
+    {
+      "name": "title",
+      "page_num": 0,
+      "ignore": false,
+      "node_id": "elem_7",
+      "text": "Аннотация",
+      "node_type": "element",
+      "reading_rank": 4
+    },
+    {
+      "name": "plain text",
+      "page_num": 1,
+      "ignore": false,
+      "node_id": "elem_11",
+      "text": "Problem statement. Currently, the task of improving energy efficiency are addressed mainly through the creation of more efficient devices and appliances, the use of alternative energy sources, application of special additional equipment for power consumption control and other technological methods. All these solutions are quite expensive and often economically difficult to payback. At the same time, the issues of automated integrated analysis of existing data measuring equipment have been poorly known. But just these data contain all the necessary information for finding bottlenecks and failures in the equipment, leading to increased energy consumption.\nMethods of web services creation are considered for current state monitoring of electrical networks using CQE streaming data integration of smart meters. RDF data model is used as the main way of data representation.\nResults. The architecture of the energy monitoring system (Smart grid) based on semantic analysis of the streaming data is proposed. Ontology has been worked out, aimed at information domain model creation, which describes the measurement data and the possible situations for tracking by the system using semantic queries. An example of system operation is shown, and description of the visualization interfaces for streaming data and log of messages is given.\nPractical relevance. Industrial application of the proposed approach will give the possibility to achieve significant energy efficiency through integrated analysis of smart meters data based on existing infrastructure of test and measurement equipment. An additional effect lies in the ability to create flexible Smart grid monitoring system and visualization of their states by an ontological approach to the domain modeling.\nKeywords: ontologies, RDF, stream data semantic analysis, smart meter, data integration, visualization, Smart grid.\nAcknowledgements. This work was partially financially supported by the Government of the Russian Federation (Grant 074-U01).\n\nЭнергоэффективность к настоящему времени превратилась в актуальную и требующую незамедлительного решения проблему. Согласно отчету¹, подготовленному Всемирным банком в сотрудничестве с Центром по эффективному использованию энергии (ЦЭНЭФ), Россия может сэкономить до 45% своего полного потребления первичной энергии и уменьшить эмиссию СО₂ до 20% к 2030 г. по сравнению к уровню 1990 г. С ростом интереса к энергоэффективности растут и соответствующие рынки по автоматизации зданий, умные дома и т.п. Эти факторы ведут к появлению огромного количества данных и следующей за ними необходимости в их управлении и анализе.\nС технической стороны, так как интеграция Интернета и «физической реальности» (например, как в Интернете вещей) растет, аналитические и сенсорные системы и сервисы проявляют тенденцию к использованию моделей представления знаний с общими и широко известными структурами для улучшения интероперабельности. Эти данные могут служить основой для разработки различных новых сервисов и услуг. На данный момент эти данные, как правило, собираются, обрабатываются и анализируются вручную и по отдельности каждой компанией, в то время как автоматизация, оптимизация и обмен не только могли бы иметь место, но также имели бы огромное значение для такого большого и важного рынка, как рынок энергоэффективности. Будущее умных сетей электроснабжения (Smart grid) – в постепенном переходе от централизованной модели сети к новой децентрализованной модели с огромным количеством распределенного оборудования [1]. В этом случае потребители и предприятия будут использовать генерирующее оборудование небольшой мощности. Системы управления такими сетями будут получать доступ к данным по энергоснабжению и энергопотреблению в реальном времени посредством публичной, взаимосвязанной и взаимодействующей инфраструктуры, а затем унифицированным способом распределять электроэнергию из различных источников в предприятия и дома. В связи с этим основой Smart grid будет значительное количество интеллектуальных счетчиков (Smart meters) и сенсоров для более точного определения текущего и необходимого энергопотребления и последующего рационального перераспределения потребления и хранения энергии. Таким образом, упростится подключение новых возобновляемых источников энергии, появится возможность снижать негативное влияние пиковых нагрузок на сеть.\nВ настоящей работе описано применение семантического анализа потоковых данных для организации мониторинга энергопотребления распределенных интеллектуальных систем унифицированного сбора и анализа данных из гетерогенных источников, как статических (например, базы данных) так и динамических (например, сенсоры). Ранее данный подход был использован в таких областях, как управление инфраструктурой облачных вычислений [2], анализ социальных сетей [3, 4], мониторинг состояния окружающей среды [5–7], мониторинг движения транспорта [8], обнаружение событий в контексте умного города [9, 10] и др.\nДано описание архитектуры программной системы, приведено описание использованных верхнеуровневых онтологий, а также описана онтология интеллектуальных электрических счетчиков. Представлены примеры событий предметной области, которые система должна обнаруживать, показан пользовательский интерфейс системы.",
+      "node_type": "element",
+      "reading_rank": 14
+    },
+    {
+      "name": "title",
+      "page_num": 1,
+      "ignore": false,
+      "node_id": "elem_16",
+      "text": "Введение",
+      "node_type": "element",
+      "reading_rank": 13
+    },
+    {
+      "name": "title",
+      "page_num": 1,
+      "ignore": false,
+      "node_id": "elem_17",
+      "text": "Abstract.",
+      "node_type": "element",
+      "reading_rank": 11
+    },
+    {
+      "name": "plain text",
+      "page_num": 2,
+      "ignore": false,
+      "node_id": "elem_18",
+      "text": "Семантические веб-технологии уже доказали [11, 12], что они могут стать инструментом для решения проблем синтаксической и семантической интеграции данных в гетерогенных средах и в различных форматах. Resource Description Framework (RDF) и Ontology Web Language (OWL) обеспечивают общую модель и словарь для такого типа данных, а язык SPARQL и механизмы логического вывода позволяют динамически формировать специфическую и полностью новую информацию на основе интегрированного массива данных. Более того, технологии обработки потоковых данных RDF [13] позволяют объединять формализованные знания (онтологии) и анализ потоковых данных вместе.\nЭтот подход может быть применен и к данным так называемых интеллектуальных счетчиков, осуществляющих первичную обработку результатов измерений и передачу информации на сервер по стандартным протоколам. Это делает возможным построение системы мониторинга на существующей инфраструктуре без существенных изменений в конфигурации оборудования за счет интеграции статических и потоковых данных счетчиков, объединенных в сеть, для автоматического реагирования на аварийные ситуации и нештатные события.\nАрхитектура системы показана на рис. 1. Потоковые данные (текущие показания), поступающие от интеллектуальных счетчиков, преобразуются в модель данных RDF и образуют массив упорядоченных во времени RDF-триплов, который называется RDF-потоком. Для публикации RDF-потоков используется шина сообщений, работающая по протоколу Advanced Messaging Queuing Protocol (AMQP)¹. Каждый RDF-поток имеет уникальный идентификатор в виде Uniform Resource Identifier (URI), по которому с помощью протокола AMQP можно получать данные в режиме реального времени. Пример уникального идентификатора RDF-потока:\namqp://example.com:10000/vhost?exchangeName=exchange&routingKey=mercury230_13534128.",
+      "node_type": "element",
+      "reading_rank": 20
+    },
+    {
+      "name": "plain text",
+      "page_num": 2,
+      "ignore": false,
+      "node_id": "elem_19",
+      "text": "Статические RDF-данные, получаемые от SPARQL-точки доступа, представляют такую информацию об интеллектуальном счетчике, как тип, серийный номер, место установки, точность, дальность действия и т.д. Интеграция статических и потоковых источников RDF-данных осуществляется модулем Continuous Query Evaluation over Linked Stream (CQELS) с помощью SPARQL-подобного языка запросов. Описание системы CQELS и языка запросов к статическим и потоковым RDF-данным представлено в работе [14].\nВ системе используются две SPARQL-точки доступа для хранения информации об интеллектуальных счетчиках и хранения исторических показаний, которые позже используются для визуализации. Необходимость в наличии двух отдельных хранилищ связана с различием требований. Например, новые исторические показания добавляются в хранилище регулярно с определенной частотой, что увеличивает время доступа к данным на чтение, а данные о счетчиках меняются редко, но к ним осуществляется регулярный доступ на чтение.\nаботанное авторами веб-приложение [15] позволяет визуализировать текущие и историческ\nинтеллектуальных счетчиков в виде графиков в режиме реального времени и регистрирова",
+      "node_type": "element",
+      "reading_rank": 23
+    },
+    {
+      "name": "title",
+      "page_num": 2,
+      "ignore": false,
+      "node_id": "elem_26",
+      "text": "Архитектура системы мониторинга энергопотребления",
+      "node_type": "element",
+      "reading_rank": 19
+    },
+    {
+      "name": "plain text",
+      "page_num": 3,
+      "ignore": false,
+      "node_id": "elem_28",
+      "text": "CQELS-запросы, которые необходимы для идентификации нештатных или аварийных ситуации. Например, простейшей формой такой ситуации может быть появление данных о слишком высоких значениях напряжения, измеренного, по крайней мере, в одном из подключенных к системе мониторинга интеллектуальных счетчиков.\nРезультатом запроса является набор RDF-триплов, описывающих сообщение о нештатной или аварийной ситуации с помощью верхнеуровневых и предметных онтологий. Пример запроса и сообщения приводятся в следующих разделах.",
+      "node_type": "element",
+      "reading_rank": 28
+    },
+    {
+      "name": "plain text",
+      "page_num": 5,
+      "ignore": false,
+      "node_id": "elem_44",
+      "text": "В настоящей работе приведена архитектура и примеры работы системы мониторинга потребления энергии в умных сетях электроснабжения (Smart grid) на основе семантического анализа потоковых данных. Архитектура позволяет работать как со статическими данными о параметрах оборудования (интеллектуальных счетчиках), так и с потоковыми данными показаний. Для построения информационной модели предметной области разработана онтология, описывающая данные измерений и возможные ситуации для отслеживания системой с помощью семантических запросов. Приведены примеры семантических запросов для определения нештатных ситуаций. Наконец, показан пример работы системы и описание интерфейсов визуализации потоковых данных и журнала сообщений. Система проходила опытную эксплуатацию на предприятии «Ленполиграфмаш», где показала высокую эффективность при минимальных затратах на ее внедрение.",
+      "node_type": "element",
+      "reading_rank": 52
+    },
+    {
+      "name": "title",
+      "page_num": 5,
+      "ignore": false,
+      "node_id": "elem_51",
+      "text": "Заключение",
+      "node_type": "element",
+      "reading_rank": 51
+    },
+    {
+      "name": "plain text",
+      "page_num": 6,
+      "ignore": false,
+      "node_id": "elem_55",
+      "text": "1. Brown R.E. Impact of smart grid on distribution system design // Proc. IEEE Power and Energy Society General Meeting: Conversion and Delivery of Electrical Energy in 21th Century. Pittsburgh, USA, 2008. Art. 4596843. doi: 10.1109/PES.2008.4596843\n2. Dautov R., Paraskakis I., Stannett M. Towards a framework for monitoring cloud application platforms as sensor networks // Cluster Computing. 2014. V. 17. P. 1203–1213. doi: 10.1007/s10586-014-0389-5\n3. Barbieri D., Braga D., Ceri S., Della Valle E., Huang Y., Tresp V., Rettinger A., Wermser H. Deductive and inductive stream reasoning for semantic social media analytics // IEEE Intelligent Systems. 2010. V. 25. N 6. P. 32–41. doi: 10.1109/MIS.2010.142\n4. Celino I., Dell'Agilo D., Della Valle E., Huang Y., Lee T., Kim S., Tresp V. Towards BOTTARI: using stream reasoning to make sense of location-based micro-posts // Lecture Notes in Computer Science. 2012. V. 7117. P. 80–87. doi: 10.1007/978-3-642-25953-1_7\n5. Wetz P., Trinh T.D., Do B.L., Anjomshoa A., Kiesling E., Tjoa A.M. Towards an environmental information system for semantic stream data // Proc. 28th Conf. on Environmental Informatics – Informatics for Environmental Protection, Sustainable Development and Risk Management. Oldenburg, Germany, 2014. P. 637–644.\n6. Taylor K., Leidinger L. Ontology-driven complex event processing in heterogeneous sensor networks // Lecture Notes in Computer Science. 2011. V. 6643. P. 285–299. doi: 10.1007/978-3-642-21064-8_20\n7. Gray A., Sadler J., Kit O., Kyzirakos K., Karpaziotakis M., Calbimonte J.-P., Page K. et. al. A semantic sensor web for environmental decision support applications // Sensors. 2011. V. 11. N 9. P. 8855–8887. doi: 10.3390/s110908855\n8. Heintz F., Kvarnstrom J., Doherty P. Bridging the sense-reasoning gap: DyKnow – stream-based middleware for knowledge processing // Advanced Engineering Informatics. 2010. V. 24. N 1. P. 14–26. doi: 10.1016/j.aei.2009.08.007\n9. Banerjee S., Mukherjee D., Misra P. 'What affects me?' A smart public alert system based on stream reasoning // Proc. 7th Int. Conf. on Ubiquitous Information Management and Communication (ICUIMC 2013). Kota Kinabalu, Malaysia, 2013. Art. 22. doi: 10.1145/2448556.2448578\n10. Ruta M., Scioscia F., Di Sciascio E., Rotondi D., Piccione S. Semantic-based knowledge dissemination and extraction in smart environments // Proc. 27th Int. Conf. on Advanced Information Networking and Applications Workshops (WAINA 2013). Barcelona, Spain, 2013. P. 1289–1294. doi: 10.1109/WAINA.2013.249\n11. Tallevi-Diotallevi S., Kotoulas S., Foschini L., Lecue F., Corradi A. Real-time urban monitoring in Dublin using semantic and stream technologies // Lecture Notes in Computer Science. 2013. V. 8219. P. 178–194. doi: 10.1007/978-3-642-41338-4_12\n12. Balduini M., Della Valle E., Dell'Aglio D., Tsutsarau M., Palpanas T., Confalonieri C. Social listening of city scale events using the streaming linked data framework // Lecture Notes in Computer Science. 2013. V. 8219. P. 1–16. doi: 10.1007/978-3-642-41338-4_1\n13. Calbimonte J., Corcho O., Gray A. Enabling ontology-based access to streaming data sources // Lecture Notes in Computer Science. 2010. V. 6496. P. 96–111. doi: 10.1007/978-3-642-17746-0_7",
+      "node_type": "element",
+      "reading_rank": 61
+    }
+  ],
+  "edges": [
+    {
+      "source": "elem_7",
+      "target": "elem_1",
+      "edge_type": "section_member",
+      "member_type": "plain text"
+    },
+    {
+      "source": "elem_16",
+      "target": "elem_11",
+      "edge_type": "section_member",
+      "member_type": "plain text"
+    },
+    {
+      "source": "elem_26",
+      "target": "elem_18",
+      "edge_type": "section_member",
+      "member_type": "plain text"
+    },
+    {
+      "source": "elem_26",
+      "target": "elem_19",
+      "edge_type": "section_member",
+      "member_type": "plain text"
+    },
+    {
+      "source": "elem_26",
+      "target": "elem_28",
+      "edge_type": "section_member",
+      "member_type": "plain text"
+    },
+    {
+      "source": "elem_51",
+      "target": "elem_44",
+      "edge_type": "section_member",
+      "member_type": "plain text"
+    },
+    {
+      "source": "elem_7",
+      "target": "elem_1",
+      "edge_type": "reading_order"
+    },
+    {
+      "source": "elem_17",
+      "target": "elem_16",
+      "edge_type": "reading_order"
+    },
+    {
+      "source": "elem_16",
+      "target": "elem_11",
+      "edge_type": "reading_order"
+    },
+    {
+      "source": "elem_26",
+      "target": "elem_18",
+      "edge_type": "reading_order"
+    },
+    {
+      "source": "elem_51",
+      "target": "elem_44",
+      "edge_type": "reading_order"
+    },
+    {
+      "source": "elem_51",
+      "target": "elem_55",
+      "edge_type": "section_member",
+      "member_type": "plain text"
+    }
+  ]
+}

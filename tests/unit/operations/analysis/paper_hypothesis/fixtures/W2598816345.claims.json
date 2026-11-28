@@ -1,0 +1,40 @@
+{
+  "claims": [
+    {
+      "claim_id": "c0001",
+      "claim": "RDF и OWL обеспечивают общую модель данных.",
+      "original_text": "Resource Description Framework (RDF) и Ontology Web Language (OWL) обеспечивают общую модель и словарь для такого типа данных, а язык SPARQL и механизмы логического вывода позволяют динамически формировать специфическую и полностью новую информацию на основе интегрированного массива данных.",
+      "category": "model_architecture",
+      "value": "RDF, OWL",
+      "verifiability": "high",
+      "section_id": "s005",
+      "section_name": "Архитектура системы мониторинга энергопотребления",
+      "section_heading_raw": "Архитектура системы мониторинга энергопотребления",
+      "contradiction": false
+    },
+    {
+      "claim_id": "c0002",
+      "claim": "RDF и OWL обеспечивают словарь для интегрируемых данных.",
+      "original_text": "Resource Description Framework (RDF) и Ontology Web Language (OWL) обеспечивают общую модель и словарь для такого типа данных, а язык SPARQL и механизмы логического вывода позволяют динамически формировать специфическую и полностью новую информацию на основе интегрированного массива данных.",
+      "category": "model_architecture",
+      "value": "RDF, OWL",
+      "verifiability": "high",
+      "section_id": "s005",
+      "section_name": "Архитектура системы мониторинга энергопотребления",
+      "section_heading_raw": "Архитектура системы мониторинга энергопотребления",
+      "contradiction": false
+    },
+    {
+      "claim_id": "c0003",
+      "claim": "SPARQL и механизмы логического вывода позволяют динамически формировать новую информацию на основе интегрированного массива данных.",
+      "original_text": "Resource Description Framework (RDF) и Ontology Web Language (OWL) обеспечивают общую модель и словарь для такого типа данных, а язык SPARQL и механизмы логического вывода позволяют динамически формировать специфическую и полностью новую информацию на основе интегрированного массива данных.",
+      "category": "training_procedure",
+      "value": "SPARQL, механизмы логического вывода",
+      "verifiability": "medium",
+      "section_id": "s005",
+      "section_name": "Архитектура системы мониторинга энергопотребления",
+      "section_heading_raw": "Архитектура системы мониторинга энергопотребления",
+      "contradiction": false
+    }
+  ]
+}

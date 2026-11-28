@@ -1,0 +1,75 @@
+{
+  "publication_id": "W4416750713",
+  "provenance": "Manual reconstruction from saved paper text and claims",
+  "graph": "/home/lameus/Projects/dataset/itmo_repos/processed/W4416750713/graph.json",
+  "proposition": {
+    "claim_synthesis": {
+      "premises": [
+        {
+          "claim_id": "c0088",
+          "quote": "To analyze robustness under realistic visual variability, OSMa-Bench evaluates each scene under multiple lighting configurations."
+        },
+        {
+          "claim_id": "c0013",
+          "quote": "Dynamic lighting causes incorrect segmentation of uniform surfaces, such as floors, due to illumination differences."
+        }
+      ],
+      "idea": "Claim c0088 supplies the within-scene lighting comparison. Claim c0013 identifies the surface type and the error under dynamic illumination. Together they suggest testing whether the same floor is segmented less accurately when its illumination varies."
+    },
+    "statement": "Across lighting configurations of the same indoor scene, dynamic illumination is expected to impair segmentation of uniform surfaces such as floors.",
+    "kind": "comparative",
+    "origin": "synthesized",
+    "attribution": {
+      "relation": "paper_contribution",
+      "rationale": "The authors vary lighting within scenes to study robustness and identify illumination-dependent floor segmentation errors."
+    },
+    "research_role": "prediction",
+    "subject": "Semantic segmentation of uniform indoor surfaces",
+    "mechanism": null,
+    "expected_outcome": "Segmentation errors under dynamic illumination",
+    "comparator": null,
+    "conditions": [],
+    "operationalization": {
+      "metric": null,
+      "acceptance_criterion": null,
+      "missing_details": []
+    },
+    "source_spans": [
+      {
+        "node_id": "elem_102",
+        "field": "text",
+        "start": 0,
+        "end": 129,
+        "quote": "To analyze robustness under realistic visual variability, OSMa-Bench evaluates each scene under multiple lighting configurations.",
+        "offsets_resolved": false
+      },
+      {
+        "node_id": "elem_48",
+        "field": "text",
+        "start": 413,
+        "end": 529,
+        "quote": "Dynamic lighting causes incorrect segmentation of uniform surfaces, such as floors, due to illumination differences.",
+        "offsets_resolved": false
+      }
+    ],
+    "proposition_id": "review-p0001",
+    "claim_links": [
+      {
+        "claim_id": "c0088",
+        "source_artifact": "/home/lameus/Projects/dataset/itmo_repos/paper_analysis/W4416750713/document_claims/claims.json",
+        "node_ids": [
+          "elem_102"
+        ],
+        "relation": "context"
+      },
+      {
+        "claim_id": "c0013",
+        "source_artifact": "/home/lameus/Projects/dataset/itmo_repos/paper_analysis/W4416750713/document_claims/claims.json",
+        "node_ids": [
+          "elem_48"
+        ],
+        "relation": "context"
+      }
+    ]
+  }
+}
