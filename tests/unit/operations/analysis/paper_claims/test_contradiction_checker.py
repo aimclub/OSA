@@ -363,3 +363,59 @@ def test_warning_follows_merged_source_only_while_two_endpoints_exist():
     kept["sources"].append({"claim_id": "b"})
     assert review_annotations([kept], analysis)["representative"] == {
         "review_comments": [], "potential_inconsistency_claim_ids": []}
+
+
+def _with_page_evidence(claim, evidence):
+    from osa_tool.operations.analysis.paper_claims.models import ClaimSource
+    source = ClaimSource(claim_id=claim.claim_id, claim=claim.claim, original_text=claim.original_text,
+                         section_id="source:p3", section_name="Recovered source assertion",
+                         metadata={"pages": [3], "evidence": evidence})
+    return claim.model_copy(update={"sources": [source]})
+
+
+def test_reviewer_evidence_keeps_the_visual_observation_of_a_mixed_claim():
+    claim = _with_page_evidence(
+        make_extracted_claim("m", "Figure 2 shows accuracy rising to 0.9.", original_text="Accuracy rises (Figure 2)."),
+        [{"id": "text:p3", "kind": "verbatim_text", "text": "Accuracy rises (Figure 2).", "pages": [3]},
+         {"id": "image:p3", "kind": "image", "pages": [3], "observation": "The blue curve ends at 0.9."}])
+    evidence = ContradictionChecker.evidence(claim)
+    assert [e["id"] for e in evidence] == ["m#source0", "m#visual1"]
+    assert evidence[0]["text"] == "Accuracy rises (Figure 2)."
+    assert "The blue curve ends at 0.9." in evidence[1]["text"]
+    assert "page 3" in evidence[1]["text"] and "not a verbatim quotation" in evidence[1]["text"]
+
+
+def test_reviewer_evidence_does_not_repeat_an_observation_already_in_the_quote():
+    observation = "The blue curve ends at 0.9."
+    claim = _with_page_evidence(
+        make_extracted_claim("v", "The curve ends at 0.9.",
+                             original_text="[Visual observation, not a verbatim quotation] " + observation),
+        [{"id": "image:p3", "kind": "image", "pages": [3], "observation": observation}])
+    assert [e["id"] for e in ContradictionChecker.evidence(claim)] == ["v#source0"]
+
+
+@pytest.mark.asyncio
+async def test_failed_code_lookup_for_one_pair_does_not_stop_the_review():
+    items = claims() + [make_extracted_claim("c", "The model achieves 97 percent accuracy on validation.",
+                                             original_text="Accuracy was 97.")]
+    handler = FakeAsyncHandler([])
+    review = checker(handler)
+    pairs, coverage = review.plan(items)
+    assert len(pairs) >= 2
+    calls = []
+
+    def lookup(query):
+        calls.append(query)
+        if len(calls) == 1:
+            raise subprocess.CalledProcessError(128, ["git", "grep"])
+        return [{"evidence_id": f"code:{len(calls)}", "path": "eval.py", "line": 3, "snippet": "accuracy = 0.95"}]
+
+    review.repository_lookup = lookup
+    handler.responses = iter([json.dumps([dict(pair_id=p["pair_id"], status="compatible", issue_type="none",
+                                               finding_kind="none", finding_support="not_supported",
+                                               reason="Different runs.", evidence_ids=[]) for p in pairs])])
+    result = await review.review_pairs(pairs, coverage)
+    assert len(calls) == len(pairs)
+    assert result["coverage"]["repository_context_failures"][0]["pair_id"] == pairs[0]["pair_id"]
+    assert pairs[0]["repository_context"] == [] and pairs[1]["repository_context"]
+    assert len(result["decisions"]) == len(pairs) and result["complete_for_selected_pairs"]

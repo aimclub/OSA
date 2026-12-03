@@ -282,3 +282,12 @@ def test_explicit_code_conflict_requires_the_displayed_source_line():
     del record["code_conflict"]
     ordinary, = ClaimVerifier._parse_verification_batch(json.dumps([record]), {0}, snippets)
     assert not ordinary.get("code_conflict")
+
+
+def test_notebook_code_conflict_reports_the_cell_not_converted_text_lines():
+    record = dict(index=0, implemented=False, confidence="high", explanation="The notebook uses lr 0.1.",
+                  evidence_file="train.ipynb", code_conflict={"line_start": 5, "quote": "lr = 0.1"})
+    snippets = ["### train.ipynb\n# --- MARKDOWN CELL ---\n# Training\n\n# --- CODE CELL ---\nlr = 0.1\n"]
+    verified, = ClaimVerifier._parse_verification_batch(json.dumps([record]), {0}, snippets)
+    assert verified["code_conflict"] == dict(path="train.ipynb", notebook_cell=2, line_start=None, line_end=None,
+                                             quote="lr = 0.1")

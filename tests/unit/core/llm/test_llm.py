@@ -842,3 +842,39 @@ def test_payload_factory_without_system_message(mock_config_manager):
     assert model_settings.system_prompt in str(factory.roles[0])
     assert "User prompt" in str(factory.roles[1])
     assert payload["job_id"]
+
+
+@pytest.mark.asyncio
+async def test_async_request_with_images_uses_the_same_fallback_models(tmp_path, mock_config_manager, patch_llm_connector):
+    model_settings = mock_config_manager.get_model_settings("general")
+    model_settings.fallback_models = ["vision-fallback"]
+    handler = LangChainHandler(model_settings)
+    image = tmp_path / "page1.png"
+    image.write_bytes(b"not really a png")
+
+    class TextOnlyClient:
+        async def ainvoke(self, _messages):
+            raise RuntimeError("image input is not supported")
+
+    handler.client = TextOnlyClient()
+    assert await handler.async_request_with_images("read the page", images=[image], retry_delay=0) == "async response"
+    assert handler.last_successful_model == "vision-fallback"
+
+
+@pytest.mark.asyncio
+async def test_async_request_with_images_raises_the_last_error_when_every_model_fails(
+    tmp_path, mock_config_manager, patch_llm_connector
+):
+    model_settings = mock_config_manager.get_model_settings("general")
+    model_settings.fallback_models = []
+    handler = LangChainHandler(model_settings)
+    image = tmp_path / "page1.png"
+    image.write_bytes(b"not really a png")
+
+    class TextOnlyClient:
+        async def ainvoke(self, _messages):
+            raise RuntimeError("image input is not supported")
+
+    handler.client = TextOnlyClient()
+    with pytest.raises(RuntimeError, match="image input"):
+        await handler.async_request_with_images("read the page", images=[image], retry_delay=0)

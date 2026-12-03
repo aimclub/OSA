@@ -424,7 +424,9 @@ class PaperAnalysisOperation:
                 conflicts.append(f"{item.get('claim_id')} conflicts with paper claims {', '.join(peers)}")
             code = item.get("implementation", {}).get("code_conflict")
             if code:
-                conflicts.append(f"{item.get('claim_id')} conflicts with code at {code['path']}:{code['line_start']}")
+                where = (f"{code['path']} (notebook cell {code['notebook_cell']})" if code.get("notebook_cell")
+                         else f"{code['path']}:{code['line_start']}")
+                conflicts.append(f"{item.get('claim_id')} conflicts with code at {where}")
         return "\n".join(
             [
                 f"Repository: {result.repository_quality.get('repo_url', result.meta.source['repository']) if result.repository_quality else result.meta.source['repository']}",

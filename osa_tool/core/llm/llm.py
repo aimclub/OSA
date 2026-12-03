@@ -525,17 +525,33 @@ class LangChainHandler(ModelHandler):
         logger.error(f"All models failed. Last error: {last_error}")
         raise last_error
 
-    async def async_request_with_images(self, prompt, system_message=None, *, images):
+    async def async_request_with_images(self, prompt, system_message=None, *, images, retry_delay: float = 1):
+        """Multimodal counterpart of ``async_request`` with the same primary/fallback model order.
+
+        A configured model that rejects image input fails like any other request and the next
+        fallback model is tried; the last error is raised when every model fails.
+        """
         blocks = [{"type": "text", "text": prompt}]
         for image in images:
             encoded = base64.b64encode(Path(image).read_bytes()).decode("ascii")
             blocks.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{encoded}"}})
-        response = await self.client.ainvoke([
+        messages = [
             SystemMessage(content=system_message or self.model_settings.system_prompt),
             HumanMessage(content=blocks),
-        ])
-        self._record_successful_model(self.model_settings.model)
-        return response.content
+        ]
+        last_error = None
+        for model in self._iter_configured_models():
+            try:
+                logger.debug("Sending asynchronous multimodal LLM request with model %s", model)
+                response = await self.client.ainvoke(messages)
+                self._record_successful_model(model)
+                return response.content
+            except Exception as e:
+                last_error = e
+                logger.debug(repr(e))
+                await asyncio.sleep(retry_delay)
+        logger.error(f"All models failed for the multimodal request. Last error: {last_error}")
+        raise last_error
 
     async def async_send_and_parse(
         self,

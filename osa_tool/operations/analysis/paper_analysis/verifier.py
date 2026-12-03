@@ -316,8 +316,17 @@ class ClaimVerifier:
                 quoted = quote.splitlines()
                 if lines[start-1:start-1+len(quoted)] != quoted:
                     raise ValueError("The code conflict quote does not match the supplied file and lines")
-                item["code_conflict"] = {"path": file, "line_start": start, "line_end": start + len(quoted)-1,
-                                         "quote": quote}
+                if file.lower().endswith(".ipynb"):
+                    # Notebooks are shown as converted cell text, so its line numbers are not file lines.
+                    # Report the cell instead: N-th code/markdown cell, counted as read_ipynb_file renders them.
+                    cell = sum(1 for line in lines[:start] if re.fullmatch(r"# --- (CODE|MARKDOWN) CELL ---", line))
+                    if cell == 0:
+                        raise ValueError("The code conflict quote is outside notebook cells")
+                    item["code_conflict"] = {"path": file, "notebook_cell": cell, "line_start": None,
+                                             "line_end": None, "quote": quote}
+                else:
+                    item["code_conflict"] = {"path": file, "line_start": start, "line_end": start + len(quoted)-1,
+                                             "quote": quote}
             if type(item.get("confidence")) is not str or item["confidence"] not in ClaimVerifier._CONFIDENCE_LEVELS:
                 raise ValueError("Each verification result must include confidence: high, medium, or low")
             indices.append(item["index"])

@@ -208,7 +208,28 @@ class ContradictionChecker:
 
     @staticmethod
     def evidence(claim):
-        return [{"id": f"{claim.claim_id}#source0", "text": claim.original_text, "section_id": claim.section_id}]
+        """Source text plus visual observations that page-image extraction kept in source metadata.
+
+        ``original_text`` holds the verbatim quote (or, for purely visual claims, the observation).
+        Mixed claims also carry an image observation in ``sources[].metadata["evidence"]``; it is
+        passed as separate, explicitly labelled evidence so the reviewer does not lose it.
+        """
+        items = [{"id": f"{claim.claim_id}#source0", "text": claim.original_text, "section_id": claim.section_id}]
+        seen = {claim.original_text}
+        for source in claim.sources:
+            for record in (source.metadata or {}).get("evidence") or []:
+                if not isinstance(record, dict) or record.get("kind") != "image":
+                    continue
+                observation = str(record.get("observation") or "").strip()
+                if not observation or any(observation in text for text in seen):
+                    continue
+                seen.add(observation)
+                pages = ", ".join(str(p) for p in record.get("pages") or [])
+                items.append({"id": f"{claim.claim_id}#visual{len(items)}",
+                              "text": f"[Visual observation of page {pages or '?'} image, not a verbatim quotation] "
+                                      f"{observation}",
+                              "section_id": source.section_id})
+        return items
 
     def plan(self, claims):
         if len({c.claim_id for c in claims}) != len(claims):
@@ -290,9 +311,16 @@ class ContradictionChecker:
     async def review_pairs(self, pairs, coverage):
         """Validate a frozen candidate list with its evidence, preserving per-batch failures."""
         if self.repository_lookup is not None:
+            # Code is optional context: a failed lookup for one pair must not stop the article review.
+            lookup_failures = []
             for pair in pairs:
                 query = "\n".join(pair[side]["claim"] for side in ("left", "right"))
-                pair["repository_context"] = self.repository_lookup(query)
+                try:
+                    pair["repository_context"] = self.repository_lookup(query)
+                except Exception as exc:
+                    pair["repository_context"] = []
+                    lookup_failures.append({"pair_id": pair["pair_id"], "error": str(exc)})
+            coverage["repository_context_failures"] = lookup_failures
         result = {"candidate_pairs": pairs, "coverage": coverage, "decisions": [], "failed_batches": []}
         # Full evidence is retained. Bound payload size by splitting batches; never truncate silently.
         batches, current = [], []
