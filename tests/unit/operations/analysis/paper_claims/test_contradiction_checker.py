@@ -419,3 +419,54 @@ async def test_failed_code_lookup_for_one_pair_does_not_stop_the_review():
     assert result["coverage"]["repository_context_failures"][0]["pair_id"] == pairs[0]["pair_id"]
     assert pairs[0]["repository_context"] == [] and pairs[1]["repository_context"]
     assert len(result["decisions"]) == len(pairs) and result["complete_for_selected_pairs"]
+
+
+@pytest.mark.asyncio
+async def test_similarity_keeps_both_sides_of_a_potential_inconsistency_with_identical_text():
+    text = "The model achieves 90 percent accuracy on validation."
+    left = make_extracted_claim("a", text, original_text="Accuracy was 90 (main run).")
+    right = make_extracted_claim("b", text, original_text="Accuracy was 90 (ablation).")
+    left.potential_inconsistency_claim_ids = ["b"]
+    right.potential_inconsistency_claim_ids = ["a"]
+    ex = ClaimExtractor(FakeAsyncHandler([]), similarity_deduplication=True, show_progress=False)
+
+    async def decide(prompt, system, adapter, validate, **kwargs):
+        from osa_tool.operations.analysis.paper_claims.similarity_deduplicator import MergeReview, PairDecision
+        pairs = json.loads(prompt)["pairs"]
+        if kwargs["request_name"].startswith("Semantic merge review"):
+            return [MergeReview(pair_id=p["pair_id"], retain="either", reason="Test deletion attempt") for p in pairs]
+        return [PairDecision(pair_id=p["pair_id"], relation="duplicate") for p in pairs]
+
+    ex._deduplicator._request_validated = decide
+    kept, _ = await ex._step_3_deduplicate_claims([left, right])
+    by_id = {c.claim_id: c for c in kept}
+    assert set(by_id) == {"a", "b"}
+    assert by_id["a"].potential_inconsistency_claim_ids == ["b"]
+    assert ["a", "b"] in ex._deduplicator.audit["protected_merge_rejections"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("flagged", [False, True])
+async def test_similarity_does_not_semantically_merge_a_flagged_pair(flagged):
+    left = make_extracted_claim("a", "The model achieves 90 percent accuracy on validation.")
+    right = make_extracted_claim("b", "The model achieves 90 percent accuracy on the validation set.")
+    if flagged:
+        left.potential_inconsistency_claim_ids = ["b"]
+        right.potential_inconsistency_claim_ids = ["a"]
+    ex = ClaimExtractor(FakeAsyncHandler([]), similarity_deduplication=True, show_progress=False)
+
+    async def decide(prompt, system, adapter, validate, **kwargs):
+        from osa_tool.operations.analysis.paper_claims.similarity_deduplicator import (
+            MergeReview, PairDecision, RemovalCheck)
+        if kwargs["request_name"] == "Check retained assertion":
+            return [RemovalCheck(preserved=True, reason="Same assertion.")]
+        pairs = json.loads(prompt)["pairs"]
+        if kwargs["request_name"].startswith("Semantic merge review"):
+            return [MergeReview(pair_id=p["pair_id"], retain="either", reason="Test deletion attempt") for p in pairs]
+        return [PairDecision(pair_id=p["pair_id"], relation="duplicate") for p in pairs]
+
+    ex._deduplicator._request_validated = decide
+    kept, _ = await ex._step_3_deduplicate_claims([left, right])
+    # Unflagged, the two wordings are merged; flagged as a potential inconsistency, both sides survive.
+    assert len(kept) == (2 if flagged else 1)
+    assert bool(ex._deduplicator.audit["protected_merge_rejections"]) == flagged

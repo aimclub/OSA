@@ -153,7 +153,8 @@ async def extract_window(handler, pages, repository_lookup=None):
     units, images, paths = [], [], []
     for page in pages:
         number, text = page["page"], page["text"]
-        units.append({"id": f"text:p{number}", "text": text, "pages": [number], "start": 0, "end": len(text)})
+        if text.strip():  # a scanned page without a text layer offers only its image as a source
+            units.append({"id": f"text:p{number}", "text": text, "pages": [number], "start": 0, "end": len(text)})
         path = Path(page["image_path"])
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if page["sha256"] != digest:
@@ -173,17 +174,21 @@ async def extract_window(handler, pages, repository_lookup=None):
     claims = []
     for row in rows:
         evidence = row["evidence"]
-        quote = "\n\n".join(e["text"] for e in evidence if e["kind"] == "verbatim_text")
+        quote = "\n\n".join(e["text"] for e in evidence if e["kind"] == "verbatim_text" and e["text"].strip())
         if not quote:
-            quote = "[Visual observation, not a verbatim quotation] " + "\n".join(e["observation"] for e in evidence)
+            quote = "[Visual observation, not a verbatim quotation] " + "\n".join(
+                e["observation"] for e in evidence if e["kind"] == "image"
+            )
+        cited_pages = sorted({p for e in evidence for p in e["pages"]})
         source = ClaimSource(
             claim_id=row["claim_id"],
             claim=row["claim"],
             original_text=quote,
-            section_id=f"source:p{pages[0]['page']}",
+            # The page the claim itself cites, not the first page of the two-page window.
+            section_id=f"source:p{cited_pages[0]}",
             section_name="Recovered source assertion",
             metadata={
-                "pages": sorted({p for e in evidence for p in e["pages"]}),
+                "pages": cited_pages,
                 "source_type": row["source_type"],
                 "evidence": evidence,
             },

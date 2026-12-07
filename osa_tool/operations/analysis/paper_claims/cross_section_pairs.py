@@ -117,10 +117,11 @@ async def augment(analysis, proposals, failures, request, lookup=None):
                     p["review_question"] + "\n" + p["left"]["claim"] + "\n" + p["right"]["claim"]
                 )
             except Exception as exc:
-                if prior is None:
-                    analysis["candidate_pairs"].append(p)
-                analysis["failed_batches"].append({"pair_ids": [p["pair_id"]], "error": str(exc)})
-                continue
+                # Code is optional context, as in ContradictionChecker.review_pairs: review the pair without it.
+                p["repository_context"] = []
+                analysis["coverage"].setdefault("repository_context_failures", []).append(
+                    {"pair_id": p["pair_id"], "error": str(exc)}
+                )
         checks.append(p)
 
     async def judge(prompt, system, *args, **kw):

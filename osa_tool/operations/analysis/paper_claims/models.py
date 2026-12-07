@@ -130,10 +130,14 @@ class PairReview(StrictModel):
     evidence_ids: list[str]
 
 
-def summarize_pair_reviews(claims: list[dict[str, Any]], analysis: dict[str, Any]) -> list[PairReview]:
+def summarize_pair_reviews(claims: list[dict[str, Any]], analysis: dict[str, Any] | None) -> list[PairReview]:
+    decisions = (analysis or {}).get("decisions") or []
+    if not decisions:
+        return []
     representatives = {c["claim_id"]: c["claim_id"] for c in claims if "claim_id" in c}
     for c in claims:
-        for source in c.get("sources", []):
+        # Older claims.json files may store "sources": null.
+        for source in c.get("sources") or []:
             if isinstance(source, dict) and source.get("claim_id") and c.get("claim_id"):
                 representatives[source["claim_id"]] = c["claim_id"]
     pairs = {p["pair_id"]: p for p in analysis.get("candidate_pairs", [])}
@@ -148,7 +152,7 @@ def summarize_pair_reviews(claims: list[dict[str, Any]], analysis: dict[str, Any
                        finding_target=d.get("finding_target", "undetermined"),
                        finding_kind=d.get("finding_kind"), finding_support=d.get("finding_support"),
                        reason=d["reason"], evidence_ids=d["evidence_ids"])
-            for d in analysis.get("decisions", [])]
+            for d in decisions]
 
 
 def review_annotations(claims, analysis):

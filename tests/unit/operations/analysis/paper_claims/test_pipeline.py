@@ -379,3 +379,47 @@ async def test_extract_claims_from_sections_uses_prompt_overrides(tmp_path):
     assert result.selected_section_ids == ["s001"]
     assert handler.system_messages[0] == "custom section filter system"
     assert handler.provenance_reset_count == 1
+
+
+@pytest.mark.asyncio
+async def test_paper_assertions_report_the_configured_model_and_every_model_used(tmp_path, monkeypatch):
+    from osa_tool.operations.analysis.paper_claims import claim_coverage_recovery
+    from osa_tool.operations.analysis.paper_claims.claim_extractor import ClaimExtractor
+
+    class FallbackHandler:
+        def __init__(self):
+            self.model_settings = type("Settings", (), {"model": "A"})()
+            self.successful_models = ["stale-model"]
+            self.last_successful_model = "stale-model"
+
+        def reset_model_provenance(self):
+            self.successful_models.clear()
+            self.last_successful_model = None
+
+        def used(self, model):
+            self.model_settings.model = model  # fallback switches the configured model in place
+            self.last_successful_model = model
+            if model not in self.successful_models:
+                self.successful_models.append(model)
+
+    handler = FallbackHandler()
+
+    async def images_on_fallback(h, window, repository_lookup=None):
+        h.used("B")
+        return []
+
+    async def dedup_on_another_fallback(self, claims, selected_ids, *, source=None, model=None):
+        self.handler.used("C")
+        return ClaimExtractionResult(claims=[], deduplication=[], selected_section_ids=selected_ids,
+                                     meta=ExtractionMetadata(source=source, model=model))
+
+    monkeypatch.setattr(claim_coverage_recovery, "extract_window", images_on_fallback)
+    monkeypatch.setattr(ClaimExtractor, "process_extracted_claims", dedup_on_another_fallback)
+    pdf = tmp_path / "paper.pdf"
+    create_pdf(pdf)
+
+    result = await PaperClaimPipeline(handler).arun(pdf, PipelineOptions(extraction_profile="paper_assertions"),
+                                                    show_progress=False)
+
+    meta = result.extraction.meta
+    assert (meta.configured_model, meta.models_used, meta.model) == ("A", ["B", "C"], "C")

@@ -10,6 +10,7 @@ from typing import Any
 from osa_tool.operations.analysis.artifacts import (
     ModelProvenance,
     StageReportMetadata,
+    model_provenance,
     write_stage_report,
 )
 from osa_tool.operations.analysis.paper_claims.claim_extractor import AsyncModelHandler
@@ -130,6 +131,12 @@ class PaperClaimPipeline:
         from .models import ConvertedDocument, HeadingMeta
         from .repository_context import repository_lookup
 
+        # As in section_extractor: remember the configured model before the first request (fallbacks
+        # change model_settings.model) and record every model actually used, through deduplication.
+        reset_provenance = getattr(self.handler, "reset_model_provenance", None)
+        if callable(reset_provenance):
+            reset_provenance()
+        configured_model = getattr(getattr(self.handler, "model_settings", None), "model", None)
         lookup = repository_lookup(options.contradiction_repository) if options.contradiction_repository else None
         extractor = ClaimExtractor(self.handler, prompts=self.prompts, max_retries=options.max_retries,
                                    dedup_batch_size=options.dedup_batch_size, show_progress=show_progress,
@@ -156,9 +163,13 @@ class PaperClaimPipeline:
         converted = ConvertedDocument(source_path=path, source_hash=hashlib.sha256(path.read_bytes()).hexdigest(),
                                       chunks=[], markdown="\n\n".join(p["text"] for p in pages))
         extraction = await extractor.process_extracted_claims(
-            claims, [s.section_id for s in sections], source=str(path),
-            model=getattr(getattr(self.handler, "model_settings", None), "model", None)
+            claims, [s.section_id for s in sections], source=str(path), model=configured_model
         )
+        provenance = model_provenance(self.handler, configured=configured_model)
+        extraction.meta.configured_model = provenance.configured
+        extraction.meta.models_used = provenance.used or ([extraction.meta.model] if extraction.meta.model else [])
+        if extraction.meta.models_used:
+            extraction.meta.model = extraction.meta.models_used[-1]
         return PipelineResult(converted_document=converted, sections=sections, extraction=extraction)
 
     async def extract_from_sections(

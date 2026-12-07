@@ -151,6 +151,17 @@ class SimilarityClaimDeduplicator(ClaimDeduplicator):
         return claim.model_copy(update={"sources": [source]})
 
     @staticmethod
+    def flagged_against(left: ExtractedClaim, right: ExtractedClaim) -> bool:
+        """True when the review marked these two claims (or any of their sources) as a potential inconsistency.
+
+        Merging them would leave both sides of the flagged pair on one claim and drop the warning.
+        """
+        def ids(claim):
+            return {claim.claim_id, *(s.claim_id for s in claim.sources)}
+        return bool(ids(left) & set(right.potential_inconsistency_claim_ids)
+                    or ids(right) & set(left.potential_inconsistency_claim_ids))
+
+    @staticmethod
     def merge(left: ExtractedClaim, right: ExtractedClaim) -> ExtractedClaim:
         sources = {s.claim_id: s for s in left.sources}
         for source in right.sources:
@@ -276,6 +287,10 @@ class SimilarityClaimDeduplicator(ClaimDeduplicator):
                 self.assertion_scope(claim),
                 claim.claim_id if claim.contradicts_claim_ids else None,
             )
+            if key in grouped and self.flagged_against(grouped[key], claim):
+                # Same wording, but the review flagged the pair: keep both sides as separate claims.
+                self.audit["protected_merge_rejections"].append([grouped[key].claim_id, claim.claim_id])
+                key = (*key, claim.claim_id)
             if key in grouped:
                 self.audit["exact_merges"].append({"removed_id": claim.claim_id, "retained_id": grouped[key].claim_id})
                 grouped[key] = self.merge(grouped[key], claim)
@@ -375,6 +390,7 @@ class SimilarityClaimDeduplicator(ClaimDeduplicator):
                 continue
             if any(
                 self.incompatible(unique[a].claim, unique[b].claim) or self.scope_collision(unique[a], unique[b])
+                or self.flagged_against(unique[a], unique[b])
                 for a in groups[left]
                 for b in groups[right]
             ):
