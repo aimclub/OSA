@@ -203,3 +203,22 @@ citation does not trigger recursion. Confidence filtering runs after the recheck
 This pass can revise a positive answer in either direction of confidence and does not guarantee supporting evidence:
 only the first configured number of lines is supplied. JSON contains both answers for audit; the text report aggregates
 the final published decisions. See [the step-2 experiment](changes-002-evidence-recheck.md) for measured limitations.
+
+## Optional local claim-relevant source context
+
+```toml
+[paper_analysis.verification]
+claim_relevant_context = true
+```
+
+Disabled by default pending model-quality evaluation. Within the same selected source files, this selects
+functions/classes and line windows matching the current batch's claim terms. It makes no additional model
+requests or file reads. Complete short files stay unchanged; no useful match falls back to the original head.
+Per-file, whole-context and whole-user-message token caps prevent increasing the original input budget.
+The verification prompt and response contract stay unchanged. `source_snippet_max_lines` sets the original
+head's token budget; selected snippets can contain more shorter lines within that budget.
+
+`implementation.context_selection` records strategy, token counts and selected source ranges for the batch.
+For a cited changed file, `evidence_context.source_line_ranges` and supplied-line counts describe that claim's
+actual context. Notebook ranges refer to the reader's extracted text. Optional evidence rechecking remains
+a separate feature with its own possible requests. See [the step-5 protocol and offline audit](changes-005-relevant-context.md).

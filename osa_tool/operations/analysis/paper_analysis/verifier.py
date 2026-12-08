@@ -18,6 +18,7 @@ from osa_tool.utils.utils import read_file
 from .data_context import CsvAnalyzer
 from .evidence_context import EvidenceContext
 from .models import ClaimSelection, ClaimVerificationResult, ClaimVerificationStats
+from .relevant_context import select_snippets, tokens
 
 Progress = Callable[[str, float], None] | None
 _EMPTY_NOTEBOOK_CONTEXT = "[notebook contained no readable code or markdown cells]"
@@ -61,6 +62,7 @@ class ClaimVerifier:
         self._settings = settings or PaperVerificationSettings()
         self._prompts = prompts or PromptLoader()
         self._evidence_context = EvidenceContext(self._clone_dir, [])
+        self._source_documents: dict[str, str] = {}
 
     def verify(
         self,
@@ -75,6 +77,7 @@ class ClaimVerifier:
         self._evidence_context = EvidenceContext(
             self._clone_dir, flat_paths[: self._settings.repository_tree_max_paths]
         )
+        self._source_documents = {}
         source_total = len(claims)
         eligible, excluded_low, excluded_invalid = self._eligible_claims(claims, only_high_medium_verifiability)
         selection = ClaimSelection(
@@ -91,7 +94,7 @@ class ClaimVerifier:
         annotated = self._verify_batches(eligible, flat_paths, snippets, csv_section, on_progress)
         for claim in annotated:
             implementation = claim["implementation"]
-            implementation["evidence_context"] = self._evidence_context.describe(implementation.get("evidence_file"))
+            self._annotate_context(implementation, self._evidence_context)
 
         if self._settings.recheck_outside_context:
             self._recheck_outside_context(annotated, flat_paths, snippets, csv_section, on_progress)
@@ -201,10 +204,19 @@ class ClaimVerifier:
             for original, updated in zip(selected, revised):
                 previous = original["implementation"]
                 implementation = updated["implementation"]
-                implementation["evidence_context"] = context.describe(implementation.get("evidence_file"))
+                self._annotate_context(implementation, context)
                 implementation["initial_implementation"] = previous["initial_implementation"]
                 implementation["recheck"] = {**previous["recheck"], "status": "completed"}
                 original["implementation"] = implementation
+
+    @staticmethod
+    def _annotate_context(implementation: dict[str, Any], context: EvidenceContext) -> None:
+        selected = implementation.get("context_selection", {}).get("files", [])
+        if selected:
+            context = deepcopy(context)
+            for item in selected:
+                context.record_selected_lines(item["path"], item["source_total_lines"], item["source_line_ranges"])
+        implementation["evidence_context"] = context.describe(implementation.get("evidence_file"))
 
     def export(
         self,
@@ -297,6 +309,8 @@ class ClaimVerifier:
         for index, path in enumerate(candidates, start=1):
             try:
                 content = self._read_repo_file(path)
+                if self._settings.claim_relevant_context and content != _EMPTY_NOTEBOOK_CONTEXT:
+                    self._source_documents[path] = content
                 snippet = f"### {path}\n{self._truncate(content, self._settings.source_snippet_max_lines)}"
                 self._evidence_context.record_source(
                     path,
@@ -366,6 +380,7 @@ class ClaimVerifier:
         )
         batch_starts = list(range(0, len(indexed_claims), self._settings.batch_size))
         verification_by_index: dict[int, dict[str, Any]] = {}
+        selection_by_index: dict[int, dict[str, Any]] = {}
         for batch_number, start in enumerate(batch_starts, start=1):
             batch = indexed_claims[start : start + self._settings.batch_size]
             expected_indices = {item["index"] for item in batch}
@@ -377,6 +392,41 @@ class ClaimVerifier:
                 "Include every listed index exactly once; do not add indices from another batch. "
                 "Return the JSON array only."
             )
+            if self._settings.claim_relevant_context:
+                encoding = getattr(getattr(self._model_handler, "model_settings", None), "encoder", None)
+                encoding = encoding if isinstance(encoding, str) else "cl100k_base"
+                revised_snippets, selected = select_snippets(
+                    batch,
+                    self._source_documents,
+                    snippets,
+                    head_lines=self._settings.source_snippet_max_lines,
+                    encoding=encoding,
+                )
+                revised_context = self._verification_context(
+                    flat_paths,
+                    revised_snippets,
+                    csv_section,
+                    tree_max_paths=self._settings.repository_tree_max_paths,
+                )
+                prefix = f"## Claims\n{json.dumps(batch, ensure_ascii=False, indent=2)}\n\n"
+                revised_prompt = prefix + revised_context + prompt[len(prefix + context) :]
+                baseline_tokens = tokens(prompt, encoding)
+                if tokens(revised_prompt, encoding) <= baseline_tokens and tokens(revised_context, encoding) <= tokens(
+                    context, encoding
+                ):
+                    prompt = revised_prompt
+                else:
+                    selected = []  # Whole-message token boundaries can differ.
+                metadata = {
+                    "strategy": "claim_relevant" if selected else "head_fallback",
+                    "encoding": encoding,
+                    "baseline_user_tokens": baseline_tokens,
+                    "selected_user_tokens": tokens(prompt, encoding),
+                    "baseline_context_tokens": tokens(context, encoding),
+                    "selected_context_tokens": tokens(revised_context if selected else context, encoding),
+                    "files": selected,
+                }
+                selection_by_index.update({item["index"]: metadata for item in batch})
             self._progress(
                 on_progress,
                 f"Verifying batch {batch_number}/{len(batch_starts)}: claims {start + 1}-{start + len(batch)} of {len(claims)}.",
@@ -397,6 +447,7 @@ class ClaimVerifier:
                     "confidence": verification_by_index[index].get("confidence", "low"),
                     "evidence_file": verification_by_index[index].get("evidence_file"),
                     "explanation": verification_by_index[index].get("explanation", ""),
+                    **({"context_selection": selection_by_index[index]} if index in selection_by_index else {}),
                 },
             }
             for index, claim in enumerate(claims)

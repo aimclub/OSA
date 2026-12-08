@@ -59,6 +59,15 @@ class EvidenceContext:
             details = self._details("supplied_source", total=total, supplied=min(total, max_lines))
         self._sources[relative] = details
 
+    def record_selected_lines(self, path: str, total: int, ranges: list[list[int]]) -> None:
+        """Record exact selected source ranges without opening the file."""
+        relative = self._relative_path(path)
+        supplied = sum(end - start + 1 for start, end in ranges)
+        self._sources[relative] = {
+            **self._details("supplied_source", total=total, supplied=supplied),
+            "source_line_ranges": ranges,
+        }
+
     def record_data(self, path: str, stats: dict[str, Any], *, content: str | None = None) -> None:
         """Only a successfully rendered data summary counts as supplied data."""
         try:

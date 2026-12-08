@@ -1,0 +1,1312 @@
+{
+  "mode": "offline_input_audit_not_model_quality_evaluation",
+  "papers": 29,
+  "claims": 1215,
+  "head_batches": 35,
+  "relevant_batches": 35,
+  "new_model_requests": 0,
+  "all_files_and_reads_identical": true,
+  "all_system_prompts_identical": true,
+  "all_claims_and_contracts_identical": true,
+  "all_user_token_caps_passed": true,
+  "all_context_token_caps_passed": true,
+  "head_user_tokens": 297593,
+  "relevant_user_tokens": 295884,
+  "input_token_reduction_pct": 0.5742742604832762,
+  "changed_batches": 23,
+  "changed_papers": 20,
+  "development_pairs": 6,
+  "planned_development_requests": 12,
+  "precision": null,
+  "recall": null,
+  "f1": null,
+  "input_manifest_sha256": "1517039a1673a8405c5fc14b0b963a680e20155b1658cdee00617804ff9cb525",
+  "reference_csv_sha256": "28dc71072aeb60c40d12e86a6219e916af6689f56b1959d9be7bab037e1650d8",
+  "verified_dataset_artifacts": 553,
+  "verified_snapshot_files": 514,
+  "plan_sha256": "b3490000c3d40a17c22e160929d13150e1a9efc0736e349e215b5ebb312c2389",
+  "source_sha256": {
+    "osa_tool/operations/analysis/paper_analysis/verifier.py": "cac317f7d7f89157d805d8cfe9ec2bf9490192f235ff47fc20271a39d0c3340e",
+    "osa_tool/operations/analysis/paper_analysis/relevant_context.py": "cf39f26fee25a60383f3e687ea5daaa0c02dc3114cbc10710650978db44b7674",
+    "osa_tool/operations/analysis/paper_analysis/evidence_context.py": "ba0ca4262039d12d7369f4ea843b218cfcfddfa3991c5f8837fc0111e1226569",
+    "osa_tool/config/settings.py": "f6ffccd2f10a508a3b8a13a0f51f622148e5c715899efbd75528ecb3a576b51d",
+    "osa_tool/config/prompts/paper_analysis.toml": "9a2268be8d53f18e1c6b0791db4308c9261bbc6456903e19dc4530fc98a32b89",
+    "osa_tool/core/llm/llm.py": "f259a433cdcaa9e3b4042b2772935a510e21f960e8a1e0a62ed82869de2a85d7",
+    "osa_tool/core/llm/connectors.py": "391002e17b8f4e5d2762ff10fe06f6bb5ac05cf0c00d8c4bee3654aa348ef8a6",
+    "evaluation/paper_analysis/evaluate_relevant_context.py": "42fa4f4a1e532c6d9401ac902c9827a53ea632684f289daf73ffbb10530be74f",
+    "evaluation/paper_analysis/evaluate_prompt_grounding.py": "c5a43a328df7664e315e3e7fe0aa66d3a464befe66cfc312a418c01305a6efb8",
+    "evaluation/paper_analysis/evaluate_evidence_recheck.py": "eddf6fe60f2aac723fae39810c2f61c571308e5eaba017fc0b454c612dbe7de5"
+  },
+  "development_units": [
+    {
+      "paper_id": "SQpnEfv9WH",
+      "batch_number": 1
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": 1
+    },
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": 2
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": 1
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": 1
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "batch_number": 1
+    }
+  ],
+  "batches": [
+    {
+      "paper_id": "1BuWv9poWz",
+      "batch_number": 1,
+      "claims": 33,
+      "head_user_tokens": 9536,
+      "relevant_user_tokens": 9534,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 9536,
+        "selected_user_tokens": 9534,
+        "baseline_context_tokens": 6971,
+        "selected_context_tokens": 6969,
+        "files": [
+          {
+            "path": "methods.py",
+            "source_total_lines": 880,
+            "source_line_ranges": [
+              [
+                451,
+                500
+              ],
+              [
+                706,
+                880
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "5a79AqFr0c",
+      "batch_number": 1,
+      "claims": 30,
+      "head_user_tokens": 13651,
+      "relevant_user_tokens": 13628,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 13651,
+        "selected_user_tokens": 13628,
+        "baseline_context_tokens": 11284,
+        "selected_context_tokens": 11261,
+        "files": [
+          {
+            "path": "app.py",
+            "source_total_lines": 348,
+            "source_line_ranges": [
+              [
+                46,
+                60
+              ],
+              [
+                121,
+                220
+              ],
+              [
+                271,
+                348
+              ]
+            ]
+          },
+          {
+            "path": "models/attention.py",
+            "source_total_lines": 478,
+            "source_line_ranges": [
+              [
+                121,
+                280
+              ],
+              [
+                417,
+                478
+              ]
+            ]
+          },
+          {
+            "path": "models/controlnet.py",
+            "source_total_lines": 605,
+            "source_line_ranges": [
+              [
+                31,
+                280
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": 1,
+      "claims": 50,
+      "head_user_tokens": 10894,
+      "relevant_user_tokens": 10831,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 10894,
+        "selected_user_tokens": 10831,
+        "baseline_context_tokens": 7501,
+        "selected_context_tokens": 7438,
+        "files": [
+          {
+            "path": "clipfolder/model.py",
+            "source_total_lines": 483,
+            "source_line_ranges": [
+              [
+                171,
+                220
+              ],
+              [
+                281,
+                483
+              ]
+            ]
+          },
+          {
+            "path": "imagenet_typographical_attack.ipynb",
+            "source_total_lines": 1271,
+            "source_line_ranges": [
+              [
+                61,
+                100
+              ],
+              [
+                211,
+                280
+              ],
+              [
+                511,
+                580
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": 2,
+      "claims": 14,
+      "head_user_tokens": 8719,
+      "relevant_user_tokens": 8655,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 8719,
+        "selected_user_tokens": 8655,
+        "baseline_context_tokens": 7501,
+        "selected_context_tokens": 7437,
+        "files": [
+          {
+            "path": "clipfolder/model.py",
+            "source_total_lines": 483,
+            "source_line_ranges": [
+              [
+                58,
+                100
+              ],
+              [
+                171,
+                220
+              ],
+              [
+                236,
+                237
+              ],
+              [
+                271,
+                430
+              ]
+            ]
+          },
+          {
+            "path": "imagenet_typographical_attack.ipynb",
+            "source_total_lines": 1271,
+            "source_line_ranges": [
+              [
+                91,
+                160
+              ],
+              [
+                511,
+                580
+              ],
+              [
+                841,
+                880
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "6vF0ZJGor4",
+      "batch_number": 1,
+      "claims": 38,
+      "head_user_tokens": 6710,
+      "relevant_user_tokens": 6699,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 6710,
+        "selected_user_tokens": 6699,
+        "baseline_context_tokens": 3708,
+        "selected_context_tokens": 3697,
+        "files": [
+          {
+            "path": "ImplicitSLIM.ipynb",
+            "source_total_lines": 533,
+            "source_line_ranges": [
+              [
+                1,
+                40
+              ],
+              [
+                151,
+                190
+              ],
+              [
+                301,
+                340
+              ],
+              [
+                421,
+                460
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "7JfKCZQPxJ",
+      "batch_number": 1,
+      "claims": 50,
+      "head_user_tokens": 5122,
+      "relevant_user_tokens": 5122,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 5122,
+        "selected_user_tokens": 5122,
+        "baseline_context_tokens": 1656,
+        "selected_context_tokens": 1656,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "7JfKCZQPxJ",
+      "batch_number": 2,
+      "claims": 1,
+      "head_user_tokens": 1794,
+      "relevant_user_tokens": 1794,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 1794,
+        "selected_user_tokens": 1794,
+        "baseline_context_tokens": 1656,
+        "selected_context_tokens": 1656,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "92vMaHotTM",
+      "batch_number": 1,
+      "claims": 38,
+      "head_user_tokens": 6462,
+      "relevant_user_tokens": 6462,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 6462,
+        "selected_user_tokens": 6462,
+        "baseline_context_tokens": 3722,
+        "selected_context_tokens": 3722,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "9OMvtboTJg",
+      "batch_number": 1,
+      "claims": 50,
+      "head_user_tokens": 5054,
+      "relevant_user_tokens": 5054,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 5054,
+        "selected_user_tokens": 5054,
+        "baseline_context_tokens": 1182,
+        "selected_context_tokens": 1182,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "CEkIyshNbC",
+      "batch_number": 1,
+      "claims": 30,
+      "head_user_tokens": 12363,
+      "relevant_user_tokens": 12326,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 12363,
+        "selected_user_tokens": 12326,
+        "baseline_context_tokens": 10164,
+        "selected_context_tokens": 10127,
+        "files": [
+          {
+            "path": "main.py",
+            "source_total_lines": 270,
+            "source_line_ranges": [
+              [
+                1,
+                70
+              ],
+              [
+                91,
+                270
+              ]
+            ]
+          },
+          {
+            "path": "test.py",
+            "source_total_lines": 427,
+            "source_line_ranges": [
+              [
+                171,
+                310
+              ],
+              [
+                361,
+                400
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "HiTg16qhxp",
+      "batch_number": 1,
+      "claims": 32,
+      "head_user_tokens": 8478,
+      "relevant_user_tokens": 8464,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 8478,
+        "selected_user_tokens": 8464,
+        "baseline_context_tokens": 5802,
+        "selected_context_tokens": 5788,
+        "files": [
+          {
+            "path": "main.py",
+            "source_total_lines": 278,
+            "source_line_ranges": [
+              [
+                22,
+                258
+              ],
+              [
+                271,
+                278
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "INqLJwqUmc",
+      "batch_number": 1,
+      "claims": 18,
+      "head_user_tokens": 6868,
+      "relevant_user_tokens": 6868,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 6868,
+        "selected_user_tokens": 6868,
+        "baseline_context_tokens": 5388,
+        "selected_context_tokens": 5388,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": 1,
+      "claims": 47,
+      "head_user_tokens": 11011,
+      "relevant_user_tokens": 10966,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 11011,
+        "selected_user_tokens": 10966,
+        "baseline_context_tokens": 7398,
+        "selected_context_tokens": 7353,
+        "files": [
+          {
+            "path": "llama.py",
+            "source_total_lines": 343,
+            "source_line_ranges": [
+              [
+                27,
+                160
+              ],
+              [
+                181,
+                220
+              ],
+              [
+                241,
+                310
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "QHROe7Mfcb",
+      "batch_number": 1,
+      "claims": 47,
+      "head_user_tokens": 14133,
+      "relevant_user_tokens": 14118,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 14133,
+        "selected_user_tokens": 14118,
+        "baseline_context_tokens": 10351,
+        "selected_context_tokens": 10336,
+        "files": [
+          {
+            "path": "base_HPO.py",
+            "source_total_lines": 470,
+            "source_line_ranges": [
+              [
+                181,
+                280
+              ],
+              [
+                301,
+                370
+              ],
+              [
+                398,
+                470
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "RemfXx7ebP",
+      "batch_number": 1,
+      "claims": 50,
+      "head_user_tokens": 5856,
+      "relevant_user_tokens": 5856,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 5856,
+        "selected_user_tokens": 5856,
+        "baseline_context_tokens": 2010,
+        "selected_context_tokens": 2010,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "RemfXx7ebP",
+      "batch_number": 2,
+      "claims": 48,
+      "head_user_tokens": 5349,
+      "relevant_user_tokens": 5349,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 5349,
+        "selected_user_tokens": 5349,
+        "baseline_context_tokens": 2010,
+        "selected_context_tokens": 2010,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "batch_number": 1,
+      "claims": 35,
+      "head_user_tokens": 12686,
+      "relevant_user_tokens": 12627,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 12686,
+        "selected_user_tokens": 12627,
+        "baseline_context_tokens": 9840,
+        "selected_context_tokens": 9781,
+        "files": [
+          {
+            "path": "train_jrdb.py",
+            "source_total_lines": 290,
+            "source_line_ranges": [
+              [
+                1,
+                49
+              ],
+              [
+                51,
+                61
+              ],
+              [
+                91,
+                290
+              ]
+            ]
+          },
+          {
+            "path": "train_jta.py",
+            "source_total_lines": 290,
+            "source_line_ranges": [
+              [
+                1,
+                49
+              ],
+              [
+                51,
+                61
+              ],
+              [
+                91,
+                290
+              ]
+            ]
+          },
+          {
+            "path": "model_jta.py",
+            "source_total_lines": 319,
+            "source_line_ranges": [
+              [
+                1,
+                44
+              ],
+              [
+                121,
+                319
+              ]
+            ]
+          },
+          {
+            "path": "model_jrdb.py",
+            "source_total_lines": 281,
+            "source_line_ranges": [
+              [
+                1,
+                79
+              ],
+              [
+                81,
+                93
+              ],
+              [
+                121,
+                281
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "SUUrkC3STJ",
+      "batch_number": 1,
+      "claims": 31,
+      "head_user_tokens": 15228,
+      "relevant_user_tokens": 15067,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 15228,
+        "selected_user_tokens": 15067,
+        "baseline_context_tokens": 12903,
+        "selected_context_tokens": 12742,
+        "files": [
+          {
+            "path": "dataset_hetero.py",
+            "source_total_lines": 430,
+            "source_line_ranges": [
+              [
+                1,
+                160
+              ],
+              [
+                180,
+                220
+              ],
+              [
+                301,
+                353
+              ]
+            ]
+          },
+          {
+            "path": "data_utils_hetero.py",
+            "source_total_lines": 256,
+            "source_line_ranges": [
+              [
+                1,
+                160
+              ],
+              [
+                174,
+                256
+              ]
+            ]
+          },
+          {
+            "path": "data.py",
+            "source_total_lines": 312,
+            "source_line_ranges": [
+              [
+                1,
+                166
+              ],
+              [
+                233,
+                312
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "VVgGbB9TNV",
+      "batch_number": 1,
+      "claims": 42,
+      "head_user_tokens": 9743,
+      "relevant_user_tokens": 9673,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 9743,
+        "selected_user_tokens": 9673,
+        "baseline_context_tokens": 6543,
+        "selected_context_tokens": 6473,
+        "files": [
+          {
+            "path": "PromptAttack.py",
+            "source_total_lines": 344,
+            "source_line_ranges": [
+              [
+                1,
+                190
+              ],
+              [
+                271,
+                310
+              ]
+            ]
+          },
+          {
+            "path": "Demo.ipynb",
+            "source_total_lines": 556,
+            "source_line_ranges": [
+              [
+                1,
+                70
+              ],
+              [
+                121,
+                280
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "X0CxfByJog",
+      "batch_number": 1,
+      "claims": 27,
+      "head_user_tokens": 12187,
+      "relevant_user_tokens": 12069,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 12187,
+        "selected_user_tokens": 12069,
+        "baseline_context_tokens": 9865,
+        "selected_context_tokens": 9747,
+        "files": [
+          {
+            "path": "models/efficientnet.py",
+            "source_total_lines": 286,
+            "source_line_ranges": [
+              [
+                1,
+                40
+              ],
+              [
+                91,
+                265
+              ]
+            ]
+          },
+          {
+            "path": "ufc_generation/ufc_cifar.py",
+            "source_total_lines": 261,
+            "source_line_ranges": [
+              [
+                1,
+                160
+              ],
+              [
+                181,
+                261
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "X1U74IwuxG",
+      "batch_number": 1,
+      "claims": 34,
+      "head_user_tokens": 12378,
+      "relevant_user_tokens": 12092,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 12378,
+        "selected_user_tokens": 12092,
+        "baseline_context_tokens": 9647,
+        "selected_context_tokens": 9361,
+        "files": [
+          {
+            "path": "data_utils.py",
+            "source_total_lines": 285,
+            "source_line_ranges": [
+              [
+                1,
+                239
+              ]
+            ]
+          },
+          {
+            "path": "glue_delora.py",
+            "source_total_lines": 299,
+            "source_line_ranges": [
+              [
+                1,
+                220
+              ]
+            ]
+          },
+          {
+            "path": "peft/src/peft/peft_model.py",
+            "source_total_lines": 985,
+            "source_line_ranges": [
+              [
+                31,
+                70
+              ],
+              [
+                181,
+                233
+              ],
+              [
+                306,
+                310
+              ],
+              [
+                328,
+                503
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": 1,
+      "claims": 50,
+      "head_user_tokens": 10788,
+      "relevant_user_tokens": 10743,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 10788,
+        "selected_user_tokens": 10743,
+        "baseline_context_tokens": 7095,
+        "selected_context_tokens": 7050,
+        "files": [
+          {
+            "path": "detector.py",
+            "source_total_lines": 261,
+            "source_line_ranges": [
+              [
+                1,
+                247
+              ]
+            ]
+          },
+          {
+            "path": "watermark_model.py",
+            "source_total_lines": 413,
+            "source_line_ranges": [
+              [
+                47,
+                132
+              ],
+              [
+                214,
+                221
+              ],
+              [
+                271,
+                400
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": 2,
+      "claims": 6,
+      "head_user_tokens": 7540,
+      "relevant_user_tokens": 7388,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 7540,
+        "selected_user_tokens": 7388,
+        "baseline_context_tokens": 7095,
+        "selected_context_tokens": 6943,
+        "files": [
+          {
+            "path": "detector.py",
+            "source_total_lines": 261,
+            "source_line_ranges": [
+              [
+                1,
+                106
+              ],
+              [
+                117,
+                250
+              ]
+            ]
+          },
+          {
+            "path": "watermark_model.py",
+            "source_total_lines": 413,
+            "source_line_ranges": [
+              [
+                181,
+                221
+              ],
+              [
+                241,
+                413
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "jkpGIxSsUD",
+      "batch_number": 1,
+      "claims": 31,
+      "head_user_tokens": 7557,
+      "relevant_user_tokens": 7538,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 7557,
+        "selected_user_tokens": 7538,
+        "baseline_context_tokens": 5375,
+        "selected_context_tokens": 5356,
+        "files": [
+          {
+            "path": "train_pytorch.py",
+            "source_total_lines": 602,
+            "source_line_ranges": [
+              [
+                31,
+                222
+              ],
+              [
+                241,
+                280
+              ],
+              [
+                601,
+                602
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "jsvvPVVzwf",
+      "batch_number": 1,
+      "claims": 17,
+      "head_user_tokens": 2462,
+      "relevant_user_tokens": 2365,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 2462,
+        "selected_user_tokens": 2365,
+        "baseline_context_tokens": 1128,
+        "selected_context_tokens": 1031,
+        "files": [
+          {
+            "path": "what_makes_a_good_prune.ipynb",
+            "source_total_lines": 703,
+            "source_line_ranges": [
+              [
+                1,
+                40
+              ],
+              [
+                511,
+                550
+              ],
+              [
+                601,
+                670
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": 1,
+      "claims": 44,
+      "head_user_tokens": 7748,
+      "relevant_user_tokens": 7672,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 7748,
+        "selected_user_tokens": 7672,
+        "baseline_context_tokens": 4388,
+        "selected_context_tokens": 4312,
+        "files": [
+          {
+            "path": "runners/train_runner.py",
+            "source_total_lines": 681,
+            "source_line_ranges": [
+              [
+                1,
+                190
+              ],
+              [
+                467,
+                523
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "kjVgyR3RFr",
+      "batch_number": 1,
+      "claims": 23,
+      "head_user_tokens": 2780,
+      "relevant_user_tokens": 2780,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 2780,
+        "selected_user_tokens": 2780,
+        "baseline_context_tokens": 1005,
+        "selected_context_tokens": 1005,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "obYVdcMMIT",
+      "batch_number": 1,
+      "claims": 50,
+      "head_user_tokens": 6860,
+      "relevant_user_tokens": 6860,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 6860,
+        "selected_user_tokens": 6860,
+        "baseline_context_tokens": 3030,
+        "selected_context_tokens": 3030,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "obYVdcMMIT",
+      "batch_number": 2,
+      "claims": 19,
+      "head_user_tokens": 4274,
+      "relevant_user_tokens": 4274,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 4274,
+        "selected_user_tokens": 4274,
+        "baseline_context_tokens": 3030,
+        "selected_context_tokens": 3030,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "qCyhvr0GG8",
+      "batch_number": 1,
+      "claims": 50,
+      "head_user_tokens": 8680,
+      "relevant_user_tokens": 8632,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 8680,
+        "selected_user_tokens": 8632,
+        "baseline_context_tokens": 4995,
+        "selected_context_tokens": 4947,
+        "files": [
+          {
+            "path": "vonet/transformer_decoder.py",
+            "source_total_lines": 282,
+            "source_line_ranges": [
+              [
+                1,
+                40
+              ],
+              [
+                58,
+                282
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "qCyhvr0GG8",
+      "batch_number": 2,
+      "claims": 38,
+      "head_user_tokens": 7638,
+      "relevant_user_tokens": 7590,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 7638,
+        "selected_user_tokens": 7590,
+        "baseline_context_tokens": 4995,
+        "selected_context_tokens": 4947,
+        "files": [
+          {
+            "path": "vonet/transformer_decoder.py",
+            "source_total_lines": 282,
+            "source_line_ranges": [
+              [
+                1,
+                40
+              ],
+              [
+                58,
+                282
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "rObkvzJxTG",
+      "batch_number": 1,
+      "claims": 38,
+      "head_user_tokens": 11440,
+      "relevant_user_tokens": 11355,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 11440,
+        "selected_user_tokens": 11355,
+        "baseline_context_tokens": 8446,
+        "selected_context_tokens": 8361,
+        "files": [
+          {
+            "path": "dataloader.py",
+            "source_total_lines": 324,
+            "source_line_ranges": [
+              [
+                56,
+                130
+              ],
+              [
+                181,
+                324
+              ]
+            ]
+          },
+          {
+            "path": "models/cav_mae.py",
+            "source_total_lines": 423,
+            "source_line_ranges": [
+              [
+                119,
+                423
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "paper_id": "rxlF2Zv8x0",
+      "batch_number": 1,
+      "claims": 32,
+      "head_user_tokens": 7795,
+      "relevant_user_tokens": 7795,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 7795,
+        "selected_user_tokens": 7795,
+        "baseline_context_tokens": 5592,
+        "selected_context_tokens": 5592,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "uH0FGECSEI",
+      "batch_number": 1,
+      "claims": 41,
+      "head_user_tokens": 6150,
+      "relevant_user_tokens": 6150,
+      "context_changed": false,
+      "context_selection": {
+        "strategy": "head_fallback",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 6150,
+        "selected_user_tokens": 6150,
+        "baseline_context_tokens": 3083,
+        "selected_context_tokens": 3083,
+        "files": []
+      }
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "batch_number": 1,
+      "claims": 31,
+      "head_user_tokens": 11659,
+      "relevant_user_tokens": 11488,
+      "context_changed": true,
+      "context_selection": {
+        "strategy": "claim_relevant",
+        "encoding": "cl100k_base",
+        "baseline_user_tokens": 11659,
+        "selected_user_tokens": 11488,
+        "baseline_context_tokens": 9074,
+        "selected_context_tokens": 8903,
+        "files": [
+          {
+            "path": "train.py",
+            "source_total_lines": 354,
+            "source_line_ranges": [
+              [
+                151,
+                354
+              ]
+            ]
+          },
+          {
+            "path": "models.py",
+            "source_total_lines": 369,
+            "source_line_ranges": [
+              [
+                1,
+                100
+              ],
+              [
+                142,
+                280
+              ],
+              [
+                327,
+                328
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

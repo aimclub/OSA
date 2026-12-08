@@ -159,6 +159,7 @@ class PaperVerificationSettings(BaseModel):
     source_snippet_max_lines: PositiveInt = 250
     repository_tree_max_paths: PositiveInt = 300
     csv_file_limit: PositiveInt = 5
+    claim_relevant_context: bool = False
     recheck_outside_context: bool = False
     recheck_max_batches: int = Field(default=1, ge=0, le=50)
     recheck_file_limit: int = Field(default=6, ge=1, le=50)

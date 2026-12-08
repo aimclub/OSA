@@ -69,6 +69,7 @@ candidate_file_limit = 6
 source_snippet_max_lines = 250
 repository_tree_max_paths = 300
 csv_file_limit = 5
+claim_relevant_context = false
 recheck_outside_context = false
 recheck_max_batches = 1
 recheck_file_limit = 6
