@@ -1,0 +1,460 @@
+{
+  "mode": "fresh_paired_prompt_only_selected_batches",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "planned_claims": 178,
+  "paired_complete_claims": 178,
+  "planned_pairs": 6,
+  "completed_pairs": 6,
+  "attempted_requests": 12,
+  "unit_statuses": [
+    {
+      "paper_id": "CEkIyshNbC",
+      "batch_number": 1,
+      "claims": 30,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "kjVgyR3RFr",
+      "batch_number": 1,
+      "claims": 23,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "X0CxfByJog",
+      "batch_number": 1,
+      "claims": 27,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "9OMvtboTJg",
+      "batch_number": 1,
+      "claims": 50,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "batch_number": 1,
+      "claims": 31,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "jsvvPVVzwf",
+      "batch_number": 1,
+      "claims": 17,
+      "control": "completed",
+      "candidate": "completed"
+    }
+  ],
+  "paired_metrics": {
+    "control": {
+      "claims": 178,
+      "confusion_matrix": {
+        "TP": 48,
+        "FP": 12,
+        "TN": 72,
+        "FN": 46
+      },
+      "accuracy": 0.6741573033707865,
+      "precision": 0.8,
+      "recall": 0.5106382978723404,
+      "f1": 0.6233766233766234
+    },
+    "candidate": {
+      "claims": 178,
+      "confusion_matrix": {
+        "TP": 35,
+        "FN": 59,
+        "TN": 81,
+        "FP": 3
+      },
+      "accuracy": 0.651685393258427,
+      "precision": 0.9210526315789473,
+      "recall": 0.3723404255319149,
+      "f1": 0.5303030303030303
+    }
+  },
+  "changed_false_positives_fixed": 9,
+  "new_false_positives": 0,
+  "false_negatives_fixed": 0,
+  "new_false_negatives": 13,
+  "date_utc": "2026-12-08T17:49:57.058218+00:00",
+  "parent_commit": "528b166e97f1854347a85e4ceee98352847836c0",
+  "acceptance_gates": {
+    "all_six_pairs_complete": true,
+    "precision_improves": true,
+    "f1_does_not_decline": false,
+    "recall_declines_at_most_one_percentage_point": false
+  },
+  "accepted_as_default": false,
+  "production_prompt_changed": false,
+  "decision": "Reject as general default replacement; retain frozen experimental prompt and evaluation.",
+  "tests_passed": 165,
+  "verdicts_changed": 22,
+  "verdicts_unchanged": 156,
+  "known_usage": {
+    "input_tokens": 103762,
+    "output_tokens": 26623,
+    "total_tokens": 130385
+  },
+  "reported_cost_usd": 0,
+  "responses_without_cost": 0,
+  "raw_responses_strictly_json_parseable": 12,
+  "all_356_implementations_have_original_four_keys": true,
+  "quota_before": {
+    "free_model_daily_requests": {
+      "used": 37,
+      "limit": 50,
+      "remaining": 13
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0"
+    }
+  },
+  "quota_after": {
+    "free_model_daily_requests": {
+      "used": 46,
+      "limit": 50,
+      "remaining": 4
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0"
+    }
+  },
+  "source_sha256_at_execution": {
+    "osa_tool/operations/analysis/paper_analysis/verifier.py": "93af6e27ceafca46d94861440927be566f6c042f4a1690c58ee4e2c15df46e95",
+    "osa_tool/operations/analysis/paper_analysis/evidence_context.py": "d4a7aca97facf441273d50de081eb03856751ba883337bec090ac13ad1adce90",
+    "osa_tool/config/settings.py": "45c38b5bd7c3b57f386640d12ac3a804abf2a5374385aec53f5dd520098e4313",
+    "osa_tool/core/llm/llm.py": "f259a433cdcaa9e3b4042b2772935a510e21f960e8a1e0a62ed82869de2a85d7",
+    "osa_tool/config/prompts/paper_analysis.toml": "e1c896e9457f5600925d382327671e3fd5173b2b310ea44c62816edca85cd794",
+    "osa_tool/core/llm/connectors.py": "391002e17b8f4e5d2762ff10fe06f6bb5ac05cf0c00d8c4bee3654aa348ef8a6",
+    "evaluation/paper_analysis/evaluate_prompt_grounding.py": "c5a43a328df7664e315e3e7fe0aa66d3a464befe66cfc312a418c01305a6efb8",
+    "evaluation/paper_analysis/evaluate_evidence_recheck.py": "eddf6fe60f2aac723fae39810c2f61c571308e5eaba017fc0b454c612dbe7de5"
+  },
+  "prompt_files_sha256": {
+    "/Users/timur/Documents/ChatGPT/OSA доработки/evaluation/paper_analysis/prompts/verify_baseline_528b166.toml": "e1c896e9457f5600925d382327671e3fd5173b2b310ea44c62816edca85cd794",
+    "/Users/timur/Documents/ChatGPT/OSA доработки/evaluation/paper_analysis/prompts/verify_grounded_v1.toml": "2c098f249086c07c80c19ee5b31a6ff076c9da7db61b005f435ca820d213d36e"
+  },
+  "input_manifest_sha256": "1517039a1673a8405c5fc14b0b963a680e20155b1658cdee00617804ff9cb525",
+  "reference_csv_sha256": "28dc71072aeb60c40d12e86a6219e916af6689f56b1959d9be7bab037e1650d8",
+  "protocol_document_sha256": "83275087687ab0e575c2e0b3e809c49941edfda1b39b0f8cc9e214f2e33470a7",
+  "selected_papers": [
+    {
+      "paper_id": "CEkIyshNbC",
+      "batch_number": 1,
+      "claims": 30,
+      "claim_ids": [
+        "C001",
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007",
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012",
+        "C013",
+        "C014",
+        "C015",
+        "C016",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C024",
+        "C025",
+        "C026",
+        "C027",
+        "C028",
+        "C029",
+        "C030"
+      ]
+    },
+    {
+      "paper_id": "kjVgyR3RFr",
+      "batch_number": 1,
+      "claims": 23,
+      "claim_ids": [
+        "C001",
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007",
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012",
+        "C013",
+        "C014",
+        "C015",
+        "C016",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C021",
+        "C022",
+        "C023"
+      ]
+    },
+    {
+      "paper_id": "X0CxfByJog",
+      "batch_number": 1,
+      "claims": 27,
+      "claim_ids": [
+        "C001",
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007",
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012",
+        "C013",
+        "C014",
+        "C015",
+        "C016",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C024",
+        "C025",
+        "C026",
+        "C027"
+      ]
+    },
+    {
+      "paper_id": "9OMvtboTJg",
+      "batch_number": 1,
+      "claims": 50,
+      "claim_ids": [
+        "C001",
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007",
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012",
+        "C013",
+        "C014",
+        "C015",
+        "C016",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C024",
+        "C025",
+        "C026",
+        "C027",
+        "C028",
+        "C029",
+        "C030",
+        "C031",
+        "C032",
+        "C033",
+        "C034",
+        "C035",
+        "C036",
+        "C037",
+        "C038",
+        "C039",
+        "C040",
+        "C041",
+        "C042",
+        "C043",
+        "C044",
+        "C045",
+        "C046",
+        "C047",
+        "C048",
+        "C049",
+        "C050"
+      ]
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "batch_number": 1,
+      "claims": 31,
+      "claim_ids": [
+        "C001",
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007",
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012",
+        "C013",
+        "C014",
+        "C015",
+        "C016",
+        "C017",
+        "C018",
+        "C019",
+        "C020",
+        "C021",
+        "C022",
+        "C023",
+        "C024",
+        "C025",
+        "C026",
+        "C027",
+        "C028",
+        "C029",
+        "C030",
+        "C031"
+      ]
+    },
+    {
+      "paper_id": "jsvvPVVzwf",
+      "batch_number": 1,
+      "claims": 17,
+      "claim_ids": [
+        "C001",
+        "C002",
+        "C003",
+        "C004",
+        "C005",
+        "C006",
+        "C007",
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012",
+        "C013",
+        "C014",
+        "C015",
+        "C016",
+        "C017"
+      ]
+    }
+  ],
+  "artifacts_sha256": {
+    "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/plan.json": "3aeb03071b7e1662e538e73e24b8d5d78bd97c13d0dd10871f7cd02fafdf41c3",
+    "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/summary.json": "ee844fc3d463ac2845daed07d6d6d972b51329d33dc1e68843110dc1979933a5",
+    "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/predictions.csv": "9f16a6b565573e092c1cd942ef297f2eee86786987a864bffc25b67072b6a2bb",
+    "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/protocol_frozen.md": "83275087687ab0e575c2e0b3e809c49941edfda1b39b0f8cc9e214f2e33470a7",
+    "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/control.system.txt": "b96f8859550a2457c719e8765e24459b4afadb8912662a04def8366087721f97",
+    "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/candidate.system.txt": "34fcff28180729c9c24a5ff5752eb14d1928aebeeaa2c382f277080cbbec030e"
+  },
+  "response_usage_audit": [
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/9OMvtboTJg-candidate/call.response.json",
+      "sha256": "15e8e0ff1d9cefb1a34449f04c38eca432f871d369831ad77bb317b59004ff55",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/9OMvtboTJg-control/call.response.json",
+      "sha256": "da15a4041bd4a3154b236cb89c396d93045d616aa7d7866c5fdc6282aa171010",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/CEkIyshNbC-candidate/call.response.json",
+      "sha256": "8d4ad84d535ee0f2a6be6e0d226ca8df6476c6c64a73bfa4383fe813d950238b",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/CEkIyshNbC-control/call.response.json",
+      "sha256": "0d1986689c00476d36c1ef2310b169f74894b5e60f5225ad1701c10f00085b23",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/X0CxfByJog-candidate/call.response.json",
+      "sha256": "e0d9a23ea57a36ef49ada3ef925e81d6ef865e3cd90f715e829d847b05675637",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/X0CxfByJog-control/call.response.json",
+      "sha256": "5322103b738e3f2a2910cb6c47aafb51c4d61dfe9b4515bb1a7435be4523148e",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/jsvvPVVzwf-candidate/call.response.json",
+      "sha256": "397f6d12368cebbbc74b2a4d3728440edbee73ab8ddd413b19984e7820ddf96e",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/jsvvPVVzwf-control/call.response.json",
+      "sha256": "c353ef528a44bf15f213d40fc1670ff3e177bccc1ee7b12085080811040dc6ff",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/kjVgyR3RFr-candidate/call.response.json",
+      "sha256": "276d770634449c0b9cc429c64e1b08a922cbf6795bf3cc45c118a55278ff3314",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/kjVgyR3RFr-control/call.response.json",
+      "sha256": "55fcc4f0e5dbeb6463241785e103c3c3cca0e0b55347b3710656391b7d73ea05",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/x3jRzVAltZ-candidate/call.response.json",
+      "sha256": "cc2e56e8e06ed29a601d635bb105ac864754d7fe3e37155f0c24c9bdb980f14d",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    },
+    {
+      "path": "evaluation/paper_analysis/runs/grounded-prompt-2026-12-08/requests/x3jRzVAltZ-control/call.response.json",
+      "sha256": "e2830e412ca785f911aef8683d31280aa42d425818a5e19ca031fcc33e949af0",
+      "cost_usd": 0,
+      "finish_reason": "stop"
+    }
+  ],
+  "limitations": [
+    "178-claim development subset only, not a new whole-dataset metric or independent external test.",
+    "Both arms are fresh; earlier 1215-claim historical and conditional results are not directly comparable.",
+    "Reference static LLM-assisted judgments are fixed and were not relabeled.",
+    "Provider routing and model serving may vary despite identical model ID, seed and decoding settings.",
+    "Metrics measure boolean verdicts; explanations were not exhaustively audited."
+  ]
+}
