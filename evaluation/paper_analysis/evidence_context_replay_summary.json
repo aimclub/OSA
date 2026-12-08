@@ -1,0 +1,262 @@
+{
+  "mode": "offline_archived_response_replay_not_new_model_evaluation",
+  "papers": 29,
+  "claims": 1215,
+  "replayed_batches": 35,
+  "new_model_requests": 0,
+  "verified_snapshot_files": 514,
+  "all_prompts_identical": true,
+  "all_input_claims_identical": true,
+  "all_original_model_fields_identical": true,
+  "all_population_statistics_identical": true,
+  "confusion_matrix": {
+    "TP": 522,
+    "TN": 394,
+    "FN": 190,
+    "FP": 109
+  },
+  "accuracy": 0.7539094650205761,
+  "precision": 0.8272583201267829,
+  "recall": 0.7331460674157303,
+  "f1": 0.7773641102010425,
+  "evidence_context_counts": {
+    "supplied_source": 641,
+    "outside_context": 243,
+    "not_provided": 331
+  },
+  "positive_evidence_context_counts": {
+    "supplied_source": 445,
+    "outside_context": 186
+  },
+  "positive_context_by_class": {
+    "outside_context": {
+      "TP": 144,
+      "FP": 42
+    },
+    "supplied_source": {
+      "TP": 378,
+      "FP": 67
+    }
+  },
+  "cited_source_snippets_truncated": 249,
+  "input_manifest_sha256": "1517039a1673a8405c5fc14b0b963a680e20155b1658cdee00617804ff9cb525",
+  "reference_csv_sha256": "28dc71072aeb60c40d12e86a6219e916af6689f56b1959d9be7bab037e1650d8",
+  "source_files_sha256": {
+    "osa_tool/operations/analysis/paper_analysis/verifier.py": "242f286a4324258eca577032698fd089e0d4f8b16c99fe1d361d7dece3fd8630",
+    "osa_tool/operations/analysis/paper_analysis/evidence_context.py": "d4a7aca97facf441273d50de081eb03856751ba883337bec090ac13ad1adce90",
+    "osa_tool/config/prompts/paper_analysis.toml": "e1c896e9457f5600925d382327671e3fd5173b2b310ea44c62816edca85cd794",
+    "osa_tool/operations/analysis/paper_analysis/pipeline.py": "affca50dce914c03591a46a64036adea1e16a1c28940ce004eb91face90b2672",
+    "evaluation/paper_analysis/replay_evidence_context.py": "2a4a27732f4cc2fb6e7f160a4145560a3c615dcc4ba0aec2f600625433ea38f8"
+  },
+  "papers_audit": [
+    {
+      "paper_id": "1BuWv9poWz",
+      "claims": 33,
+      "replayed_request_sha256": [
+        "c89b602ab0d4aa27db93848e1ca9c9186d0722b7aed2bcc28fde4ce09d9a9eb2"
+      ]
+    },
+    {
+      "paper_id": "5a79AqFr0c",
+      "claims": 30,
+      "replayed_request_sha256": [
+        "549e1fab4c86236d34113b7926ff9689fa53b6892774a463f03b0aabad6d58e8"
+      ]
+    },
+    {
+      "paper_id": "5iENGLEJKG",
+      "claims": 64,
+      "replayed_request_sha256": [
+        "e3a6110656eb03a96d37470046879d87ac37175c9e5bbe24cb7bd38bb01f5724",
+        "5a522639638c86c715fb867215bd8e718675d862570792281d5cda8293b07163"
+      ]
+    },
+    {
+      "paper_id": "6vF0ZJGor4",
+      "claims": 38,
+      "replayed_request_sha256": [
+        "f52e1cc50e64567452c4c6cfdcc9243b3633872e6b5ee9434179488115a9b8cf"
+      ]
+    },
+    {
+      "paper_id": "7JfKCZQPxJ",
+      "claims": 51,
+      "replayed_request_sha256": [
+        "65b46fbf8b243f2d44435f3f6e242a76225f1dd85c939458b8aa6cab2a60b5e1",
+        "570563b77833da6fd5d79d0fe01ea5639b433bd88938b441c6045369fa7d15bb"
+      ]
+    },
+    {
+      "paper_id": "92vMaHotTM",
+      "claims": 38,
+      "replayed_request_sha256": [
+        "b1b4c9616c132dcb363bb2bee27426f101c10af9ced81cef71d3f691f2e3e0c0"
+      ]
+    },
+    {
+      "paper_id": "9OMvtboTJg",
+      "claims": 50,
+      "replayed_request_sha256": [
+        "82ccb197669f122d622713f2f475a99e97c16273d19c8c477a8403152de5a61e"
+      ]
+    },
+    {
+      "paper_id": "CEkIyshNbC",
+      "claims": 30,
+      "replayed_request_sha256": [
+        "1116c76186acf18a30647bdc4a34e28d19c11ab2e849ed8cd4cb6e6f3ee8a31a"
+      ]
+    },
+    {
+      "paper_id": "HiTg16qhxp",
+      "claims": 32,
+      "replayed_request_sha256": [
+        "c3ce4a0fd6bdd9f1b73a08f73bad1f747087406c5ae723ee95f09ea2be1c7164"
+      ]
+    },
+    {
+      "paper_id": "INqLJwqUmc",
+      "claims": 18,
+      "replayed_request_sha256": [
+        "86804e76f45fa0e9851f7a32857cbe0aa258dde73102f8934b06039e16797c7f"
+      ]
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "claims": 47,
+      "replayed_request_sha256": [
+        "05880a31f9a13f9ed7a691eddb84bdc6dfa11e92e5422cf8e30952603efaad10"
+      ]
+    },
+    {
+      "paper_id": "QHROe7Mfcb",
+      "claims": 47,
+      "replayed_request_sha256": [
+        "6876cefcb3fd03bfaf5a89e4290058ce6cd8b4d4157171469ecb8ed40750bc19"
+      ]
+    },
+    {
+      "paper_id": "RemfXx7ebP",
+      "claims": 98,
+      "replayed_request_sha256": [
+        "a1140181064fff7d073666d41630c677b51b7020a9d08d5d477b4af0de2c5d5d",
+        "23d073692d7850230cf4c25acc9ccaf80679aeee4e0fa060f2bfa3745a01fd81"
+      ]
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "claims": 35,
+      "replayed_request_sha256": [
+        "1d58ba6e76dd9e14449c58db888d266a2e7de80e9bb8a352ee8d6e3f730c68cc"
+      ]
+    },
+    {
+      "paper_id": "SUUrkC3STJ",
+      "claims": 31,
+      "replayed_request_sha256": [
+        "e144d29eb2a430ac327f39b8a8e57c8f937ff50aa6fddaa48a1d50e64cbc052b"
+      ]
+    },
+    {
+      "paper_id": "VVgGbB9TNV",
+      "claims": 42,
+      "replayed_request_sha256": [
+        "5d40385237dff5d985d86bf65ddb2846867166b805ff73a1365d4552a4177422"
+      ]
+    },
+    {
+      "paper_id": "X0CxfByJog",
+      "claims": 27,
+      "replayed_request_sha256": [
+        "0fef4cdc44de6fc2458c3636673a89239ac133fc6fb858633d1e4e066891a82c"
+      ]
+    },
+    {
+      "paper_id": "X1U74IwuxG",
+      "claims": 34,
+      "replayed_request_sha256": [
+        "aa2c0fa56b43bd8f256fd27404e150e67bf323a5876df64eb85eab268eddecf6"
+      ]
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "claims": 56,
+      "replayed_request_sha256": [
+        "b8fc5b3bf9ad6075e0f5f5e90abc56d0c7c8485c6767f50f9e39288748b89056",
+        "326f2c806258d783cf4fd99216df2e9f4a9ed9c0e2275a87fe11cd0845e890f9"
+      ]
+    },
+    {
+      "paper_id": "jkpGIxSsUD",
+      "claims": 31,
+      "replayed_request_sha256": [
+        "045db99d1e7ff10b861a870182102bb6e9a119687ca54571dfc98a431496f083"
+      ]
+    },
+    {
+      "paper_id": "jsvvPVVzwf",
+      "claims": 17,
+      "replayed_request_sha256": [
+        "059674f13021e1c3ec87a396c91aad3b881456541e034269acf6e0277d9185f0"
+      ]
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "claims": 44,
+      "replayed_request_sha256": [
+        "296dc2612adde6a789a7a0b714e6bd0194638d30487b0fd48c2c713bd840c427"
+      ]
+    },
+    {
+      "paper_id": "kjVgyR3RFr",
+      "claims": 23,
+      "replayed_request_sha256": [
+        "54689a3421fe98de10116c71cc6cb9c269c764e7e1909d35ca98520fe1373808"
+      ]
+    },
+    {
+      "paper_id": "obYVdcMMIT",
+      "claims": 69,
+      "replayed_request_sha256": [
+        "1407dee2205fc0e6538c41ad6ebbe23f08b1721d0718cd4484bc4f6cdac60296",
+        "9e597027850478ee58b179685e7bbec924fe516821bc95750c8de4a5b21a3d3a"
+      ]
+    },
+    {
+      "paper_id": "qCyhvr0GG8",
+      "claims": 88,
+      "replayed_request_sha256": [
+        "5ffacd3360cfd8ad871372d2ceabed6efca210736ad3c3370e136ff1c60bbd19",
+        "96b355c1c80a895d36a7d5af98aa66f6c090ccc9c8888dab94d394c576f42d57"
+      ]
+    },
+    {
+      "paper_id": "rObkvzJxTG",
+      "claims": 38,
+      "replayed_request_sha256": [
+        "1d34b6d9744e8a8858b54e44c0081c30ff18729402eddcdf21c4c2e269ef30d0"
+      ]
+    },
+    {
+      "paper_id": "rxlF2Zv8x0",
+      "claims": 32,
+      "replayed_request_sha256": [
+        "340952eb8142f6467fbd932e97fb6c119fe1f0534d0d2230237d4c46db4ac9d6"
+      ]
+    },
+    {
+      "paper_id": "uH0FGECSEI",
+      "claims": 41,
+      "replayed_request_sha256": [
+        "844d22ffedbe2c48c685642682ee84766ff2201654ab69ec99e37a0f8cc5e195"
+      ]
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "claims": 31,
+      "replayed_request_sha256": [
+        "5cae330a343c3f1cd51f948c2882e82393ec48394cc56f9f3470b12e3ce70b14"
+      ]
+    }
+  ]
+}

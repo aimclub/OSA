@@ -115,6 +115,48 @@ def test_default_run_skips_quality_model_and_artifacts(monkeypatch, tmp_path):
     assert set(payload["meta"]["models"]) == {"paper_claims", "paper_verification"}
 
 
+def test_text_report_summarizes_diagnostics_without_reinterpreting_verdicts(monkeypatch, tmp_path):
+    verification = _verification_result()
+    verification.claims = [
+        {
+            "claim": "first",
+            "implementation": {
+                "implemented": True,
+                "evidence_context": {"status": "outside_context", "source_truncated": None},
+            },
+        },
+        {
+            "claim": "second",
+            "implementation": {
+                "implemented": False,
+                "evidence_context": {"status": "supplied_source", "source_truncated": True},
+            },
+        },
+    ]
+    verification.stats.source_total = verification.stats.eligible_total = verification.stats.scored_total = 2
+    verification.stats.total = 2
+    verification.stats.not_implemented = 1
+    verification.stats.implementation_rate = 0.5
+    verification.stats.implementation_rate_pct = 50
+    verifier = MagicMock()
+    verifier.verify.return_value = verification
+    verifier.export.side_effect = _write_fake_verification_report
+    verifier.get_model_provenance.return_value = ModelProvenance()
+    monkeypatch.setattr("osa_tool.operations.analysis.paper_analysis.pipeline.ModelHandlerFactory.build", MagicMock())
+
+    result = _operation(tmp_path, include_repository_quality=False, verifier=verifier, config_manager=MagicMock()).run()
+
+    text = result.artifacts.text_path.read_text(encoding="utf-8")
+    assert "Implemented claims: 1/2 (50%)" in text
+    assert "diagnostic only; not a correctness verdict" in text
+    assert "outside_context: 1" in text
+    assert "supplied_source: 1" in text
+    assert "Cited source snippets truncated: 1" in text
+    payload = json.loads(result.artifacts.json_path.read_text(encoding="utf-8"))
+    assert payload["schema_version"] == "1.0"
+    assert payload["claim_verification"]["claims"] == verification.claims
+
+
 def test_enabled_run_exports_the_existing_quality_report(monkeypatch, tmp_path):
     from osa_tool.operations.analysis.repository_quality import repository_quality_scorer
 

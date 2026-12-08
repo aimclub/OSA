@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from time import perf_counter
 from pathlib import Path
 from typing import Any, Callable
@@ -397,6 +398,21 @@ class PaperAnalysisOperation:
         """Render a compact stable text summary from the canonical JSON result."""
         quality = result.repository_quality.get("summary", {}) if result.repository_quality else {}
         stats = result.claim_verification.stats
+        contexts = [
+            claim["implementation"].get("evidence_context")
+            for claim in result.claim_verification.claims
+            if isinstance(claim.get("implementation"), dict)
+        ]
+        contexts = [item for item in contexts if isinstance(item, dict) and isinstance(item.get("status"), str)]
+        diagnostic_lines: list[str] = []
+        if contexts:
+            counts = Counter(item["status"] for item in contexts)
+            diagnostic_lines = [
+                "Evidence context of reported claims (diagnostic only; not a correctness verdict):",
+                *(f"  {status}: {count}" for status, count in sorted(counts.items())),
+                f"Cited source snippets truncated: {sum(item.get('source_truncated') is True for item in contexts)}",
+                "",
+            ]
         return "\n".join(
             [
                 f"Repository: {result.repository_quality.get('repo_url', result.meta.source['repository']) if result.repository_quality else result.meta.source['repository']}",
@@ -411,5 +427,6 @@ class PaperAnalysisOperation:
                 f"Reported claims: {stats.total}",
                 f"Implemented claims: {stats.implemented}/{stats.total} ({stats.implementation_rate_pct}%)",
                 "",
+                *diagnostic_lines,
             ]
         )

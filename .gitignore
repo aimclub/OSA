@@ -181,3 +181,6 @@ cython_debug/
 
 # Logs
 logs/
+
+# Local archived-response evaluation artifacts (dataset remains external)
+/evaluation/paper_analysis/runs/

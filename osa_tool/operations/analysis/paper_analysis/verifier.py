@@ -15,9 +15,11 @@ from osa_tool.utils.response_cleaner import JsonProcessor
 from osa_tool.utils.utils import read_file
 
 from .data_context import CsvAnalyzer
+from .evidence_context import EvidenceContext
 from .models import ClaimSelection, ClaimVerificationResult, ClaimVerificationStats
 
 Progress = Callable[[str, float], None] | None
+_EMPTY_NOTEBOOK_CONTEXT = "[notebook contained no readable code or markdown cells]"
 
 
 class ClaimVerifier:
@@ -56,6 +58,7 @@ class ClaimVerifier:
         self._configured_model = configured_model if isinstance(configured_model, str) else None
         self._settings = settings or PaperVerificationSettings()
         self._prompts = prompts or PromptLoader()
+        self._evidence_context = EvidenceContext(self._clone_dir, [])
 
     def verify(
         self,
@@ -67,6 +70,9 @@ class ClaimVerifier:
         on_progress: Progress = None,
     ) -> ClaimVerificationResult:
         """Verify claims in strict, output-safe batches and return reportable results."""
+        self._evidence_context = EvidenceContext(
+            self._clone_dir, flat_paths[: self._settings.repository_tree_max_paths]
+        )
         source_total = len(claims)
         eligible, excluded_low, excluded_invalid = self._eligible_claims(claims, only_high_medium_verifiability)
         selection = ClaimSelection(
@@ -81,6 +87,9 @@ class ClaimVerifier:
         snippets = self._read_candidate_code(flat_paths, on_progress)
         csv_section, csv_stats = self._csv_context(eligible, flat_paths, on_progress)
         annotated = self._verify_batches(eligible, flat_paths, snippets, csv_section, on_progress)
+        for claim in annotated:
+            implementation = claim["implementation"]
+            implementation["evidence_context"] = self._evidence_context.describe(implementation.get("evidence_file"))
 
         if hide_low_confidence:
             reportable = [claim for claim in annotated if not self._is_low_confidence(claim)]
@@ -189,8 +198,14 @@ class ClaimVerifier:
             try:
                 content = self._read_repo_file(path)
                 snippet = f"### {path}\n{self._truncate(content, self._settings.source_snippet_max_lines)}"
+                self._evidence_context.record_source(
+                    path,
+                    "" if self._NOTEBOOK_PATTERN.search(path) and content == _EMPTY_NOTEBOOK_CONTEXT else content,
+                    self._settings.source_snippet_max_lines,
+                )
             except OSError as exc:
                 snippet = f"### {path}\n[could not read: {exc}]"
+                self._evidence_context.record_source(path, "", self._settings.source_snippet_max_lines, unreadable=True)
             snippets.append(snippet)
             self._progress(on_progress, f"Read {path}", 0.1 + 0.3 * index / max(len(candidates), 1))
         return snippets
@@ -204,8 +219,10 @@ class ClaimVerifier:
         stats: list[dict[str, Any]] = []
         csv_paths = [path for path in flat_paths if self._CSV_PATTERN.search(path)][: self._settings.csv_file_limit]
         for index, path in enumerate(csv_paths, start=1):
+            content = None
             try:
-                stats.append(CsvAnalyzer(self._read_repo_file(path), filename=path).analyze())
+                content = self._read_repo_file(path)
+                stats.append(CsvAnalyzer(content, filename=path).analyze())
             except OSError as exc:
                 stats.append(
                     {
@@ -217,6 +234,7 @@ class ClaimVerifier:
                         "error": str(exc),
                     }
                 )
+            self._evidence_context.record_data(path, stats[-1], content=content)
             self._progress(on_progress, f"Analysed {path}", 0.35 + 0.05 * index / max(len(csv_paths), 1))
         if not stats:
             return "", []
@@ -314,7 +332,7 @@ class ClaimVerifier:
             raise OSError(f"Refusing to read outside repository: {relative_path}")
         content = read_file(str(path))
         if not content and self._NOTEBOOK_PATTERN.search(relative_path):
-            return "[notebook contained no readable code or markdown cells]"
+            return _EMPTY_NOTEBOOK_CONTEXT
         return content
 
     @classmethod

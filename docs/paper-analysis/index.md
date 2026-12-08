@@ -138,3 +138,37 @@ analysis/
 artifact paths are `null` when scoring is disabled. Model provenance only lists stages that ran. Every stage report
 contains source metadata and configured/successful model provenance. Claim source metadata uses `kind` values
 `pdf`, `sections_json`, or `claims_json`.
+
+## Evidence-context diagnostics
+
+Each verified claim additionally contains `implementation.evidence_context`. This is diagnostic metadata;
+it never changes `implemented`, confidence, filtering, the model prompt, or the number of model requests.
+For example:
+
+```json
+{
+  "status": "supplied_source",
+  "path": "train.py",
+  "tree_visible": true,
+  "source_truncated": true,
+  "source_total_lines": 400,
+  "source_supplied_lines": 250
+}
+```
+
+Status values are `supplied_source`, `supplied_data` (a successful CSV/TSV summary), `outside_context`
+(an existing repository file whose content was not supplied), `missing`, `not_provided`, `invalid_path`,
+`unreadable`, and `empty`. `tree_visible` refers only to the tree paths actually included in the prompt.
+The original model-provided `evidence_file` is preserved; `path` is its normalized safe relative path,
+or `null` for absent/invalid citations. Absolute paths, parent traversal and symlink escapes are not accepted
+as evidence paths. No out-of-context file content is read by this diagnostic.
+
+Line counts describe the source text before/after truncation, excluding the added truncation marker.
+For notebooks these are lines of the existing reader's extracted cell text and markers, not notebook JSON
+line numbers. Counts and truncation are `null` when not applicable, including CSV summaries.
+
+`supplied_source` does **not** establish that the text supports the claim, or that its relevant lines were
+included. The text report summarizes these statuses for the reported claims only. The new nested metadata
+uses the existing extensible implementation dictionary; consumers that impose their own closed set of
+implementation keys should allow it. The root schema remains `1.0`, and the four original model fields
+retain their original values.
