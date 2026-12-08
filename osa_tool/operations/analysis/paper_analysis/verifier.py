@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from copy import deepcopy
 from functools import partial
 from pathlib import Path
 from typing import Any, Callable
@@ -25,6 +26,7 @@ _EMPTY_NOTEBOOK_CONTEXT = "[notebook contained no readable code or markdown cell
 class ClaimVerifier:
     """Run the OSA.Edu verification policy on an OSA local clone."""
 
+    _RECHECK_MAX_FILE_BYTES = 1_000_000
     _HIGH_MEDIUM = frozenset({"high", "medium"})
     _CONFIDENCE_LEVELS = frozenset({"high", "medium", "low"})
     _CSV_PATTERN = re.compile(r"\.(csv|tsv)$", re.IGNORECASE)
@@ -91,6 +93,9 @@ class ClaimVerifier:
             implementation = claim["implementation"]
             implementation["evidence_context"] = self._evidence_context.describe(implementation.get("evidence_file"))
 
+        if self._settings.recheck_outside_context:
+            self._recheck_outside_context(annotated, flat_paths, snippets, csv_section, on_progress)
+
         if hide_low_confidence:
             reportable = [claim for claim in annotated if not self._is_low_confidence(claim)]
         else:
@@ -105,6 +110,101 @@ class ClaimVerifier:
             scored_total=len(annotated),
             csv_stats=csv_stats,
         )
+
+    def _recheck_outside_context(
+        self,
+        annotated: list[dict[str, Any]],
+        flat_paths: list[str],
+        snippets: list[str],
+        csv_section: str,
+        on_progress: Progress,
+    ) -> None:
+        """Revisit positive unseen-file citations once, retaining the initial answer.
+
+        Each additional batch has its own context ledger. A file read for another
+        batch must not be presented as evidence that this batch's model saw it.
+        Request limits count logical batches; handler retries remain separately
+        controlled by the configured model handler.
+        """
+        targets = []
+        for claim in annotated:
+            implementation = claim["implementation"]
+            context = implementation["evidence_context"]
+            if implementation["implemented"] and context["status"] == "outside_context":
+                implementation["initial_implementation"] = deepcopy(implementation)
+                implementation["recheck"] = {"status": "skipped_budget", "evidence_path": context["path"]}
+                targets.append(claim)
+
+        inventory = {Path(path).as_posix() for path in flat_paths}
+        remaining = []
+        for claim in targets:
+            if claim["implementation"]["recheck"]["evidence_path"] not in inventory:
+                claim["implementation"]["recheck"]["status"] = "skipped_unlisted"
+            else:
+                remaining.append(claim)
+        max_read_attempts = self._settings.recheck_max_batches * self._settings.recheck_file_limit
+        content_cache: dict[str, str | None] = {}
+        for _ in range(self._settings.recheck_max_batches):
+            if not remaining:
+                break
+            selected: list[dict[str, Any]] = []
+            extra: dict[str, str] = {}
+            deferred = []
+            for claim in remaining:
+                implementation = claim["implementation"]
+                path = implementation["recheck"]["evidence_path"]
+                if len(selected) >= self._settings.batch_size or (
+                    path not in extra and len(extra) >= self._settings.recheck_file_limit
+                ):
+                    deferred.append(claim)
+                    continue
+                if path not in content_cache:
+                    if len(content_cache) >= max_read_attempts:
+                        deferred.append(claim)
+                        continue
+                    try:
+                        # Revalidate containment immediately before reading, even
+                        # though the initial diagnostic already checked this path.
+                        if self._evidence_context.describe(path)["status"] != "outside_context":
+                            raise OSError("Evidence path is no longer an unread source file")
+                        if (self._clone_dir / path).stat().st_size > self._RECHECK_MAX_FILE_BYTES:
+                            raise OSError("Evidence file exceeds the recheck read-size limit")
+                        content = self._read_repo_file(path)
+                        if not content.strip() or "\x00" in content or content == _EMPTY_NOTEBOOK_CONTEXT:
+                            content = None
+                    except (OSError, ValueError, RuntimeError):
+                        content = None
+                    content_cache[path] = content
+                content = content_cache[path]
+                if content is None:
+                    implementation["recheck"]["status"] = "skipped_unreadable"
+                    continue
+                selected.append(claim)
+                extra[path] = content
+            remaining = deferred
+            if not selected:
+                break
+            context = deepcopy(self._evidence_context)
+            expanded = list(snippets)
+            for path, content in extra.items():
+                context.record_source(path, content, self._settings.source_snippet_max_lines)
+                expanded.append(f"### {path}\n{self._truncate(content, self._settings.source_snippet_max_lines)}")
+            self._progress(on_progress, f"Rechecking {len(selected)} claims with {len(extra)} additional files...", 0.9)
+            try:
+                revised = self._verify_batches(selected, flat_paths, expanded, csv_section, on_progress)
+            except Exception as error:
+                # An optional follow-up must not destroy a valid initial result.
+                # Exception messages may contain credentials or response bodies.
+                for claim in selected:
+                    claim["implementation"]["recheck"].update(status="failed", error_type=type(error).__name__)
+                continue
+            for original, updated in zip(selected, revised):
+                previous = original["implementation"]
+                implementation = updated["implementation"]
+                implementation["evidence_context"] = context.describe(implementation.get("evidence_file"))
+                implementation["initial_implementation"] = previous["initial_implementation"]
+                implementation["recheck"] = {**previous["recheck"], "status": "completed"}
+                original["implementation"] = implementation
 
     def export(
         self,

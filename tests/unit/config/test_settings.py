@@ -72,6 +72,9 @@ candidate_file_limit = 4
 source_snippet_max_lines = 120
 repository_tree_max_paths = 160
 csv_file_limit = 3
+recheck_outside_context = true
+recheck_max_batches = 2
+recheck_file_limit = 4
 
 [workflows]
 pep8_tool = "flake8"
@@ -484,6 +487,9 @@ def test_config_manager_loads_typed_paper_analysis_settings(tmp_path):
     assert settings.paper_claims.dedup_batch_size == 19
     assert settings.verification.batch_size == 20
     assert settings.verification.candidate_file_limit == 4
+    assert settings.verification.recheck_outside_context is True
+    assert settings.verification.recheck_max_batches == 2
+    assert settings.verification.recheck_file_limit == 4
 
 
 @pytest.mark.parametrize("parser", ["marker", "mistral-ocr", "cloudflare-ai"])

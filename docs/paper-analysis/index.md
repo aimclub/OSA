@@ -171,4 +171,35 @@ line numbers. Counts and truncation are `null` when not applicable, including CS
 included. The text report summarizes these statuses for the reported claims only. The new nested metadata
 uses the existing extensible implementation dictionary; consumers that impose their own closed set of
 implementation keys should allow it. The root schema remains `1.0`, and the four original model fields
-retain their original values.
+retain their original values when optional evidence rechecking is disabled.
+
+## Optional bounded evidence recheck
+
+Enable the additional pass in the user configuration:
+
+```toml
+[paper_analysis.verification]
+recheck_outside_context = true
+recheck_max_batches = 1
+recheck_file_limit = 6
+```
+
+Defaults keep the pass disabled. Only positive decisions citing an existing file outside the initial supplied context
+are eligible. The file must belong to the full repository inventory; the first-300-path display limit does not restrict
+that inventory. Unlisted, unsafe and missing files are not sent. Each additional batch includes at most `batch_size`
+claims and `recheck_file_limit` newly supplied files, using the existing source line cap and unchanged verification
+prompt. Distinct file-read attempts, including failed/empty reads, are capped at `recheck_max_batches * recheck_file_limit`
+per run. Files larger than 1,000,000 bytes, empty reader results, and text containing NUL bytes are skipped.
+The line cap is not a token budget, and a long single line can still be large. At most `recheck_max_batches` logical model requests are made (0 disables them); model-handler retries are
+separately configured. These two limits accept 0..50 batches and 1..50 files, respectively.
+
+The follow-up replaces the four decision fields only after successful parsing. It retains the full original decision
+and diagnostics under `implementation.initial_implementation`. `implementation.recheck` records `evidence_path` and
+`status`: `completed`, `skipped_budget`, `skipped_unlisted`, `skipped_unreadable`, or `failed`. Failed requests also
+record `error_type`, without potentially sensitive exception messages. Skipped/failed rechecks keep the initial answer.
+The final `evidence_context` describes only what was supplied to that claim's actual request. A new out-of-context
+citation does not trigger recursion. Confidence filtering runs after the recheck.
+
+This pass can revise a positive answer in either direction of confidence and does not guarantee supporting evidence:
+only the first configured number of lines is supplied. JSON contains both answers for audit; the text report aggregates
+the final published decisions. See [the step-2 experiment](changes-002-evidence-recheck.md) for measured limitations.
