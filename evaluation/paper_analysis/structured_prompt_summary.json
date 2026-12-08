@@ -1,0 +1,72 @@
+{
+  "mode": "structural_prompt_smoke_cached_control_not_full_benchmark",
+  "paper_id": "CEkIyshNbC",
+  "claims": 30,
+  "new_requests": 1,
+  "cached_control_requests": 1,
+  "metrics": {
+    "control": {
+      "claims": 30,
+      "confusion_matrix": {
+        "TP": 28,
+        "FP": 2
+      },
+      "accuracy": 0.9333333333333333,
+      "precision": 0.9333333333333333,
+      "recall": 1.0,
+      "f1": 0.9655172413793104
+    },
+    "candidate": {
+      "claims": 30,
+      "confusion_matrix": {
+        "TP": 28,
+        "FP": 2
+      },
+      "accuracy": 0.9333333333333333,
+      "precision": 0.9333333333333333,
+      "recall": 1.0,
+      "f1": 0.9655172413793104
+    }
+  },
+  "verdicts_changed": 0,
+  "smoke_acceptance_passed": true,
+  "default_prompt_applied": true,
+  "previous_default_sha256": "e1c896e9457f5600925d382327671e3fd5173b2b310ea44c62816edca85cd794",
+  "new_default_sha256": "9a2268be8d53f18e1c6b0791db4308c9261bbc6456903e19dc4530fc98a32b89",
+  "tests_passed": 165,
+  "usage": {
+    "input_tokens": 13569,
+    "output_tokens": 2229,
+    "total_tokens": 15798,
+    "input_token_details": {
+      "audio": 0,
+      "cache_read": 0
+    },
+    "output_token_details": {
+      "audio": 0,
+      "reasoning": 0
+    }
+  },
+  "reported_cost_usd": 0,
+  "quota_after": {
+    "free_model_daily_requests": {
+      "used": 49,
+      "limit": 50,
+      "remaining": 1
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0"
+    }
+  },
+  "artifacts_sha256": {
+    "evaluation/paper_analysis/runs/structured-prompt-2026-12-08/plan.json": "eb10cab93123feb186f063879ec6122e28ac022c2e1451c4279578b1008b7db5",
+    "evaluation/paper_analysis/runs/structured-prompt-2026-12-08/summary.json": "e8b479730332254fe4e3d41d17ae8fdcb6028a6816e64318bcc38e8162971284",
+    "evaluation/paper_analysis/runs/structured-prompt-2026-12-08/predictions.csv": "1c6f8f11ffd538de20fd7d3912f9263e72e6f23e9f8de292efd77d519360bf8b",
+    "evaluation/paper_analysis/runs/structured-prompt-2026-12-08/candidate.json": "baee698e55f6559e5878f82e9c051601a437170fff43583e2df6e481cdb810c2",
+    "evaluation/paper_analysis/runs/structured-prompt-2026-12-08/requests/candidate/call.raw.txt": "b6036523d04ed4aab1b070e53d5f5c83eaf951c827128b93e785851b3e4854c7",
+    "evaluation/paper_analysis/runs/structured-prompt-2026-12-08/protocol_frozen.md": "c6dc87cfcfb48bd5b75ec50acd4dedbedd85a6a5039350414b4200cc2d91ca4f"
+  },
+  "limitation": "One 30-claim smoke test with cached same-context control. All 30 verdicts remain true (28 TP,2 FP); not a whole-dataset benchmark or proof of general behavioral equivalence."
+}
