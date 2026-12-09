@@ -163,6 +163,7 @@ class PaperVerificationSettings(BaseModel):
     paper_context_path: Path | None = None
     review_positive_claims: bool = False
     positive_review_max_batches: int = Field(default=1, ge=0, le=50)
+    review_call_context: bool = False
     claim_relevant_context: bool = False
     recheck_outside_context: bool = False
     recheck_max_batches: int = Field(default=1, ge=0, le=50)

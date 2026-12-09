@@ -76,6 +76,7 @@ include_paper_context = true
 paper_context_path = "/tmp/paper-context.txt"
 review_positive_claims = true
 positive_review_max_batches = 2
+review_call_context = true
 claim_relevant_context = true
 recheck_outside_context = true
 recheck_max_batches = 2
@@ -496,6 +497,7 @@ def test_config_manager_loads_typed_paper_analysis_settings(tmp_path):
     assert settings.verification.paper_context_path == pathlib.Path("/tmp/paper-context.txt")
     assert settings.verification.review_positive_claims is True
     assert settings.verification.positive_review_max_batches == 2
+    assert settings.verification.review_call_context is True
     assert settings.verification.claim_relevant_context is True
     assert settings.verification.recheck_outside_context is True
     assert settings.verification.recheck_max_batches == 2

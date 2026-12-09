@@ -1,0 +1,532 @@
+[
+  {
+    "paper_id": "gMLQwKDY3N",
+    "claim_id": "C025",
+    "case": "requested_fix_not_resolved",
+    "control": {
+      "claim_id": "C025",
+      "claim": "The default hyperparameters are configured as follows: watermark token ratio γ of 0.5, window size w of 5, five token embedding layers, and δ = 2 for the generator.",
+      "original_text": "The default hyperparameters are configured as follows: watermark token ratio γ of 0.5, window size w of 5, five token embedding layers, and δ = 2 for the generator.",
+      "pages": [
+        7
+      ],
+      "implementation": {
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "watermark_model.py",
+        "explanation": "The claim states the default hyperparameters include five token embedding layers, but the Watermark.__init__ default parameter is layers=3, not 5.",
+        "evidence_context": {
+          "status": "supplied_source",
+          "source_truncated": true,
+          "source_total_lines": 413,
+          "source_supplied_lines": 250,
+          "path": "watermark_model.py",
+          "tree_visible": true
+        },
+        "positive_review": {
+          "status": "rejected",
+          "original_request_sha256": "5f2e5759717118fff34b6200f85ef803a2306b603995a04cf83cfe6c63209841",
+          "review_input_budget": 10949,
+          "request_sha256": "250be5fdd7cc18536cb3a2cd1b88d5f15858054ba0d41d4bf2964bb8081825bb",
+          "review_input_tokens": 10844,
+          "original_input_tokens": 10949,
+          "before_paper_input_tokens": 10949,
+          "supplied_files": [
+            "watermark_model.py",
+            "detector.py",
+            "model_key.py",
+            "util/bit_util.py",
+            "generate_data.py"
+          ],
+          "response": {
+            "index": 23,
+            "decision": "contradicted",
+            "confidence": "high",
+            "claim_quote": "five token embedding layers",
+            "evidence_file": "watermark_model.py",
+            "code_quote": "layers: int = 3",
+            "explanation": "The claim states the default hyperparameters include five token embedding layers, but the Watermark.__init__ default parameter is layers=3, not 5."
+          },
+          "before_review": {
+            "implemented": true,
+            "confidence": "high",
+            "evidence_file": "watermark_model.py",
+            "explanation": "Watermark.__init__ default parameters: gamma=0.5, window_size=5, layers=3 (embedding layers), delta=2.0, matching the claimed defaults.",
+            "evidence_context": {
+              "status": "supplied_source",
+              "source_truncated": true,
+              "source_total_lines": 413,
+              "source_supplied_lines": 250,
+              "path": "watermark_model.py",
+              "tree_visible": true
+            }
+          }
+        }
+      }
+    },
+    "candidate": {
+      "claim_id": "C025",
+      "claim": "The default hyperparameters are configured as follows: watermark token ratio γ of 0.5, window size w of 5, five token embedding layers, and δ = 2 for the generator.",
+      "original_text": "The default hyperparameters are configured as follows: watermark token ratio γ of 0.5, window size w of 5, five token embedding layers, and δ = 2 for the generator.",
+      "pages": [
+        7
+      ],
+      "implementation": {
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "watermark_model.py",
+        "explanation": "The claim states the default hyperparameters include five token embedding layers, but Watermark.__init__ default parameter is layers=3, not 5.",
+        "evidence_context": {
+          "status": "supplied_source",
+          "source_truncated": true,
+          "source_total_lines": 413,
+          "source_supplied_lines": 250,
+          "path": "watermark_model.py",
+          "tree_visible": true
+        },
+        "positive_review": {
+          "status": "rejected",
+          "original_request_sha256": "5f2e5759717118fff34b6200f85ef803a2306b603995a04cf83cfe6c63209841",
+          "review_input_budget": 10949,
+          "request_sha256": "1a6096c0b5277feff578f8d50eb6dadc5467b208680341ba41e4c3bf1bd8445d",
+          "review_input_tokens": 11558,
+          "original_input_tokens": 10949,
+          "before_paper_input_tokens": 10949,
+          "supplied_files": [
+            "watermark_model.py",
+            "detector.py",
+            "model_key.py",
+            "util/bit_util.py",
+            "generate_data.py"
+          ],
+          "call_context": {
+            "strategy": "same_file_python_ast",
+            "status": "added",
+            "token_budget": 11644,
+            "files": [
+              {
+                "path": "watermark_model.py",
+                "status": "candidates",
+                "source_sha256": "cdbb5c189ff11989ce7a51842f3e9ccc5ef4a2137812a782e5f0f89729e916a2",
+                "selected_calls": [
+                  {
+                    "symbol": "WatermarkLogitsProcessor",
+                    "call_line": 292
+                  },
+                  {
+                    "symbol": "CustomLogitsProcessor",
+                    "call_line": 300
+                  },
+                  {
+                    "symbol": "Watermark",
+                    "call_line": 411
+                  }
+                ],
+                "skipped_budget": 0,
+                "source_line_ranges": [
+                  [
+                    271,
+                    271
+                  ],
+                  [
+                    279,
+                    281
+                  ],
+                  [
+                    283,
+                    285
+                  ],
+                  [
+                    287,
+                    289
+                  ],
+                  [
+                    291,
+                    301
+                  ],
+                  [
+                    393,
+                    404
+                  ],
+                  [
+                    406,
+                    412
+                  ]
+                ]
+              },
+              {
+                "path": "detector.py",
+                "status": "candidates",
+                "source_sha256": "ef86e8e9769f8b65d01989ecb8fecbc16c3fab51b0022e39e9ed41cea897ce11",
+                "selected_calls": [],
+                "skipped_budget": 1,
+                "source_line_ranges": []
+              },
+              {
+                "path": "model_key.py",
+                "status": "no_additional_call_context",
+                "source_sha256": "b63dc4d7c1b3241f4277663acc423eef8f6325bbe485c96255947aba0cba1b13",
+                "selected_calls": [],
+                "skipped_budget": 0,
+                "source_line_ranges": []
+              },
+              {
+                "path": "util/bit_util.py",
+                "status": "no_additional_call_context",
+                "source_sha256": "22c39a2da4200c7f12a307d85f76d850a193126f421a6195652b927c2dbee97a",
+                "selected_calls": [],
+                "skipped_budget": 0,
+                "source_line_ranges": []
+              },
+              {
+                "path": "generate_data.py",
+                "status": "no_additional_call_context",
+                "source_sha256": "bff689e3c1ac9010fe1e44ed31738b492d50b15429f2358bc7f7eefef8ec6c74",
+                "selected_calls": [],
+                "skipped_budget": 0,
+                "source_line_ranges": []
+              }
+            ],
+            "before_input_tokens": 10844,
+            "after_input_tokens": 11558
+          },
+          "response": {
+            "index": 23,
+            "decision": "contradicted",
+            "confidence": "high",
+            "claim_quote": "five token embedding layers",
+            "evidence_file": "watermark_model.py",
+            "code_quote": "layers: int = 3",
+            "explanation": "The claim states the default hyperparameters include five token embedding layers, but Watermark.__init__ default parameter is layers=3, not 5."
+          },
+          "before_review": {
+            "implemented": true,
+            "confidence": "high",
+            "evidence_file": "watermark_model.py",
+            "explanation": "Watermark.__init__ default parameters: gamma=0.5, window_size=5, layers=3 (embedding layers), delta=2.0, matching the claimed defaults.",
+            "evidence_context": {
+              "status": "supplied_source",
+              "source_truncated": true,
+              "source_total_lines": 413,
+              "source_supplied_lines": 250,
+              "path": "watermark_model.py",
+              "tree_visible": true
+            }
+          }
+        }
+      }
+    },
+    "archived_reviewer": {
+      "claim_id": "C025",
+      "claim": "The default hyperparameters are configured as follows: watermark token ratio γ of 0.5, window size w of 5, five token embedding layers, and δ = 2 for the generator.",
+      "original_text": "The default hyperparameters are configured as follows: watermark token ratio γ of 0.5, window size w of 5, five token embedding layers, and δ = 2 for the generator.",
+      "pages": [
+        7
+      ],
+      "implementation": {
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "watermark_model.py",
+        "explanation": "The claim states the default hyperparameters include five token embedding layers, but the Watermark.__init__ default parameter shows layers=3, not 5.",
+        "evidence_context": {
+          "status": "supplied_source",
+          "source_truncated": true,
+          "source_total_lines": 413,
+          "source_supplied_lines": 250,
+          "path": "watermark_model.py",
+          "tree_visible": true
+        },
+        "positive_review": {
+          "status": "rejected",
+          "original_request_sha256": "5f2e5759717118fff34b6200f85ef803a2306b603995a04cf83cfe6c63209841",
+          "review_input_budget": 10949,
+          "request_sha256": "250be5fdd7cc18536cb3a2cd1b88d5f15858054ba0d41d4bf2964bb8081825bb",
+          "review_input_tokens": 10844,
+          "original_input_tokens": 10949,
+          "before_paper_input_tokens": 10949,
+          "supplied_files": [
+            "watermark_model.py",
+            "detector.py",
+            "model_key.py",
+            "util/bit_util.py",
+            "generate_data.py"
+          ],
+          "response": {
+            "index": 23,
+            "decision": "contradicted",
+            "confidence": "high",
+            "claim_quote": "five token embedding layers",
+            "evidence_file": "watermark_model.py",
+            "code_quote": "layers: int = 3",
+            "explanation": "The claim states the default hyperparameters include five token embedding layers, but the Watermark.__init__ default parameter shows layers=3, not 5."
+          },
+          "before_review": {
+            "implemented": true,
+            "confidence": "high",
+            "evidence_file": "watermark_model.py",
+            "explanation": "Watermark.__init__ default parameters: gamma=0.5, window_size=5, layers=3 (embedding layers), delta=2.0, matching the claimed defaults.",
+            "evidence_context": {
+              "status": "supplied_source",
+              "source_truncated": true,
+              "source_total_lines": 413,
+              "source_supplied_lines": 250,
+              "path": "watermark_model.py",
+              "tree_visible": true
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "paper_id": "gMLQwKDY3N",
+    "claim_id": "C045",
+    "case": "same_control_request_replay_variation",
+    "control": {
+      "claim_id": "C045",
+      "claim": "For the embedding network E, there are five layers, the input dimension is 16, and the output dimension of each intermediate layer, including the output layer, is 64.",
+      "original_text": "For the embedding network E, there are five layers, the input dimension is 16, and the output dimension of each intermediate layer, including the output layer, is 64.",
+      "pages": [
+        13
+      ],
+      "implementation": {
+        "implemented": true,
+        "confidence": "high",
+        "evidence_file": "model_key.py",
+        "explanation": "SubNet has 5 layers (default layers=4 in argparse + 1 output layer), input_dim=16 (bit_number=16 in detector.py), hidden_dim=64 for all layers including output.",
+        "evidence_context": {
+          "status": "supplied_source",
+          "source_truncated": false,
+          "source_total_lines": 128,
+          "source_supplied_lines": 128,
+          "path": "model_key.py",
+          "tree_visible": true
+        },
+        "positive_review": {
+          "status": "kept",
+          "original_request_sha256": "5f2e5759717118fff34b6200f85ef803a2306b603995a04cf83cfe6c63209841",
+          "review_input_budget": 10949,
+          "request_sha256": "250be5fdd7cc18536cb3a2cd1b88d5f15858054ba0d41d4bf2964bb8081825bb",
+          "review_input_tokens": 10844,
+          "original_input_tokens": 10949,
+          "before_paper_input_tokens": 10949,
+          "supplied_files": [
+            "watermark_model.py",
+            "detector.py",
+            "model_key.py",
+            "util/bit_util.py",
+            "generate_data.py"
+          ],
+          "response": {
+            "index": 37,
+            "decision": "keep",
+            "confidence": "high",
+            "claim_quote": "",
+            "evidence_file": null,
+            "code_quote": "",
+            "explanation": "SubNet in model_key.py has 5 layers (default layers=4 in argparse + 1 output layer), input_dim=16 (bit_number=16 in detector.py), hidden_dim=64 for all layers including output, matching the claim."
+          }
+        }
+      }
+    },
+    "candidate": {
+      "claim_id": "C045",
+      "claim": "For the embedding network E, there are five layers, the input dimension is 16, and the output dimension of each intermediate layer, including the output layer, is 64.",
+      "original_text": "For the embedding network E, there are five layers, the input dimension is 16, and the output dimension of each intermediate layer, including the output layer, is 64.",
+      "pages": [
+        13
+      ],
+      "implementation": {
+        "implemented": true,
+        "confidence": "high",
+        "evidence_file": "model_key.py",
+        "explanation": "SubNet has 5 layers (default layers=4 in argparse + 1 output layer), input_dim=16 (bit_number=16 in detector.py), hidden_dim=64 for all layers including output.",
+        "evidence_context": {
+          "status": "supplied_source",
+          "source_truncated": false,
+          "source_total_lines": 128,
+          "source_supplied_lines": 128,
+          "path": "model_key.py",
+          "tree_visible": true
+        },
+        "positive_review": {
+          "status": "kept",
+          "original_request_sha256": "5f2e5759717118fff34b6200f85ef803a2306b603995a04cf83cfe6c63209841",
+          "review_input_budget": 10949,
+          "request_sha256": "1a6096c0b5277feff578f8d50eb6dadc5467b208680341ba41e4c3bf1bd8445d",
+          "review_input_tokens": 11558,
+          "original_input_tokens": 10949,
+          "before_paper_input_tokens": 10949,
+          "supplied_files": [
+            "watermark_model.py",
+            "detector.py",
+            "model_key.py",
+            "util/bit_util.py",
+            "generate_data.py"
+          ],
+          "call_context": {
+            "strategy": "same_file_python_ast",
+            "status": "added",
+            "token_budget": 11644,
+            "files": [
+              {
+                "path": "watermark_model.py",
+                "status": "candidates",
+                "source_sha256": "cdbb5c189ff11989ce7a51842f3e9ccc5ef4a2137812a782e5f0f89729e916a2",
+                "selected_calls": [
+                  {
+                    "symbol": "WatermarkLogitsProcessor",
+                    "call_line": 292
+                  },
+                  {
+                    "symbol": "CustomLogitsProcessor",
+                    "call_line": 300
+                  },
+                  {
+                    "symbol": "Watermark",
+                    "call_line": 411
+                  }
+                ],
+                "skipped_budget": 0,
+                "source_line_ranges": [
+                  [
+                    271,
+                    271
+                  ],
+                  [
+                    279,
+                    281
+                  ],
+                  [
+                    283,
+                    285
+                  ],
+                  [
+                    287,
+                    289
+                  ],
+                  [
+                    291,
+                    301
+                  ],
+                  [
+                    393,
+                    404
+                  ],
+                  [
+                    406,
+                    412
+                  ]
+                ]
+              },
+              {
+                "path": "detector.py",
+                "status": "candidates",
+                "source_sha256": "ef86e8e9769f8b65d01989ecb8fecbc16c3fab51b0022e39e9ed41cea897ce11",
+                "selected_calls": [],
+                "skipped_budget": 1,
+                "source_line_ranges": []
+              },
+              {
+                "path": "model_key.py",
+                "status": "no_additional_call_context",
+                "source_sha256": "b63dc4d7c1b3241f4277663acc423eef8f6325bbe485c96255947aba0cba1b13",
+                "selected_calls": [],
+                "skipped_budget": 0,
+                "source_line_ranges": []
+              },
+              {
+                "path": "util/bit_util.py",
+                "status": "no_additional_call_context",
+                "source_sha256": "22c39a2da4200c7f12a307d85f76d850a193126f421a6195652b927c2dbee97a",
+                "selected_calls": [],
+                "skipped_budget": 0,
+                "source_line_ranges": []
+              },
+              {
+                "path": "generate_data.py",
+                "status": "no_additional_call_context",
+                "source_sha256": "bff689e3c1ac9010fe1e44ed31738b492d50b15429f2358bc7f7eefef8ec6c74",
+                "selected_calls": [],
+                "skipped_budget": 0,
+                "source_line_ranges": []
+              }
+            ],
+            "before_input_tokens": 10844,
+            "after_input_tokens": 11558
+          },
+          "response": {
+            "index": 37,
+            "decision": "keep",
+            "confidence": "high",
+            "claim_quote": "",
+            "evidence_file": null,
+            "code_quote": "",
+            "explanation": "SubNet has 5 layers (default layers=4 in argparse + 1 output layer), input_dim=16 (bit_number=16 in detector.py), hidden_dim=64 for all layers including output."
+          }
+        }
+      }
+    },
+    "archived_reviewer": {
+      "claim_id": "C045",
+      "claim": "For the embedding network E, there are five layers, the input dimension is 16, and the output dimension of each intermediate layer, including the output layer, is 64.",
+      "original_text": "For the embedding network E, there are five layers, the input dimension is 16, and the output dimension of each intermediate layer, including the output layer, is 64.",
+      "pages": [
+        13
+      ],
+      "implementation": {
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "model_key.py",
+        "explanation": "The claim states the embedding network E has five layers, but the argparse default in model_key.py shows layers=4, and SubNet creates num_layers hidden layers plus one output layer, making 5 total layers only if num_layers=4. However, the claim says 'five layers' for the embedding network E, which is SubNet. SubNet with num_layers=4 creates 4 hidden layers + 1 output = 5 Linear layers, but the default is 4. The claim says 'five layers' as a fixed architecture, but the code default is 4.",
+        "evidence_context": {
+          "status": "supplied_source",
+          "source_truncated": false,
+          "source_total_lines": 128,
+          "source_supplied_lines": 128,
+          "path": "model_key.py",
+          "tree_visible": true
+        },
+        "positive_review": {
+          "status": "rejected",
+          "original_request_sha256": "5f2e5759717118fff34b6200f85ef803a2306b603995a04cf83cfe6c63209841",
+          "review_input_budget": 10949,
+          "request_sha256": "250be5fdd7cc18536cb3a2cd1b88d5f15858054ba0d41d4bf2964bb8081825bb",
+          "review_input_tokens": 10844,
+          "original_input_tokens": 10949,
+          "before_paper_input_tokens": 10949,
+          "supplied_files": [
+            "watermark_model.py",
+            "detector.py",
+            "model_key.py",
+            "util/bit_util.py",
+            "generate_data.py"
+          ],
+          "response": {
+            "index": 37,
+            "decision": "contradicted",
+            "confidence": "high",
+            "claim_quote": "For the embedding network E, there are five layers",
+            "evidence_file": "model_key.py",
+            "code_quote": "parser.add_argument('--layers', type=int, default=4, help='bit number')",
+            "explanation": "The claim states the embedding network E has five layers, but the argparse default in model_key.py shows layers=4, and SubNet creates num_layers hidden layers plus one output layer, making 5 total layers only if num_layers=4. However, the claim says 'five layers' for the embedding network E, which is SubNet. SubNet with num_layers=4 creates 4 hidden layers + 1 output = 5 Linear layers, but the default is 4. The claim says 'five layers' as a fixed architecture, but the code default is 4."
+          },
+          "before_review": {
+            "implemented": true,
+            "confidence": "high",
+            "evidence_file": "model_key.py",
+            "explanation": "SubNet has 5 layers (default layers=4 in argparse + 1 output layer), input_dim=16 (bit_number=16 in detector.py), hidden_dim=64 for all layers including output.",
+            "evidence_context": {
+              "status": "supplied_source",
+              "source_truncated": false,
+              "source_total_lines": 128,
+              "source_supplied_lines": 128,
+              "path": "model_key.py",
+              "tree_visible": true
+            }
+          }
+        }
+      }
+    }
+  }
+]

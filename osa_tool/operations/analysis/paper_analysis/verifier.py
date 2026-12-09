@@ -130,6 +130,7 @@ class ClaimVerifier:
                 self._model_handler,
                 self._prompts.get("paper_analysis.positive_review_system"),
                 max_batches=self._settings.positive_review_max_batches,
+                call_documents=self._source_documents if self._settings.review_call_context else None,
             )
 
         if hide_low_confidence:
@@ -208,6 +209,12 @@ class ClaimVerifier:
                         content = self._read_repo_file(path)
                         if not content.strip() or "\x00" in content or content == _EMPTY_NOTEBOOK_CONTEXT:
                             content = None
+                        if (
+                            content is not None
+                            and self._settings.review_positive_claims
+                            and self._settings.review_call_context
+                        ):
+                            self._source_documents[path] = content
                     except (OSError, ValueError, RuntimeError):
                         content = None
                     content_cache[path] = content
@@ -344,7 +351,10 @@ class ClaimVerifier:
         for index, path in enumerate(candidates, start=1):
             try:
                 content = self._read_repo_file(path)
-                if self._settings.claim_relevant_context and content != _EMPTY_NOTEBOOK_CONTEXT:
+                if (
+                    self._settings.claim_relevant_context
+                    or (self._settings.review_positive_claims and self._settings.review_call_context)
+                ) and content != _EMPTY_NOTEBOOK_CONTEXT:
                     self._source_documents[path] = content
                 snippet = f"### {path}\n{self._truncate(content, self._settings.source_snippet_max_lines)}"
                 self._evidence_context.record_source(

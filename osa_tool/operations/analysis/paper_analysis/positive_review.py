@@ -10,6 +10,7 @@ from functools import partial
 
 from osa_tool.operations.analysis.paper_analysis.relevant_context import tokens
 from osa_tool.utils.response_cleaner import JsonProcessor
+from .call_context import add_call_context
 
 
 def parse_reviews(raw, expected_indices):
@@ -44,7 +45,7 @@ def _prompt(items, sources):
     )
 
 
-def review_positives(claims, contexts, handler, system, *, max_batches):
+def review_positives(claims, contexts, handler, system, *, max_batches, call_documents=None):
     """Mutate decisions only for grounded, non-low-confidence contradictions.
 
     At most one extra call per original request group, with a global batch cap.
@@ -103,6 +104,31 @@ def review_positives(claims, contexts, handler, system, *, max_batches):
         if not selected:
             continue
         user = _prompt(items, sources)
+        extra_fragments, call_metadata = {}, None
+        if call_documents is not None:
+            previous_tokens = tokens(system + "\n" + user, record["encoding"])
+            # Keep the original target selection; bounded extra data must not evict claims.
+            extra_limit = min(800, record["before_paper_tokens"] // 5)
+            expanded_budget = previous_tokens + extra_limit
+            if type(window) is int and type(output) is int:
+                expanded_budget = min(expanded_budget, max(0, window - output - 32))
+            queries = {
+                path: " ".join(
+                    claim["claim"] + " " + claim["implementation"].get("explanation", "")
+                    for _, claim, p, _ in selected
+                    if p == path
+                )
+                for path in sources
+            }
+            user, extra_fragments, call_metadata = add_call_context(
+                system,
+                user,
+                sources,
+                queries,
+                call_documents,
+                encoding=record["encoding"],
+                token_budget=expanded_budget,
+            )
         count = tokens(system + "\n" + user, record["encoding"])
         request_hash = hashlib.sha256((system + "\n" + user).encode()).hexdigest()
         for _, claim, _, _ in selected:
@@ -113,6 +139,7 @@ def review_positives(claims, contexts, handler, system, *, max_batches):
                 original_input_tokens=record["initial_input_tokens"],
                 before_paper_input_tokens=record["before_paper_tokens"],
                 supplied_files=list(sources),
+                **({"call_context": call_metadata} if call_metadata is not None else {}),
             )
         calls += 1
         try:
@@ -135,7 +162,9 @@ def review_positives(claims, contexts, handler, system, *, max_batches):
                 if (
                     review["evidence_file"] != path
                     or not review["code_quote"].strip()
-                    or review["code_quote"] not in source
+                    or not any(
+                        review["code_quote"] in fragment for fragment in [source] + extra_fragments.get(path, [])
+                    )
                     or not review["claim_quote"].strip()
                     or review["claim_quote"] not in claim["claim"]
                     or "... (truncated," in review["code_quote"]

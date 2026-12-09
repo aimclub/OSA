@@ -72,6 +72,7 @@ csv_file_limit = 5
 include_paper_context = false
 review_positive_claims = false
 positive_review_max_batches = 1
+review_call_context = false
 # paper_context_path = "/absolute/path/to/paper.txt" # UTF-8 TXT/Markdown, required with claims JSON
 claim_relevant_context = false
 recheck_outside_context = false

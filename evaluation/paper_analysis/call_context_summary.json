@@ -1,0 +1,138 @@
+{
+  "mode": "conditional_fresh_pairs_for_changed_review_requests_cached_identical_elsewhere",
+  "complete": true,
+  "paired_claims": 221,
+  "coverage": [
+    {
+      "paper_id": "5iENGLEJKG",
+      "fresh": false,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "fresh": true,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "fresh": false,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "fresh": true,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "fresh": false,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "fresh": true,
+      "control": "completed",
+      "candidate": "completed"
+    }
+  ],
+  "fresh_review_requests_planned": 6,
+  "cached_units": 3,
+  "review_statuses": {
+    "control": {
+      "not_positive": 118,
+      "kept": 84,
+      "skipped_no_supplied_source": 8,
+      "rejected": 2,
+      "skipped_token_budget": 5,
+      "retained_insufficient_context": 4
+    },
+    "candidate": {
+      "not_positive": 118,
+      "kept": 84,
+      "skipped_no_supplied_source": 8,
+      "rejected": 2,
+      "skipped_token_budget": 5,
+      "retained_insufficient_context": 4
+    }
+  },
+  "metrics": {
+    "initial": {
+      "claims": 221,
+      "confusion_matrix": {
+        "TN": 89,
+        "FN": 29,
+        "TP": 83,
+        "FP": 20
+      },
+      "accuracy": 0.7782805429864253,
+      "precision": 0.8058252427184466,
+      "recall": 0.7410714285714286,
+      "f1": 0.772093023255814
+    },
+    "archived_review": {
+      "claims": 221,
+      "confusion_matrix": {
+        "TN": 91,
+        "FN": 30,
+        "TP": 82,
+        "FP": 18
+      },
+      "accuracy": 0.7828054298642534,
+      "precision": 0.82,
+      "recall": 0.7321428571428571,
+      "f1": 0.7735849056603774
+    },
+    "control": {
+      "claims": 221,
+      "confusion_matrix": {
+        "TN": 90,
+        "FN": 30,
+        "TP": 82,
+        "FP": 19
+      },
+      "accuracy": 0.7782805429864253,
+      "precision": 0.8118811881188119,
+      "recall": 0.7321428571428571,
+      "f1": 0.7699530516431925
+    },
+    "candidate": {
+      "claims": 221,
+      "confusion_matrix": {
+        "TN": 90,
+        "FN": 30,
+        "TP": 82,
+        "FP": 19
+      },
+      "accuracy": 0.7782805429864253,
+      "precision": 0.8118811881188119,
+      "recall": 0.7321428571428571,
+      "f1": 0.7699530516431925
+    }
+  },
+  "transitions": {
+    "fixed_FP": 0,
+    "new_FP": 0,
+    "fixed_FN": 0,
+    "new_FN": 0
+  },
+  "changed_verdicts": 0,
+  "control_vs_archived_flips": 1,
+  "reviewer_api_usage_mixed_fresh_and_cached": {
+    "control": {
+      "input_tokens": 48598,
+      "output_tokens": 9125,
+      "total_tokens": 57723
+    },
+    "candidate": {
+      "input_tokens": 50183,
+      "output_tokens": 8420,
+      "total_tokens": 58603
+    }
+  },
+  "gate_passed": false
+}

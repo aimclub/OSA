@@ -1,0 +1,387 @@
+{
+  "mode": "offline_input_audit_not_quality",
+  "new_model_requests": 0,
+  "units": [
+    {
+      "paper_id": "5iENGLEJKG",
+      "claims": 14,
+      "review_targets": 1,
+      "context_changed": false,
+      "extra_input_tokens": 0,
+      "call_context": {
+        "strategy": "same_file_python_ast",
+        "status": "unchanged",
+        "token_budget": 2307,
+        "files": [
+          {
+            "path": "imagenet_typographical_attack.ipynb",
+            "status": "unsupported_source",
+            "source_sha256": "cd3f4f0df59886183916212c48dd22a4ed2beb9bd431fc6de33e788634ed682d",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          }
+        ],
+        "before_input_tokens": 1507,
+        "after_input_tokens": 1507
+      }
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "claims": 47,
+      "review_targets": 14,
+      "context_changed": true,
+      "extra_input_tokens": 223,
+      "call_context": {
+        "strategy": "same_file_python_ast",
+        "status": "added",
+        "token_budget": 10063,
+        "files": [
+          {
+            "path": "datautils.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "1d8d21cad39ab98488b5582a8212d731de5182875eb24f4e7a48efda7adeea4d",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "lean_quantizer.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "e197942ffdd15939362dfb1a973b67d4d3711eb09a1d8b3fbecedb208fdb37d0",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "llama.py",
+            "status": "candidates",
+            "source_sha256": "07a1c5b43ec4280954b3a681234afe82dd49d832a9d4742ad46b777d639c2fe1",
+            "selected_calls": [
+              {
+                "symbol": "llama_sequential",
+                "call_line": 332
+              }
+            ],
+            "skipped_budget": 0,
+            "source_line_ranges": [
+              [
+                319,
+                333
+              ],
+              [
+                338,
+                342
+              ]
+            ]
+          },
+          {
+            "path": "quant.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "24cdb6edbb91abfb032251c8b2965005304ac72d68b50ae4e7135a1813f0d172",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          }
+        ],
+        "before_input_tokens": 9263,
+        "after_input_tokens": 9486
+      }
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "claims": 35,
+      "review_targets": 13,
+      "context_changed": false,
+      "extra_input_tokens": 0,
+      "call_context": {
+        "strategy": "same_file_python_ast",
+        "status": "unchanged",
+        "token_budget": 6072,
+        "files": [
+          {
+            "path": "model_jta.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "a8441d51a30ae9c4e046cdfed072f7a77a74fce1c31a35d4a4ef3e929ac53198",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "configs/jta_all_visual_cues.yaml",
+            "status": "unsupported_source",
+            "source_sha256": "446be932d77b4f327732f88dbdc83a503dd675a5622ad063cf6c26a3c41a4301",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          }
+        ],
+        "before_input_tokens": 5272,
+        "after_input_tokens": 5272
+      }
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "claims": 50,
+      "review_targets": 27,
+      "context_changed": true,
+      "extra_input_tokens": 714,
+      "call_context": {
+        "strategy": "same_file_python_ast",
+        "status": "added",
+        "token_budget": 11644,
+        "files": [
+          {
+            "path": "watermark_model.py",
+            "status": "candidates",
+            "source_sha256": "cdbb5c189ff11989ce7a51842f3e9ccc5ef4a2137812a782e5f0f89729e916a2",
+            "selected_calls": [
+              {
+                "symbol": "WatermarkLogitsProcessor",
+                "call_line": 292
+              },
+              {
+                "symbol": "CustomLogitsProcessor",
+                "call_line": 300
+              },
+              {
+                "symbol": "Watermark",
+                "call_line": 411
+              }
+            ],
+            "skipped_budget": 0,
+            "source_line_ranges": [
+              [
+                271,
+                271
+              ],
+              [
+                279,
+                281
+              ],
+              [
+                283,
+                285
+              ],
+              [
+                287,
+                289
+              ],
+              [
+                291,
+                301
+              ],
+              [
+                393,
+                404
+              ],
+              [
+                406,
+                412
+              ]
+            ]
+          },
+          {
+            "path": "detector.py",
+            "status": "candidates",
+            "source_sha256": "ef86e8e9769f8b65d01989ecb8fecbc16c3fab51b0022e39e9ed41cea897ce11",
+            "selected_calls": [],
+            "skipped_budget": 1,
+            "source_line_ranges": []
+          },
+          {
+            "path": "model_key.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "b63dc4d7c1b3241f4277663acc423eef8f6325bbe485c96255947aba0cba1b13",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "util/bit_util.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "22c39a2da4200c7f12a307d85f76d850a193126f421a6195652b927c2dbee97a",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "generate_data.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "bff689e3c1ac9010fe1e44ed31738b492d50b15429f2358bc7f7eefef8ec6c74",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          }
+        ],
+        "before_input_tokens": 10844,
+        "after_input_tokens": 11558
+      }
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "claims": 44,
+      "review_targets": 25,
+      "context_changed": false,
+      "extra_input_tokens": 0,
+      "call_context": {
+        "strategy": "same_file_python_ast",
+        "status": "unchanged",
+        "token_budget": 8652,
+        "files": [
+          {
+            "path": "runners/train_runner.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "6260d123e0cddeaccf47df21d4a78ea93bcdb6f212ec01d6734542b7926743f2",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "exp/config/mag_cs/train.yaml",
+            "status": "unsupported_source",
+            "source_sha256": "c69757a775cbe050567a91cd28db8de644d6656be0f51ed14e8894554bfdf058",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "exp/config/mag_cs/encoder.yaml",
+            "status": "unsupported_source",
+            "source_sha256": "4e258cf74ec8590e8b05adc40a71dc35fbb7513b1e42ab3d3d26574cb346e61f",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "exp/run.py",
+            "status": "no_additional_call_context",
+            "source_sha256": "6871fe1e88e3503f868b545048b4e462d8e1eed4f255a93a2b140bea7721631d",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "exp/config/mag_cs/dset.yaml",
+            "status": "unsupported_source",
+            "source_sha256": "3a3ff6687bc08a354f9a968754f92e15553a599b65475c30855748dc2207aaab",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          }
+        ],
+        "before_input_tokens": 7852,
+        "after_input_tokens": 7852
+      }
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "claims": 31,
+      "review_targets": 10,
+      "context_changed": true,
+      "extra_input_tokens": 486,
+      "call_context": {
+        "strategy": "same_file_python_ast",
+        "status": "added",
+        "token_budget": 10961,
+        "files": [
+          {
+            "path": "models.py",
+            "status": "candidates",
+            "source_sha256": "677cfa2cf5a7db122abd014d6d92d7ac5f39745f571773a6adcc26c7d2f33d89",
+            "selected_calls": [
+              {
+                "symbol": "SiT",
+                "call_line": 328
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 331
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 334
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 337
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 340
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 343
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 346
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 349
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 352
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 355
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 358
+              },
+              {
+                "symbol": "SiT",
+                "call_line": 361
+              }
+            ],
+            "skipped_budget": 0,
+            "source_line_ranges": [
+              [
+                327,
+                362
+              ]
+            ]
+          },
+          {
+            "path": "train.py",
+            "status": "unparseable_source",
+            "source_sha256": "814b6e8eab404c79a47a8834a6f1b8c4ab957f7c0e8a044598baca7406d4c076",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "run_SiT.ipynb",
+            "status": "unsupported_source",
+            "source_sha256": "ed1f3835e8a98a6ef93fca050c45aa32d2a969e1619f49184eb4dc8c5f0607ca",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          },
+          {
+            "path": "sample_ddp.py",
+            "status": "no_named_symbol",
+            "source_sha256": "647872b8f9c0ddcbe9e26dc0e6cb11a6e7b5d160bdedc6387db7b5063a96a534",
+            "selected_calls": [],
+            "skipped_budget": 0,
+            "source_line_ranges": []
+          }
+        ],
+        "before_input_tokens": 10161,
+        "after_input_tokens": 10647
+      }
+    }
+  ],
+  "planned_new_requests": 6,
+  "claims": 221,
+  "review_targets": 90,
+  "changed_units": 3,
+  "unchanged_cached_units": 3,
+  "extra_input_tokens": 1423,
+  "frozen_plan_sha256": "3b38ed48440fa430f7a74e6a8ea0e9c3529fc8df8c01616cdb62fd536a124135"
+}

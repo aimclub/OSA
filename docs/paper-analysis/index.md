@@ -298,3 +298,34 @@ this preserves any earlier evidence-recheck history. Failures store an exception
 The conditional six-paper pilot fixed 2 FP and introduced 1 FN; F1 rose only 0.15 percentage points at 1.68×
 combined tokens. It failed the predefined quality gate and remains disabled. See the
 [frozen protocol](changes-009-positive-review.md) and [results and error analysis](results-009-positive-review.md).
+
+## Optional call-site and configuration context for the reviewer
+
+```toml
+[paper_analysis.verification]
+review_positive_claims = true
+review_call_context = true
+```
+
+`review_call_context` defaults to `false` and has no effect unless the positive reviewer is enabled. It reuses the
+full text of Python files already read by verification or source recheck. For the reviewer's cited files, local AST
+retrieval finds direct calls to locally named functions/classes mentioned in claims or initial explanations, related
+same-scope/global assignments (up to two hops), and matching argparse options, including `dest`. Short enclosing
+function/control headers and exact source line windows are supplied. Existing reviewer targets, original excerpts,
+system prompt and request count stay unchanged. No source files are executed or newly opened by this feature.
+
+These are static candidates, not a resolved runtime call graph or proof that a configuration was active. Imported
+symbols, object method calls, dynamic overrides, external config files and notebook call graphs are outside this
+first implementation. Unparseable, oversized and unsupported sources leave the original request intact.
+
+After the existing 2× budget selects reviewer targets, the option may append up to `min(800, 20% of original
+pre-paper input)` tokens per request, also respecting the configured model window/output reserve. Thus the local
+combined input cap becomes at most 2.2× the initial pre-paper input; output/retries and a separate source recheck
+are additional. Source windows are added as whole bundles, without evicting claims or original code.
+
+`positive_review.call_context` records actual token counts/budget, source text hashes, exact inclusive line ranges,
+selected call lines and budget skips. Exact contradiction quotes may come from one of that claim's added same-file
+windows; quotes spanning gaps between windows are rejected. The original `implementation.evidence_context`
+describes the initial/source-recheck request; additional reviewer windows are recorded separately.
+
+See the [step-10 protocol](changes-010-call-context.md) and [results](results-010-call-context.md) before enabling it.

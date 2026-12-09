@@ -1,0 +1,18 @@
+{
+  "new_api_requests": 6,
+  "new_api_usage": {
+    "input_tokens": 66835,
+    "output_tokens": 9993,
+    "total_tokens": 76828
+  },
+  "new_cost_usd": 0,
+  "historical_primary_total_tokens": 84365,
+  "mixed_reviewer_control_total_tokens": 57723,
+  "mixed_reviewer_candidate_total_tokens": 58603,
+  "reviewer_total_ratio": 1.015245222874764,
+  "estimated_end_to_end_control_tokens": 142088,
+  "estimated_end_to_end_candidate_tokens": 142968,
+  "estimated_end_to_end_ratio_to_control": 1.0061933449693148,
+  "estimated_candidate_total_ratio_to_primary": 1.6946364013512714,
+  "note": "Production estimates combine historical primary usage and mixed fresh/cached reviewer usage; actual new API usage is separate."
+}
