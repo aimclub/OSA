@@ -1,0 +1,522 @@
+{
+  "mode": "fresh_paired_development_not_full_benchmark",
+  "planned_papers": 6,
+  "planned_claims": 221,
+  "paired_claims": 221,
+  "coverage": [
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": 2,
+      "claims": 14,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": 1,
+      "claims": 47,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "batch_number": 1,
+      "claims": 35,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": 1,
+      "claims": 50,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": 1,
+      "claims": 44,
+      "control": "completed",
+      "candidate": "completed"
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "batch_number": 1,
+      "claims": 31,
+      "control": "completed",
+      "candidate": "completed"
+    }
+  ],
+  "metrics": {
+    "control": {
+      "claims": 221,
+      "confusion_matrix": {
+        "FP": 28,
+        "FN": 25,
+        "TN": 81,
+        "TP": 87
+      },
+      "accuracy": 0.7601809954751131,
+      "precision": 0.7565217391304347,
+      "recall": 0.7767857142857143,
+      "f1": 0.7665198237885462
+    },
+    "candidate": {
+      "claims": 221,
+      "confusion_matrix": {
+        "FP": 35,
+        "FN": 26,
+        "TP": 86,
+        "TN": 74
+      },
+      "accuracy": 0.7239819004524887,
+      "precision": 0.7107438016528925,
+      "recall": 0.7678571428571429,
+      "f1": 0.7381974248927039
+    }
+  },
+  "transitions": {
+    "FP->FP": 19,
+    "FN->FN": 20,
+    "TN->FP": 16,
+    "FN->TP": 5,
+    "TP->TP": 81,
+    "FP->TN": 9,
+    "TP->FN": 6,
+    "TN->TN": 65
+  },
+  "acceptance_gates": {
+    "all_pairs_completed": true,
+    "precision_not_lower": false,
+    "f1_improved": false,
+    "recall_loss_at_most_1pp": true
+  },
+  "passes_development_gate": false,
+  "usage": {
+    "control": {
+      "responses": 6,
+      "input_tokens": 68751,
+      "output_tokens": 14774,
+      "total_tokens": 83525,
+      "reported_cost_usd": 0
+    },
+    "candidate": {
+      "responses": 6,
+      "input_tokens": 68200,
+      "output_tokens": 17003,
+      "total_tokens": 85203,
+      "reported_cost_usd": 0
+    }
+  },
+  "response_usage": [
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": 2,
+      "arm": "control",
+      "usage": {
+        "input_tokens": 9761,
+        "output_tokens": 1144,
+        "total_tokens": 10905,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": 2,
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 9666,
+        "output_tokens": 1245,
+        "total_tokens": 10911,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": 1,
+      "arm": "control",
+      "usage": {
+        "input_tokens": 11920,
+        "output_tokens": 2565,
+        "total_tokens": 14485,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": 1,
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 11857,
+        "output_tokens": 2792,
+        "total_tokens": 14649,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "batch_number": 1,
+      "arm": "control",
+      "usage": {
+        "input_tokens": 14195,
+        "output_tokens": 2295,
+        "total_tokens": 16490,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "batch_number": 1,
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 14126,
+        "output_tokens": 2676,
+        "total_tokens": 16802,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": 1,
+      "arm": "control",
+      "usage": {
+        "input_tokens": 11677,
+        "output_tokens": 3063,
+        "total_tokens": 14740,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": 1,
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 11677,
+        "output_tokens": 3758,
+        "total_tokens": 15435,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": 1,
+      "arm": "control",
+      "usage": {
+        "input_tokens": 8444,
+        "output_tokens": 3281,
+        "total_tokens": 11725,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": 1,
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 8347,
+        "output_tokens": 3379,
+        "total_tokens": 11726,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "batch_number": 1,
+      "arm": "control",
+      "usage": {
+        "input_tokens": 12754,
+        "output_tokens": 2426,
+        "total_tokens": 15180,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "batch_number": 1,
+      "arm": "candidate",
+      "usage": {
+        "input_tokens": 12527,
+        "output_tokens": 3153,
+        "total_tokens": 15680,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 0
+        }
+      },
+      "cost": 0,
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+    }
+  ],
+  "per_paper": {
+    "5iENGLEJKG": {
+      "control": {
+        "claims": 14,
+        "confusion_matrix": {
+          "FP": 2,
+          "FN": 4,
+          "TN": 3,
+          "TP": 5
+        },
+        "accuracy": 0.5714285714285714,
+        "precision": 0.7142857142857143,
+        "recall": 0.5555555555555556,
+        "f1": 0.625
+      },
+      "candidate": {
+        "claims": 14,
+        "confusion_matrix": {
+          "FP": 4,
+          "FN": 5,
+          "TP": 4,
+          "TN": 1
+        },
+        "accuracy": 0.35714285714285715,
+        "precision": 0.5,
+        "recall": 0.4444444444444444,
+        "f1": 0.47058823529411764
+      }
+    },
+    "ISqx8giekS": {
+      "control": {
+        "claims": 47,
+        "confusion_matrix": {
+          "TP": 12,
+          "TN": 27,
+          "FN": 8
+        },
+        "accuracy": 0.8297872340425532,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      "candidate": {
+        "claims": 47,
+        "confusion_matrix": {
+          "TP": 13,
+          "TN": 22,
+          "FP": 5,
+          "FN": 7
+        },
+        "accuracy": 0.7446808510638298,
+        "precision": 0.7222222222222222,
+        "recall": 0.65,
+        "f1": 0.6842105263157895
+      }
+    },
+    "SQpnEfv9WH": {
+      "control": {
+        "claims": 35,
+        "confusion_matrix": {
+          "TP": 13,
+          "FN": 4,
+          "FP": 3,
+          "TN": 15
+        },
+        "accuracy": 0.8,
+        "precision": 0.8125,
+        "recall": 0.7647058823529411,
+        "f1": 0.7878787878787878
+      },
+      "candidate": {
+        "claims": 35,
+        "confusion_matrix": {
+          "TP": 13,
+          "FN": 4,
+          "FP": 3,
+          "TN": 15
+        },
+        "accuracy": 0.8,
+        "precision": 0.8125,
+        "recall": 0.7647058823529411,
+        "f1": 0.7878787878787878
+      }
+    },
+    "gMLQwKDY3N": {
+      "control": {
+        "claims": 50,
+        "confusion_matrix": {
+          "TP": 25,
+          "FN": 4,
+          "TN": 14,
+          "FP": 7
+        },
+        "accuracy": 0.78,
+        "precision": 0.78125,
+        "recall": 0.8620689655172413,
+        "f1": 0.819672131147541
+      },
+      "candidate": {
+        "claims": 50,
+        "confusion_matrix": {
+          "TP": 26,
+          "FN": 3,
+          "FP": 9,
+          "TN": 12
+        },
+        "accuracy": 0.76,
+        "precision": 0.7428571428571429,
+        "recall": 0.896551724137931,
+        "f1": 0.8125
+      }
+    },
+    "kSvoX0xdlO": {
+      "control": {
+        "claims": 44,
+        "confusion_matrix": {
+          "TP": 24,
+          "FN": 4,
+          "FP": 7,
+          "TN": 9
+        },
+        "accuracy": 0.75,
+        "precision": 0.7741935483870968,
+        "recall": 0.8571428571428571,
+        "f1": 0.8135593220338984
+      },
+      "candidate": {
+        "claims": 44,
+        "confusion_matrix": {
+          "TP": 25,
+          "FN": 3,
+          "FP": 11,
+          "TN": 5
+        },
+        "accuracy": 0.6818181818181818,
+        "precision": 0.6944444444444444,
+        "recall": 0.8928571428571429,
+        "f1": 0.78125
+      }
+    },
+    "x3jRzVAltZ": {
+      "control": {
+        "claims": 31,
+        "confusion_matrix": {
+          "TP": 8,
+          "TN": 13,
+          "FP": 9,
+          "FN": 1
+        },
+        "accuracy": 0.6774193548387096,
+        "precision": 0.47058823529411764,
+        "recall": 0.8888888888888888,
+        "f1": 0.6153846153846154
+      },
+      "candidate": {
+        "claims": 31,
+        "confusion_matrix": {
+          "FN": 4,
+          "TN": 19,
+          "TP": 5,
+          "FP": 3
+        },
+        "accuracy": 0.7741935483870968,
+        "precision": 0.625,
+        "recall": 0.5555555555555556,
+        "f1": 0.5882352941176471
+      }
+    }
+  }
+}

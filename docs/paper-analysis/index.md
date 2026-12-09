@@ -211,7 +211,8 @@ the final published decisions. See [the step-2 experiment](changes-002-evidence-
 claim_relevant_context = true
 ```
 
-Disabled by default pending model-quality evaluation. Within the same selected source files, this selects
+Disabled by default: the first paired development evaluation did not improve quality
+([results](results-005-relevant-context.md)). Within the same selected source files, this selects
 functions/classes and line windows matching the current batch's claim terms. It makes no additional model
 requests or file reads. Complete short files stay unchanged; no useful match falls back to the original head.
 Per-file, whole-context and whole-user-message token caps prevent increasing the original input budget.
