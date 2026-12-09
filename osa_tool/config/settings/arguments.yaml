@@ -157,7 +157,7 @@ settings:
   repository:
     aliases: [ "-r", "--repository" ]
     type: str
-    description: "URL of the GitHub repository"
+    description: "Git repository URL, local Git checkout, or path to a ZIP snapshot. A successfully unpacked ZIP is removed."
     required: true
 
   mode:

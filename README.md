@@ -198,6 +198,21 @@ Run Open-Source-Advisor using the following command:
 python -m osa_tool.run -r {repository} [--api {api}] [--base-url {base_url}] [--model {model_name}] [--attachment {article}] [--convert-notebooks {notebook_paths}]
 ```
 
+To process an uploaded repository snapshot, pass its ZIP path to `--repository`.
+
+```sh
+osa-tool --repository ./project.zip --output ./results
+```
+
+OSA installs the working copy in `./results/project` and removes the upload after installation. If cleanup fails, OSA
+logs a warning and continues with the installed copy. ZIP files inside a project stay intact. If an archive contains
+only another ZIP at its root, OSA unwraps it. A sole top-level folder becomes the project root when its name matches
+the archive stem or ends in `-main`, `-master`, or the supplied branch suffix. Other folders retain their paths.
+OSA ignores macOS archive metadata and embedded Git metadata. Extraction allows up to 100,000 entries and 2 GiB of
+expanded data across 16 nested wrappers, with a 32 MiB central directory limit per archive.
+The working copy starts with a fresh Git commit and supports local processing. Use a Git URL for publishing or a Git
+checkout with history for `--based-on-date`.
+
 **Using `docker`** &nbsp;
 [<img align="center" src="https://img.shields.io/badge/Docker-2CA5E0.svg?style={badge_style}&logo=docker&logoColor=white" />](https://www.docker.com/)
 
@@ -219,7 +234,7 @@ documentation, see the [Workflow Generator README](./osa_tool/operations/codebas
 
 | Flag                   | Description                                                                         | Default                        |
 |------------------------|-------------------------------------------------------------------------------------|--------------------------------|
-| `-r`, `--repository`   | URL of the GitHub/GitLab/Gitverse repository (**Mandatory**)                        |                                |
+| `-r`, `--repository`   | Git repository URL, local Git checkout, or ZIP snapshot                            |                                |
 | `-b`, `--branch`       | Branch name of the repository                                                       | Default branch                 |
 | `--based-on-date`      | Analyse the repository version closest to the given date (forces no fork / no PR)   | `None`                         |
 | `-o`, `--output`       | Path to the output directory                                                        | Current working directory      |

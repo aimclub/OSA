@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from osa_tool.config.settings import ConfigManager
+from osa_tool.core.git.archive import is_repository_zip, unpack_repository_zip
 from osa_tool.operations.analysis.notebook_report.report_maker import NotebookReportGenerator
 from osa_tool.core.git.git_agent import (
     GitHubAgent,
@@ -77,6 +78,7 @@ def main():
         validate_paper_analysis_args(parser, args)
         configure_focused_tool_logging(str(args.repository))
         try:
+            prepare_zip_input(args)
             result = run_paper_analysis(args)
         except Exception as exc:
             logger.exception("Paper analysis failed: %s", exc)
@@ -90,11 +92,7 @@ def main():
     try:
         logs_dir = os.path.join(os.path.dirname(osa_project_root()), "logs")
         setup_logging(parse_folder_name(args.repository), logs_dir)
-        # Switch to output directory if present
-        if args.output:
-            output_path = switch_to_output_directory(args.output)
-            if os.path.isdir(args.repository):
-                args.repository = str(prepare_local_output_repository(args.repository, output_path))
+        prepare_repository_input(args)
 
         # Load configurations and update
         config_manager = ConfigManager(args)
@@ -307,6 +305,33 @@ def main():
     if exit_code and clone_dir is not None and clone_dir.exists():
         logger.info("Working copy retained at %s", clone_dir)
     sys.exit(exit_code)
+
+
+def prepare_zip_input(args) -> Path | None:
+    """Replace a ZIP argument with its prepared local working copy."""
+    if not is_repository_zip(args.repository):
+        return None
+
+    if getattr(args, "config_file", None):
+        args.config_file = str(Path(args.config_file).expanduser().resolve())
+        if not Path(args.config_file).is_file():
+            raise FileNotFoundError(f"Custom configuration file not found: {args.config_file}")
+    if getattr(args, "based_on_date", None) or getattr(args, "_cli_defaults", {}).get("based_on_date"):
+        raise ValueError("--based-on-date requires Git history. Use a Git URL or a local Git checkout.")
+    snapshot = unpack_repository_zip(args.repository, args.output or Path.cwd(), getattr(args, "branch", None))
+    args.repository = str(snapshot)
+    logger.info("Repository ZIP extracted to %s", snapshot)
+    return snapshot
+
+
+def prepare_repository_input(args) -> Path | None:
+    """Prepare local inputs and select the directory used for repository processing."""
+    snapshot = prepare_zip_input(args)
+    if args.output:
+        output_path = switch_to_output_directory(Path(args.output).expanduser())
+        if snapshot is None and os.path.isdir(args.repository):
+            args.repository = str(prepare_local_output_repository(args.repository, output_path))
+    return snapshot
 
 
 def resolve_publishing_options(args, git_agent: GitAgent) -> tuple[bool, bool]:

@@ -163,6 +163,10 @@ Run Open-Source-Advisor using the following command:
 python -m osa_tool.run -r {repository} [--api {api}] [--base-url {base_url}] [--model {model_name}] [--attachment {article}]
 ```
 
+Use `osa-tool --repository ./project.zip --output ./results` to process a ZIP snapshot. OSA preserves ZIP assets inside the project
+and saves a Git working copy in `./results/project`. It removes the uploaded ZIP
+after installing the working copy. Use a Git checkout with history for `--based-on-date`.
+
 **Using `docker`** &nbsp;
 [<img align="center" src="https://img.shields.io/badge/Docker-2CA5E0.svg?style={badge_style}&logo=docker&logoColor=white" />](https://www.docker.com/)
 
@@ -184,7 +188,7 @@ documentation, see the [GitHub Action Workflow Generator README](workflow-genera
 
 | Flag                   | Description                                                                         | Default                     |
 |------------------------|-------------------------------------------------------------------------------------|-----------------------------|
-| `-r`, `--repository`   | URL of the GitHub/GitLab/Gitverse repository (**Mandatory**)                        |                             |
+| `-r`, `--repository`   | Git repository URL, local Git checkout, or ZIP snapshot                            |                             |
 | `-b`, `--branch`       | Branch name of the repository                                                       | Default branch              |
 | `--based-on-date`      | Analyse the repository version closest to the given date (forces no fork / no PR)   | `None`                      |
 | `-o`, `--output`       | Path to the output directory                                                        | Current working directory   |

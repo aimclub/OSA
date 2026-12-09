@@ -27,9 +27,9 @@ def collect_user_input() -> InitialChatInput:
 
     repo_url = ""
     while not repo_url:
-        repo_url = console.input("[cyan]Repository URL:[/] ").strip()  # todo add repo_url validation
+        repo_url = console.input("[cyan]Git URL, local repository path, or ZIP path:[/] ").strip()
         if not repo_url:
-            console.print("[red]Repository URL is required![/]")
+            console.print("[red]A repository is required![/]")
 
     user_request = ""
     while not user_request:

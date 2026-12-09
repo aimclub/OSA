@@ -64,6 +64,9 @@ osa-tool --paper-analysis \
   --paper-output-dir ./analysis
 ```
 
+`--repository` also accepts a local ZIP snapshot. OSA removes the upload after preparing the local Git working copy.
+`--paper-output-dir` continues to determine where the analysis reports are written.
+
 The option reference below is generated from the same metadata used by `osa-tool --help`.
 
 <!-- BEGIN GENERATED: paper-analysis-options -->

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import stat
 import sys
 import uuid
 from contextlib import contextmanager
@@ -20,15 +21,10 @@ from osa_tool.core.models.agent_status import AgentStatus
 from osa_tool.osa_agent.context import AgentContext
 from osa_tool.osa_agent.graph import build_graph
 from osa_tool.osa_agent.state import OSAState
-from osa_tool.run import initialize_git_platform, resolve_publishing_options
+from osa_tool.run import initialize_git_platform, prepare_repository_input, resolve_publishing_options
 from osa_tool.ui.input_for_chat import _web_question_handler
 from osa_tool.utils.logger import logger, setup_logging
-from osa_tool.utils.utils import (
-    osa_project_root,
-    parse_folder_name,
-    prepare_local_output_repository,
-    switch_to_output_directory,
-)
+from osa_tool.utils.utils import is_path, osa_project_root, parse_folder_name
 
 
 class ChatProtocolError(ValueError):
@@ -180,15 +176,23 @@ def _artifact_events(state: OSAState) -> list[dict[str, str]]:
 def _run(args, io: JsonLineChatIO) -> int:
     start = io.read_start()
     args.repository = start["repository"]
-    output_dir = Path(args.output).resolve() if args.output else None
-    io.output_dir = output_dir
+    if is_path(args.repository) and Path(args.repository).suffix.lower() == ".zip":
+        upload_dir = getattr(args, "upload_dir", None)
+        if not upload_dir:
+            raise ChatProtocolError("Web ZIP uploads require a private --upload-dir for this session")
+        session_dir = Path(upload_dir).expanduser().resolve(strict=True)
+        upload = session_dir / args.repository
+        if upload.parent != session_dir:
+            raise ChatProtocolError("Repository ZIP must be directly inside the session upload directory")
+        if not stat.S_ISREG(upload.lstat().st_mode):
+            raise ChatProtocolError("The session upload must be a regular ZIP file")
+        args.repository = str(upload)
+    output_dir = Path(args.output).expanduser().resolve() if args.output else None
     logs_dir = args.log_dir or str(Path(osa_project_root()).parent / "logs")
     setup_logging(parse_folder_name(args.repository), logs_dir)
 
-    if output_dir is not None:
-        switch_to_output_directory(output_dir)
-        if os.path.isdir(args.repository):
-            args.repository = str(prepare_local_output_repository(args.repository, output_dir))
+    snapshot = prepare_repository_input(args)
+    io.output_dir = output_dir or snapshot
 
     config_manager = ConfigManager(args)
     git_agent, workflow_manager = initialize_git_platform(args, config_manager)
@@ -206,7 +210,7 @@ def _run(args, io: JsonLineChatIO) -> int:
         )
     )
     state = OSAState(
-        repo_url=start["repository"],
+        repo_url=args.repository,
         attachment=start["attachment"],
         active_request=start["request"],
         active_request_source="user",
@@ -229,7 +233,7 @@ def _run(args, io: JsonLineChatIO) -> int:
         "completed",
         summary=state.final_summary or "Run completed",
         tasks=_task_results(state),
-        artifacts=_artifact_paths(state, output_dir),
+        artifacts=_artifact_paths(state, io.output_dir),
         pull_request_url=state.pull_request_url,
     )
     return 0

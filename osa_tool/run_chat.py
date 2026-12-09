@@ -8,16 +8,11 @@ from osa_tool.core.models.agent_status import AgentStatus
 from osa_tool.osa_agent.context import AgentContext
 from osa_tool.osa_agent.graph import build_graph
 from osa_tool.osa_agent.state import OSAState
-from osa_tool.run import initialize_git_platform, resolve_publishing_options
+from osa_tool.run import initialize_git_platform, prepare_repository_input, resolve_publishing_options
 from osa_tool.ui.input_for_chat import InitialChatInput, collect_user_input
 from osa_tool.utils.arguments_parser import build_parser_from_yaml
 from osa_tool.utils.logger import setup_logging, logger
-from osa_tool.utils.utils import (
-    osa_project_root,
-    parse_folder_name,
-    prepare_local_output_repository,
-    switch_to_output_directory,
-)
+from osa_tool.utils.utils import osa_project_root, parse_folder_name
 
 
 def main():
@@ -25,6 +20,7 @@ def main():
     parser = build_parser_from_yaml(extra_sections=["settings"])
     parser.add_argument("--web-chat", action="store_true", help="Use the JSON-lines web chat protocol.")
     parser.add_argument("--log-dir", help="Directory for OSA log files.")
+    parser.add_argument("--upload-dir", help="Private per-session directory for web chat ZIP uploads.")
     args = parser.parse_args()
 
     if args.web_chat:
@@ -41,10 +37,7 @@ def main():
     setup_logging(repo_name, logs_dir)
 
     args.repository = user_input.repo_url
-    if args.output:
-        output_path = switch_to_output_directory(args.output)
-        if os.path.isdir(args.repository):
-            args.repository = str(prepare_local_output_repository(args.repository, output_path))
+    prepare_repository_input(args)
 
     # Initialize infrastructure
     config_manager = ConfigManager(args)
@@ -66,7 +59,7 @@ def main():
 
     # Create initial state from user input
     initial_state = OSAState(
-        repo_url=user_input.repo_url,
+        repo_url=args.repository,
         attachment=user_input.attachment,
         active_request=user_input.user_request,
         active_request_source="user",
