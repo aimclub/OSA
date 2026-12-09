@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import os
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -625,7 +626,8 @@ def test_host_provider_status_strips_secrets_from_status_probe(monkeypatch):
     assert captured["env"]["CODEX_HOME"] == "/tmp/codex-home"
     assert captured["env"]["HTTPS_PROXY"] == "http://proxy.example:8080"
     assert captured["env"]["NO_PROXY"] == "localhost,127.0.0.1"
-    assert captured["env"]["http_proxy"] == "http://lower-proxy.example:8080"
+    # Windows normalizes environment variable names to upper case.
+    assert captured["env"]["HTTP_PROXY" if os.name == "nt" else "http_proxy"] == "http://lower-proxy.example:8080"
 
 
 def test_host_handler_limits_prompt_before_request(monkeypatch, mock_config_manager):
@@ -840,3 +842,39 @@ def test_payload_factory_without_system_message(mock_config_manager):
     assert model_settings.system_prompt in str(factory.roles[0])
     assert "User prompt" in str(factory.roles[1])
     assert payload["job_id"]
+
+
+@pytest.mark.asyncio
+async def test_async_request_with_images_uses_the_same_fallback_models(tmp_path, mock_config_manager, patch_llm_connector):
+    model_settings = mock_config_manager.get_model_settings("general")
+    model_settings.fallback_models = ["vision-fallback"]
+    handler = LangChainHandler(model_settings)
+    image = tmp_path / "page1.png"
+    image.write_bytes(b"not really a png")
+
+    class TextOnlyClient:
+        async def ainvoke(self, _messages):
+            raise RuntimeError("image input is not supported")
+
+    handler.client = TextOnlyClient()
+    assert await handler.async_request_with_images("read the page", images=[image], retry_delay=0) == "async response"
+    assert handler.last_successful_model == "vision-fallback"
+
+
+@pytest.mark.asyncio
+async def test_async_request_with_images_raises_the_last_error_when_every_model_fails(
+    tmp_path, mock_config_manager, patch_llm_connector
+):
+    model_settings = mock_config_manager.get_model_settings("general")
+    model_settings.fallback_models = []
+    handler = LangChainHandler(model_settings)
+    image = tmp_path / "page1.png"
+    image.write_bytes(b"not really a png")
+
+    class TextOnlyClient:
+        async def ainvoke(self, _messages):
+            raise RuntimeError("image input is not supported")
+
+    handler.client = TextOnlyClient()
+    with pytest.raises(RuntimeError, match="image input"):
+        await handler.async_request_with_images("read the page", images=[image], retry_delay=0)

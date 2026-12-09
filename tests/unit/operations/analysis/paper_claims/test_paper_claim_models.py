@@ -72,3 +72,16 @@ def test_pipeline_options_use_the_conservative_pdf_defaults():
     assert options.force_parser_refresh is False
     assert options.dedup_batch_size == 50
     assert options.marker == MarkerOptions(low_vram=True, process_isolation=True)
+
+
+def test_pair_reviews_read_old_claims_with_null_sources():
+    from osa_tool.operations.analysis.paper_claims.models import summarize_pair_reviews
+
+    claims = [{"claim_id": "a", "sources": None}, {"claim_id": "b", "sources": None}]
+    assert summarize_pair_reviews(claims, {}) == []
+    assert summarize_pair_reviews(claims, None) == []
+    side = {"claim_id": "a", "claim": "A"}
+    analysis = {"candidate_pairs": [{"pair_id": "p", "left": side, "right": {"claim_id": "b", "claim": "B"}}],
+                "decisions": [{"pair_id": "p", "status": "compatible", "reason": "Same run.", "evidence_ids": []}]}
+    review, = summarize_pair_reviews(claims, analysis)
+    assert (review.left.claim_id, review.right.claim_id) == ("a", "b")
