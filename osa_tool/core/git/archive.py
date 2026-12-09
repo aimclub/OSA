@@ -88,9 +88,12 @@ def _check_directory(stream: BinaryIO, remaining_entries: int) -> int:
     size = end[zipfile._ECD_SIZE]
     if size > _MAX_DIRECTORY_BYTES or end[zipfile._ECD_ENTRIES_TOTAL] > remaining_entries:
         raise ValueError("Repository ZIP exceeds the directory size or entry limit")
-    offset = end[zipfile._ECD_LOCATION] - size
+    directory_end = end[zipfile._ECD_LOCATION]
     if end[zipfile._ECD_SIGNATURE] == zipfile.stringEndArchive64:
-        offset -= zipfile.sizeEndCentDir64 + zipfile.sizeEndCentDir64Locator
+        # _ECD_LOCATION can refer to either end record, depending on Python's
+        # version. The parser leaves the stream just past the fixed ZIP64 record.
+        directory_end = stream.tell() - zipfile.sizeEndCentDir64
+    offset = directory_end - size
     if offset < 0:
         raise zipfile.BadZipFile("Invalid central directory offset")
     stream.seek(offset)

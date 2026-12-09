@@ -178,12 +178,15 @@ def test_wrapped_zip_shares_entry_budget(tmp_path, monkeypatch):
     assert list(tmp_path.iterdir()) == [source]
 
 
-def test_zip64_directory_with_archive_comment(tmp_path, monkeypatch):
+@pytest.mark.parametrize("prefix", [b"", b"Prepended data"])
+def test_zip64_directory_with_archive_comment(tmp_path, monkeypatch, prefix):
     monkeypatch.setattr(archive.zipfile, "ZIP_FILECOUNT_LIMIT", 1)
-    source = tmp_path / "upload.zip"
-    with ZipFile(source, "w") as zipped:
+    buffer = io.BytesIO()
+    with ZipFile(buffer, "w") as zipped:
         zipped.comment = b"Snapshot"
         zipped.writestr("one", "1")
         zipped.writestr("two", "2")
+    source = tmp_path / "upload.zip"
+    source.write_bytes(prefix + buffer.getvalue())
     root = unpack_repository_zip(str(source), tmp_path)
     assert (root / "two").read_text() == "2"
