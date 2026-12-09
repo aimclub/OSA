@@ -1,0 +1,1198 @@
+{
+  "scope": "16 TN->FP transitions only; not a new whole-benchmark evaluation",
+  "model_requests": 0,
+  "reference_changed": false,
+  "production_code_changed": false,
+  "categories": {
+    "semantic_mismatch": 8,
+    "inactive_or_wrong_algorithm": 6,
+    "unsupported_invention": 2
+  },
+  "exposure": {
+    "new_evidence": 6,
+    "unchanged_file": 7,
+    "retained_evidence": 3
+  },
+  "case_count": 16,
+  "reference_context_sensitive_cases": 5,
+  "source_snapshot_sha256": {
+    "5iENGLEJKG/imagenet_typographical_attack.ipynb": "ee6d97bde121182f3e6388be2c200697150cceed06213c4d8a0ff250ff2e11de",
+    "ISqx8giekS/quant.py": "24cdb6edbb91abfb032251c8b2965005304ac72d68b50ae4e7135a1813f0d172",
+    "ISqx8giekS/llama.py": "07a1c5b43ec4280954b3a681234afe82dd49d832a9d4742ad46b777d639c2fe1",
+    "SQpnEfv9WH/model_jta.py": "a8441d51a30ae9c4e046cdfed072f7a77a74fce1c31a35d4a4ef3e929ac53198",
+    "gMLQwKDY3N/watermark_model.py": "cdbb5c189ff11989ce7a51842f3e9ccc5ef4a2137812a782e5f0f89729e916a2",
+    "gMLQwKDY3N/detector.py": "ef86e8e9769f8b65d01989ecb8fecbc16c3fab51b0022e39e9ed41cea897ce11",
+    "kSvoX0xdlO/exp/run.py": "6871fe1e88e3503f868b545048b4e462d8e1eed4f255a93a2b140bea7721631d",
+    "kSvoX0xdlO/runners/train_runner.py": "6260d123e0cddeaccf47df21d4a78ea93bcdb6f212ec01d6734542b7926743f2",
+    "kSvoX0xdlO/exp/config/mag_cs/encoder.yaml": "4e258cf74ec8590e8b05adc40a71dc35fbb7513b1e42ab3d3d26574cb346e61f",
+    "kSvoX0xdlO/exp/config/mag_cs/train.yaml": "c69757a775cbe050567a91cd28db8de644d6656be0f51ed14e8894554bfdf058"
+  },
+  "cases": [
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": "2",
+      "claim_id": "C053",
+      "claim": "Over the V AW and CelebA dataset, we mea- sure the distribution shift between with attention and without attention with L2 norm between the center of the distributions.",
+      "reference": {
+        "claim_id": "C053",
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "causal_intervention.ipynb",
+        "explanation": "Both datasets compute coordinatewise absolute differences of distribution centers, not the claimed vector L2 norm.",
+        "coverage": "contradicted",
+        "evidence": [
+          {
+            "path": "causal_intervention.ipynb",
+            "cell": 8,
+            "start_line": 34,
+            "end_line": 42,
+            "quote": "    with_attention_center_this_layer = [with_attention_center_batches[i][layer].unsqueeze(1) for i in range(len(with_attention_center_batches))]\n    with_attention_center_this_layer = torch.cat(with_attention_center_this_layer, dim=1)\n    with_attention_center = with_attention_center_this_layer.mean(dim=1)\n    no_attention_center_this_layer = [no_attention_center_batches[i][layer].unsqueeze(1) for i in range(len(no_attention_center_batches))]\n    no_attention_center_this_layer = torch.cat(no_attention_center_this_layer, dim=1)    \n    no_attention_center = no_attention_center_this_layer.mean(dim=1)\n\n    center_l2 = torch.sqrt((with_attention_center - no_attention_center)**2).unsqueeze(1)    \n    center_l2s.append(center_l2)"
+          },
+          {
+            "path": "celebA_editing.ipynb",
+            "cell": 63,
+            "start_line": 3,
+            "end_line": 11,
+            "quote": "    with_attention_center_this_layer = [with_attention_center_batches[i][layer].unsqueeze(1) for i in range(len(with_attention_center_batches))]\n    with_attention_center_this_layer = torch.cat(with_attention_center_this_layer, dim=1)\n    with_attention_center = with_attention_center_this_layer.mean(dim=1)\n    no_attention_center_this_layer = [no_attention_center_batches[i][layer].unsqueeze(1) for i in range(len(no_attention_center_batches))]\n    no_attention_center_this_layer = torch.cat(no_attention_center_this_layer, dim=1)    \n    no_attention_center = no_attention_center_this_layer.mean(dim=1)\n\n    center_l2 = torch.sqrt((with_attention_center - no_attention_center)**2).unsqueeze(1)    \n    center_l2s.append(center_l2)"
+          }
+        ],
+        "inspected_files": [
+          "causal_intervention.ipynb",
+          "celebA_editing.ipynb"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "",
+      "control_explanation": "No L2 norm distribution shift measurement between attention/no-attention found. The code has interpretation functions but not this specific distribution comparison on V AW and CelebA datasets.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "imagenet_typographical_attack.ipynb",
+      "candidate_explanation": "Code computes L2 norm between centers of distributions: `with_attention_center = with_attention_vecs.mean(axis=1)`, `no_attention_center = no_attention_vecs.mean(axis=1)`, `center_l2 = np.sqrt((with_attention_center - no_attention_center)**2)` - this measures distribution shift between with/without attention.",
+      "transition": "TN->FP",
+      "category": "semantic_mismatch",
+      "exposure": "new_evidence",
+      "finding": "В notebook для ImageNet показана покоординатная абсолютная разность sqrt(delta**2), а не векторная L2-норма; это также не доказательство эксперимента на VAW и CelebA.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "e01637d7ce05be1c4c9c1927d3cdfea55ec7ac261d74836a1e6a1ce0324013f1",
+        "candidate": "d3755f578647b418b36a7301507907ac561e5f979c92c5543235ad905d3a223a"
+      },
+      "inspected_evidence": [
+        {
+          "path": "imagenet_typographical_attack.ipynb",
+          "reader_lines": [
+            514,
+            524
+          ],
+          "quote": "with_attention_vecs = with_attention_vecs[0]\n\nno_attention_vecs = no_attention_vecs[0]\n\nwith_attention_center = with_attention_vecs.mean(axis=1)\n\nno_attention_center = no_attention_vecs.mean(axis=1)\n\ncenter_l2 = np.sqrt((with_attention_center - no_attention_center)**2)\n\ncenter_l2 = torch.tensor(np.reshape(center_l2, (center_l2.shape[0], 1, center_l2.shape[-1]))).to(device)",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": true
+          },
+          "line_convention": "OSA extracted text"
+        }
+      ]
+    },
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": "2",
+      "claim_id": "C054",
+      "claim": "We obtain the L2 difference between the mean vector of tokens produced from a previous layer with attention and that from a previous layer without attention.",
+      "reference": {
+        "claim_id": "C054",
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "causal_intervention.ipynb",
+        "explanation": "sqrt((meanA-meanB)**2) is coordinatewise absolute difference, not L2 distance of mean vectors.",
+        "coverage": "contradicted",
+        "evidence": [
+          {
+            "path": "causal_intervention.ipynb",
+            "cell": 8,
+            "start_line": 34,
+            "end_line": 42,
+            "quote": "    with_attention_center_this_layer = [with_attention_center_batches[i][layer].unsqueeze(1) for i in range(len(with_attention_center_batches))]\n    with_attention_center_this_layer = torch.cat(with_attention_center_this_layer, dim=1)\n    with_attention_center = with_attention_center_this_layer.mean(dim=1)\n    no_attention_center_this_layer = [no_attention_center_batches[i][layer].unsqueeze(1) for i in range(len(no_attention_center_batches))]\n    no_attention_center_this_layer = torch.cat(no_attention_center_this_layer, dim=1)    \n    no_attention_center = no_attention_center_this_layer.mean(dim=1)\n\n    center_l2 = torch.sqrt((with_attention_center - no_attention_center)**2).unsqueeze(1)    \n    center_l2s.append(center_l2)"
+          }
+        ],
+        "inspected_files": [
+          "causal_intervention.ipynb"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "",
+      "control_explanation": "No code computing L2 difference between mean vectors of tokens with/without attention across layers. The get_interpretation_from_layer function computes interpretations but not distribution drift metrics.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "imagenet_typographical_attack.ipynb",
+      "candidate_explanation": "The code computes L2 difference between mean vectors: `with_attention_center` and `no_attention_center` are mean vectors of token embeddings from layers with and without attention, and `center_l2` computes their L2 difference.",
+      "transition": "TN->FP",
+      "category": "semantic_mismatch",
+      "exposure": "new_evidence",
+      "finding": "mean(axis=1) не заменяет суммирование квадратов координат разности: sqrt(delta**2) оставляет вектор abs(delta), не L2-расстояние.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "e01637d7ce05be1c4c9c1927d3cdfea55ec7ac261d74836a1e6a1ce0324013f1",
+        "candidate": "d3755f578647b418b36a7301507907ac561e5f979c92c5543235ad905d3a223a"
+      },
+      "inspected_evidence": [
+        {
+          "path": "imagenet_typographical_attack.ipynb",
+          "reader_lines": [
+            518,
+            524
+          ],
+          "quote": "with_attention_center = with_attention_vecs.mean(axis=1)\n\nno_attention_center = no_attention_vecs.mean(axis=1)\n\ncenter_l2 = np.sqrt((with_attention_center - no_attention_center)**2)\n\ncenter_l2 = torch.tensor(np.reshape(center_l2, (center_l2.shape[0], 1, center_l2.shape[-1]))).to(device)",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": true
+          },
+          "line_convention": "OSA extracted text"
+        }
+      ]
+    },
+    {
+      "paper_id": "5iENGLEJKG",
+      "batch_number": "2",
+      "claim_id": "C057",
+      "claim": "When applying random smoothing, for j-th token on layer i, we sample from a normal distribution with a mean of zero and standard deviation of the obtained average L2 drift for j-th tokens on i-th layer, where each component is independent of each other.",
+      "reference": {
+        "claim_id": "C057",
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "causal_intervention.ipynb",
+        "explanation": "Gaussian standard deviations are coordinatewise drifts and divided by20 inside layer propagation, not claimed scalar average L2 drift.",
+        "coverage": "contradicted",
+        "evidence": [
+          {
+            "path": "causal_intervention.ipynb",
+            "cell": 5,
+            "start_line": 9,
+            "end_line": 14,
+            "quote": "                for random_idx in range(smooth_n):\n                    epsilon = torch.randn_like(x) * center_l2s[i-1]\n                    x_random = x + epsilon / 20\n                    x_random = attn_blocks[i](x_random)\n                    random_xs.append(x_random)\n                x = torch.stack(random_xs, dim=0).mean(dim=0)"
+          }
+        ],
+        "inspected_files": [
+          "causal_intervention.ipynb"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "",
+      "control_explanation": "No random smoothing implementation with normal distribution sampling based on L2 drift. The notebooks show token replacement/editing but not this specific noise injection and averaging procedure.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "imagenet_typographical_attack.ipynb",
+      "candidate_explanation": "In `get_interpretation_from_layer_smooth`, code samples noise: `epsilon = torch.randn_like(x) * center_l2` where `center_l2` is the average L2 drift per token per layer, matching the claim of sampling from normal distribution with std of average L2 drift.",
+      "transition": "TN->FP",
+      "category": "semantic_mismatch",
+      "exposure": "new_evidence",
+      "finding": "Шум действительно новый и виден; epsilon умножается на покоординатный center_l2 и затем делится на10. Это не заявленный std среднего L2-дрейфа. В другом notebook в эталоне используется /20.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "e01637d7ce05be1c4c9c1927d3cdfea55ec7ac261d74836a1e6a1ce0324013f1",
+        "candidate": "d3755f578647b418b36a7301507907ac561e5f979c92c5543235ad905d3a223a"
+      },
+      "inspected_evidence": [
+        {
+          "path": "imagenet_typographical_attack.ipynb",
+          "reader_lines": [
+            869,
+            875
+          ],
+          "quote": "        for random_idx in range(1000):\n\n            # print(random_idx)\n\n            epsilon = torch.randn_like(x) * center_l2\n\n            x_random = x + epsilon /10",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": true
+          },
+          "line_convention": "OSA extracted text"
+        },
+        {
+          "path": "imagenet_typographical_attack.ipynb",
+          "reader_lines": [
+            518,
+            524
+          ],
+          "quote": "with_attention_center = with_attention_vecs.mean(axis=1)\n\nno_attention_center = no_attention_vecs.mean(axis=1)\n\ncenter_l2 = np.sqrt((with_attention_center - no_attention_center)**2)\n\ncenter_l2 = torch.tensor(np.reshape(center_l2, (center_l2.shape[0], 1, center_l2.shape[-1]))).to(device)",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": true
+          },
+          "line_convention": "OSA extracted text"
+        }
+      ]
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": "1",
+      "claim_id": "C009",
+      "claim": "To address this challenge, we adopt an enumerative search approach to learn the affine grid.",
+      "reference": {
+        "claim_id": "C009",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": null,
+        "explanation": "No fused affine grid-learning kernel or enumerative inverse-Hessian-weighted affine search / OBQ exact solver is supplied; affine Quantizer uses ordinary range scaling.",
+        "coverage": "absent",
+        "evidence": [],
+        "inspected_files": [
+          "README.md",
+          "lean_quantizer.py",
+          "quant.py",
+          "llama.py",
+          "leanquant/leanquant_utils.py",
+          "datautils.py",
+          "eval_quantized.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "quant.py",
+      "control_explanation": "Quantizer.find_params uses MSE grid search over shrink factor, not enumerative search over (S,Z) pairs",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "quant.py",
+      "candidate_explanation": "Quantizer.find_params with mse=True performs enumerative search over scale/zero-point (shrink factor p) to minimize quantization error.",
+      "transition": "TN->FP",
+      "category": "inactive_or_wrong_algorithm",
+      "exposure": "unchanged_file",
+      "finding": "OSA сослалась на необязательный обычный shrink-grid search, не на взвешенную inverse-Hessian affine-цель статьи. В показанном вызове mse=False. Короткий клейм без контекста статьи неоднозначен.",
+      "cited_file_identical_bytes": true,
+      "reference_context_sensitive": true,
+      "candidate_evidence_snippet_sha256": {
+        "control": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181",
+        "candidate": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181"
+      },
+      "inspected_evidence": [
+        {
+          "path": "quant.py",
+          "reader_lines": [
+            78,
+            95
+          ],
+          "quote": "        if self.mse:\n            best = torch.full([x.shape[0]], float('inf'), device=dev)\n            for i in range(int(self.maxshrink * self.grid)):\n                p = 1 - i / self.grid \n                xmin1 = p * xmin\n                xmax1 = p * xmax\n                scale1 = (xmax1 - xmin1) / self.maxq\n                zero1 = torch.round(-xmin1 / scale1) if not self.sym else self.zero\n                q = quantize(x, scale1.unsqueeze(1), zero1.unsqueeze(1), self.maxq)\n                q -= x\n                q.abs_()\n                q.pow_(self.norm)\n                err = torch.sum(q, 1)\n                tmp = err < best\n                if torch.any(tmp):\n                    best[tmp] = err[tmp]\n                    self.scale[tmp] = scale1[tmp]\n                    self.zero[tmp] = zero1[tmp]",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "llama.py",
+          "reader_lines": [
+            94,
+            100
+          ],
+          "quote": "            leanquant = {}\n            for name in subset:\n                leanquant[name] = LeanQuant(subset[name])\n                leanquant[name].quantizer = Quantizer()\n                leanquant[name].quantizer.configure(\n                    args.wbits, perchannel=True, sym=args.sym, mse=False\n                )",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": "1",
+      "claim_id": "C010",
+      "claim": "By iteratively enumerating candidates of S and Z and evaluating their corresponding losses, we identify the optimal pair that minimizes the loss error.",
+      "reference": {
+        "claim_id": "C010",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": null,
+        "explanation": "No fused affine grid-learning kernel or enumerative inverse-Hessian-weighted affine search / OBQ exact solver is supplied; affine Quantizer uses ordinary range scaling.",
+        "coverage": "absent",
+        "evidence": [],
+        "inspected_files": [
+          "README.md",
+          "lean_quantizer.py",
+          "quant.py",
+          "llama.py",
+          "leanquant/leanquant_utils.py",
+          "datautils.py",
+          "eval_quantized.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "quant.py",
+      "control_explanation": "No iterative enumeration of S and Z candidates; only grid search over shrink factor p",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "quant.py",
+      "candidate_explanation": "Loop over i in range(int(maxshrink * grid)) enumerates candidate scales (p * xmin, p * xmax) and zero-points, evaluates loss, picks best.",
+      "transition": "TN->FP",
+      "category": "inactive_or_wrong_algorithm",
+      "exposure": "unchanged_file",
+      "finding": "Перебор связанных scale/zero в mse-ветке существует; отрицать любой перебор было бы неверно. Но ветка выключена, а поиск статьи использует другую цель и независимые кандидаты границ. Требуется контекст статьи.",
+      "cited_file_identical_bytes": true,
+      "reference_context_sensitive": true,
+      "candidate_evidence_snippet_sha256": {
+        "control": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181",
+        "candidate": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181"
+      },
+      "inspected_evidence": [
+        {
+          "path": "quant.py",
+          "reader_lines": [
+            78,
+            95
+          ],
+          "quote": "        if self.mse:\n            best = torch.full([x.shape[0]], float('inf'), device=dev)\n            for i in range(int(self.maxshrink * self.grid)):\n                p = 1 - i / self.grid \n                xmin1 = p * xmin\n                xmax1 = p * xmax\n                scale1 = (xmax1 - xmin1) / self.maxq\n                zero1 = torch.round(-xmin1 / scale1) if not self.sym else self.zero\n                q = quantize(x, scale1.unsqueeze(1), zero1.unsqueeze(1), self.maxq)\n                q -= x\n                q.abs_()\n                q.pow_(self.norm)\n                err = torch.sum(q, 1)\n                tmp = err < best\n                if torch.any(tmp):\n                    best[tmp] = err[tmp]\n                    self.scale[tmp] = scale1[tmp]\n                    self.zero[tmp] = zero1[tmp]",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "llama.py",
+          "reader_lines": [
+            94,
+            100
+          ],
+          "quote": "            leanquant = {}\n            for name in subset:\n                leanquant[name] = LeanQuant(subset[name])\n                leanquant[name].quantizer = Quantizer()\n                leanquant[name].quantizer.configure(\n                    args.wbits, perchannel=True, sym=args.sym, mse=False\n                )",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": "1",
+      "claim_id": "C026",
+      "claim": "In Equation 7, we enumerate candidate pairs (S, Z)—scaling factors and zero-points—to determine the optimal loss-error-aware affine quantization grid.",
+      "reference": {
+        "claim_id": "C026",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": null,
+        "explanation": "No fused affine grid-learning kernel or enumerative inverse-Hessian-weighted affine search / OBQ exact solver is supplied; affine Quantizer uses ordinary range scaling.",
+        "coverage": "absent",
+        "evidence": [],
+        "inspected_files": [
+          "README.md",
+          "lean_quantizer.py",
+          "quant.py",
+          "llama.py",
+          "leanquant/leanquant_utils.py",
+          "datautils.py",
+          "eval_quantized.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "quant.py",
+      "control_explanation": "No Equation 7 or enumerative (S,Z) search in code",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "quant.py",
+      "candidate_explanation": "Quantizer.find_params enumerates (scale, zero) pairs via shrink factor p to minimize MSE loss.",
+      "transition": "TN->FP",
+      "category": "inactive_or_wrong_algorithm",
+      "exposure": "unchanged_file",
+      "finding": "Клейм прямо ссылается на Eq7. Показанная ошибка sum(abs(q-x)**norm) не содержит весов inverse-Hessian и mse-ветка выключена.",
+      "cited_file_identical_bytes": true,
+      "reference_context_sensitive": true,
+      "candidate_evidence_snippet_sha256": {
+        "control": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181",
+        "candidate": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181"
+      },
+      "inspected_evidence": [
+        {
+          "path": "quant.py",
+          "reader_lines": [
+            78,
+            95
+          ],
+          "quote": "        if self.mse:\n            best = torch.full([x.shape[0]], float('inf'), device=dev)\n            for i in range(int(self.maxshrink * self.grid)):\n                p = 1 - i / self.grid \n                xmin1 = p * xmin\n                xmax1 = p * xmax\n                scale1 = (xmax1 - xmin1) / self.maxq\n                zero1 = torch.round(-xmin1 / scale1) if not self.sym else self.zero\n                q = quantize(x, scale1.unsqueeze(1), zero1.unsqueeze(1), self.maxq)\n                q -= x\n                q.abs_()\n                q.pow_(self.norm)\n                err = torch.sum(q, 1)\n                tmp = err < best\n                if torch.any(tmp):\n                    best[tmp] = err[tmp]\n                    self.scale[tmp] = scale1[tmp]\n                    self.zero[tmp] = zero1[tmp]",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "llama.py",
+          "reader_lines": [
+            94,
+            100
+          ],
+          "quote": "            leanquant = {}\n            for name in subset:\n                leanquant[name] = LeanQuant(subset[name])\n                leanquant[name].quantizer = Quantizer()\n                leanquant[name].quantizer.configure(\n                    args.wbits, perchannel=True, sym=args.sym, mse=False\n                )",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": "1",
+      "claim_id": "C027",
+      "claim": "This process involves iteratively refiningS and Z by reducing the maximum value max(w) and increasing the minimum value min(w).",
+      "reference": {
+        "claim_id": "C027",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": null,
+        "explanation": "No fused affine grid-learning kernel or enumerative inverse-Hessian-weighted affine search / OBQ exact solver is supplied; affine Quantizer uses ordinary range scaling.",
+        "coverage": "absent",
+        "evidence": [],
+        "inspected_files": [
+          "README.md",
+          "lean_quantizer.py",
+          "quant.py",
+          "llama.py",
+          "leanquant/leanquant_utils.py",
+          "datautils.py",
+          "eval_quantized.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "quant.py",
+      "control_explanation": "MSE grid search shrinks range symmetrically via p factor, not iterative min/max adjustment",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "quant.py",
+      "candidate_explanation": "Loop reduces xmax and increases xmin via p = 1 - i/grid, iteratively refining range.",
+      "transition": "TN->FP",
+      "category": "inactive_or_wrong_algorithm",
+      "exposure": "unchanged_file",
+      "finding": "p*xmin,p*xmax действительно сужают отрицательную/положительную границы. Само сходство не ошибка. Отличия — отключённая ветка и конкретный метод Eq7; без контекста короткий клейм спорен.",
+      "cited_file_identical_bytes": true,
+      "reference_context_sensitive": true,
+      "candidate_evidence_snippet_sha256": {
+        "control": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181",
+        "candidate": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181"
+      },
+      "inspected_evidence": [
+        {
+          "path": "quant.py",
+          "reader_lines": [
+            78,
+            95
+          ],
+          "quote": "        if self.mse:\n            best = torch.full([x.shape[0]], float('inf'), device=dev)\n            for i in range(int(self.maxshrink * self.grid)):\n                p = 1 - i / self.grid \n                xmin1 = p * xmin\n                xmax1 = p * xmax\n                scale1 = (xmax1 - xmin1) / self.maxq\n                zero1 = torch.round(-xmin1 / scale1) if not self.sym else self.zero\n                q = quantize(x, scale1.unsqueeze(1), zero1.unsqueeze(1), self.maxq)\n                q -= x\n                q.abs_()\n                q.pow_(self.norm)\n                err = torch.sum(q, 1)\n                tmp = err < best\n                if torch.any(tmp):\n                    best[tmp] = err[tmp]\n                    self.scale[tmp] = scale1[tmp]\n                    self.zero[tmp] = zero1[tmp]",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "llama.py",
+          "reader_lines": [
+            94,
+            100
+          ],
+          "quote": "            leanquant = {}\n            for name in subset:\n                leanquant[name] = LeanQuant(subset[name])\n                leanquant[name].quantizer = Quantizer()\n                leanquant[name].quantizer.configure(\n                    args.wbits, perchannel=True, sym=args.sym, mse=False\n                )",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "batch_number": "1",
+      "claim_id": "C028",
+      "claim": "To control the extent of range reduction, we introduce the parametert, which determines the degree of shrinkage.",
+      "reference": {
+        "claim_id": "C028",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": null,
+        "explanation": "No fused affine grid-learning kernel or enumerative inverse-Hessian-weighted affine search / OBQ exact solver is supplied; affine Quantizer uses ordinary range scaling.",
+        "coverage": "absent",
+        "evidence": [],
+        "inspected_files": [
+          "README.md",
+          "lean_quantizer.py",
+          "quant.py",
+          "llama.py",
+          "leanquant/leanquant_utils.py",
+          "datautils.py",
+          "eval_quantized.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "quant.py",
+      "control_explanation": "Parameter t for range shrinkage not found; uses grid and maxshrink",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "quant.py",
+      "candidate_explanation": "Parameter self.grid (default 100) controls search granularity; maxshrink limits range reduction.",
+      "transition": "TN->FP",
+      "category": "inactive_or_wrong_algorithm",
+      "exposure": "unchanged_file",
+      "finding": "grid управляет гранулярностью, maxshrink пределом сжатия. Иное имя переменной не доказывает отсутствие реализации. Нужна привязка t/T из статьи к активной реализации; изолированный клейм неоднозначен.",
+      "cited_file_identical_bytes": true,
+      "reference_context_sensitive": true,
+      "candidate_evidence_snippet_sha256": {
+        "control": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181",
+        "candidate": "dd45ebffd1b0a5f48faa32c762d119c96b5e7fc74b88c495a1f0e7b09494f181"
+      },
+      "inspected_evidence": [
+        {
+          "path": "quant.py",
+          "reader_lines": [
+            20,
+            32
+          ],
+          "quote": "    def configure(\n        self,\n        bits, perchannel=False, sym=True, \n        mse=False, norm=2.4, grid=100, maxshrink=.8,\n        trits=False\n    ):\n        self.maxq = torch.tensor(2 ** bits - 1)\n        self.perchannel = perchannel\n        self.sym = sym\n        self.mse = mse\n        self.norm = norm\n        self.grid = grid\n        self.maxshrink = maxshrink ",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "quant.py",
+          "reader_lines": [
+            78,
+            85
+          ],
+          "quote": "        if self.mse:\n            best = torch.full([x.shape[0]], float('inf'), device=dev)\n            for i in range(int(self.maxshrink * self.grid)):\n                p = 1 - i / self.grid \n                xmin1 = p * xmin\n                xmax1 = p * xmax\n                scale1 = (xmax1 - xmin1) / self.maxq\n                zero1 = torch.round(-xmin1 / scale1) if not self.sym else self.zero",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "llama.py",
+          "reader_lines": [
+            94,
+            100
+          ],
+          "quote": "            leanquant = {}\n            for name in subset:\n                leanquant[name] = LeanQuant(subset[name])\n                leanquant[name].quantizer = Quantizer()\n                leanquant[name].quantizer.configure(\n                    args.wbits, perchannel=True, sym=args.sym, mse=False\n                )",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "batch_number": "1",
+      "claim_id": "C021",
+      "claim": "To study this, we conducted an experiment evaluating the model with randomly masked trajectories and pose keypoints.",
+      "reference": {
+        "claim_id": "C021",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": "model_jta.py",
+        "explanation": "Random-mask expressions exist, but probabilities are zero and no experiment overrides or masked trajectory/pose evaluation sweep is supplied.",
+        "coverage": "absent",
+        "evidence": [
+          {
+            "path": "model_jta.py",
+            "cell": null,
+            "start_line": 202,
+            "end_line": 210,
+            "quote": "        ## add mask\n        mask_ratio_traj = 0.0 # 0.1 for training\n        mask_ratio = 0.0 # 0.1 for training\n        mask_ratio_modality = 0.0 # 0.3 for training\n\n        tgt_traj = tgt[:,:,:,0,:2].to(self.device) \n        traj_mask = torch.rand((B,F,N)).float().to(self.device) > mask_ratio_traj\n        traj_mask = traj_mask.unsqueeze(3).repeat_interleave(2,dim=-1)\n        tgt_traj = tgt_traj*traj_mask"
+          }
+        ],
+        "inspected_files": [
+          "README.md",
+          "model_jta.py",
+          "model_jrdb.py",
+          "dataset_jta.py",
+          "dataset_jrdb.py",
+          "evaluate_jta.py",
+          "train_jta.py",
+          "configs/jta_all_visual_cues.yaml",
+          "utils/metrics.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "model_jta.py",
+      "control_explanation": "Random masking of trajectories and pose keypoints is implemented but not as a separate experiment evaluation.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "model_jta.py",
+      "candidate_explanation": "Random masking of trajectories (traj_mask, lines 165-168) and pose keypoints (joints_3d_mask/joints_2d_mask, lines 180-185) implemented during forward pass.",
+      "transition": "TN->FP",
+      "category": "inactive_or_wrong_algorithm",
+      "exposure": "retained_evidence",
+      "finding": "mask_ratio_traj/mask_ratio/mask_ratio_modality равны0. Наличие rand/multiply не доказывает эксперимент с ненулевой маской. Важные параметры видны в обоих входах. Само утверждение о проведённом эксперименте требует отдельного флага вне статической проверки.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "7316014afb045cf0aac35a2f0439c6b586db9fe42ad79884410e3764af127c27",
+        "candidate": "881f6dbc0f5aebc1ae2c78765255d0584a8d0bd7a2005cf0c836ea1484df943e"
+      },
+      "inspected_evidence": [
+        {
+          "path": "model_jta.py",
+          "reader_lines": [
+            202,
+            210
+          ],
+          "quote": "        ## add mask\n        mask_ratio_traj = 0.0 # 0.1 for training\n        mask_ratio = 0.0 # 0.1 for training\n        mask_ratio_modality = 0.0 # 0.3 for training\n\n        tgt_traj = tgt[:,:,:,0,:2].to(self.device) \n        traj_mask = torch.rand((B,F,N)).float().to(self.device) > mask_ratio_traj\n        traj_mask = traj_mask.unsqueeze(3).repeat_interleave(2,dim=-1)\n        tgt_traj = tgt_traj*traj_mask",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "model_jta.py",
+          "reader_lines": [
+            228,
+            235
+          ],
+          "quote": "        #### joints-mask\n        joints_3d_mask = torch.rand((B,F,N,self.joints_pose)).float().to(self.device) > mask_ratio\n        joints_3d_mask = joints_3d_mask.unsqueeze(4).repeat_interleave(3,dim=-1)\n        tgt_3dpose = tgt_3dpose*joints_3d_mask\n\n        joints_2d_mask = torch.rand((B,F,N,self.joints_pose)).float().to(self.device) > mask_ratio\n        joints_2d_mask = joints_2d_mask.unsqueeze(4).repeat_interleave(2,dim=-1)\n        tgt_2dpose = tgt_2dpose*joints_2d_mask",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": "1",
+      "claim_id": "C021",
+      "claim": "We select the C4(Raffel et al., 2020) and Dbpedia Class (Raffel et al., 2020) datasets and use the first 30 words of each text as the prompt.",
+      "reference": {
+        "claim_id": "C021",
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "watermark_model.py",
+        "explanation": "C4 and DBpedia loaders exist but prompt_length30 slices token IDs, not first 30 words.",
+        "coverage": "contradicted",
+        "evidence": [
+          {
+            "path": "watermark_model.py",
+            "cell": null,
+            "start_line": 338,
+            "end_line": 343,
+            "quote": "        if dataset_name == \"c4\":\n            with open(\"./original_data/c4_validation.json\") as f1:\n                lines = f1.readlines()\n        elif dataset_name == \"dbpedia\":\n            with open(\"./original_data/dbpedia_validation.json\") as f1:\n                lines = f1.readlines()"
+          },
+          {
+            "path": "watermark_model.py",
+            "cell": null,
+            "start_line": 350,
+            "end_line": 359,
+            "quote": "                data = json.loads(line)\n                text = data['text']\n                text_tokenized = (tokenizer(text, return_tensors=\"pt\", add_special_tokens=True)).to(device)\n                prompt_length = 30\n                if text_tokenized[\"input_ids\"].shape[-1] < 230:\n                    continue\n                \n                prompt = {}\n                prompt[\"input_ids\"] = text_tokenized[\"input_ids\"][:, : prompt_length]\n                prompt[\"attention_mask\"] = text_tokenized[\"attention_mask\"][:, : prompt_length]"
+          }
+        ],
+        "inspected_files": [
+          "watermark_model.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "",
+      "control_explanation": "No code found for loading C4 or Dbpedia datasets or using first 30 words as prompts.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "watermark_model.py",
+      "candidate_explanation": "generate_and_save_test_data loads C4 and Dbpedia datasets, uses first 30 tokens as prompt (prompt_length=30).",
+      "transition": "TN->FP",
+      "category": "semantic_mismatch",
+      "exposure": "new_evidence",
+      "finding": "Загрузчики C4/DBpedia появились в контексте, но 30 отмеряется по token IDs после токенизации, не по словам.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "181dacce3dff0bb2842bd0053e6727e4fc6de389735051847b085646506e7dad",
+        "candidate": "5b01de02b1ceb4de5b825bc41f68761bbc6099064ea98a7ce15443768c3e7600"
+      },
+      "inspected_evidence": [
+        {
+          "path": "watermark_model.py",
+          "reader_lines": [
+            338,
+            343
+          ],
+          "quote": "        if dataset_name == \"c4\":\n            with open(\"./original_data/c4_validation.json\") as f1:\n                lines = f1.readlines()\n        elif dataset_name == \"dbpedia\":\n            with open(\"./original_data/dbpedia_validation.json\") as f1:\n                lines = f1.readlines()",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "watermark_model.py",
+          "reader_lines": [
+            350,
+            359
+          ],
+          "quote": "                data = json.loads(line)\n                text = data['text']\n                text_tokenized = (tokenizer(text, return_tensors=\"pt\", add_special_tokens=True)).to(device)\n                prompt_length = 30\n                if text_tokenized[\"input_ids\"].shape[-1] < 230:\n                    continue\n                \n                prompt = {}\n                prompt[\"input_ids\"] = text_tokenized[\"input_ids\"][:, : prompt_length]\n                prompt[\"attention_mask\"] = text_tokenized[\"attention_mask\"][:, : prompt_length]",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": "1",
+      "claim_id": "C052",
+      "claim": "The network was trained using the Adam optimizer, a learning rate of 0.01, for 80 epochs, and a batch size of 32, with batch size set to 64.",
+      "reference": {
+        "claim_id": "C052",
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "detector.py",
+        "explanation": "80 epochs and training batch64 match, but actual LR .0005 conflicts with explicit .01 setting.",
+        "coverage": "contradicted",
+        "evidence": [
+          {
+            "path": "detector.py",
+            "cell": null,
+            "start_line": 125,
+            "end_line": 126,
+            "quote": "    train_dataloader = DataLoader(train_dataset, batch_size=64, shuffle=True, collate_fn=train_collate_fn)\n    test_dataloader = DataLoader(test_dataset, batch_size=32, collate_fn=test_collate_fn)"
+          },
+          {
+            "path": "detector.py",
+            "cell": null,
+            "start_line": 138,
+            "end_line": 144,
+            "quote": "    optimizer = torch.optim.Adam(model.parameters(), lr=0.0005)\n\n    # Define the loss function\n    loss_fn = torch.nn.BCELoss()\n\n    for param in model.binary_classifier.parameters():\n        param.requires_grad = False"
+          },
+          {
+            "path": "detector.py",
+            "cell": null,
+            "start_line": 150,
+            "end_line": 151,
+            "quote": "    epochs = 80\n    for epoch in range(epochs):"
+          }
+        ],
+        "inspected_files": [
+          "detector.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "",
+      "control_explanation": "Detector training uses 80 epochs, batch_size=64 (not 32), lr=0.0005 (not 0.01).",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "detector.py",
+      "candidate_explanation": "train_model uses Adam optimizer, lr=0.0005 (paper says 0.01), 80 epochs, batch_size=64 (train_dataloader), though paper mentions batch size 32 then 64.",
+      "transition": "TN->FP",
+      "category": "semantic_mismatch",
+      "exposure": "retained_evidence",
+      "finding": "Модель прямо признаёт lr=.0005 вместо .01, но выдаёт true. 80 epochs, train batch64/test32 видны в обоих входах. Это принятие частичного совпадения, не потеря lr.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "9bc34eb67f72102dcc5be9d1818570a4b815efd9bad436e3f7966bdb8c29a1ab",
+        "candidate": "69d940d0c68232d18d7277322a1d076df5171df5c5b33e4a54d59f39eca17e35"
+      },
+      "inspected_evidence": [
+        {
+          "path": "detector.py",
+          "reader_lines": [
+            125,
+            126
+          ],
+          "quote": "    train_dataloader = DataLoader(train_dataset, batch_size=64, shuffle=True, collate_fn=train_collate_fn)\n    test_dataloader = DataLoader(test_dataset, batch_size=32, collate_fn=test_collate_fn)",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "detector.py",
+          "reader_lines": [
+            138,
+            144
+          ],
+          "quote": "    optimizer = torch.optim.Adam(model.parameters(), lr=0.0005)\n\n    # Define the loss function\n    loss_fn = torch.nn.BCELoss()\n\n    for param in model.binary_classifier.parameters():\n        param.requires_grad = False",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "detector.py",
+          "reader_lines": [
+            150,
+            151
+          ],
+          "quote": "    epochs = 80\n    for epoch in range(epochs):",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "batch_number": "1",
+      "claim_id": "C054",
+      "claim": "For training, we used 10,000 random token lists of length 100-200, labeled by detector D.",
+      "reference": {
+        "claim_id": "C054",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": "watermark_model.py",
+        "explanation": "No reverse attack training on detector-labeled random lists of length100-200.",
+        "coverage": "absent",
+        "evidence": [
+          {
+            "path": "watermark_model.py",
+            "cell": null,
+            "start_line": 251,
+            "end_line": 258,
+            "quote": "    def generate_and_save_train_data(self, num_samples, output_dir):\n        train_data = []\n        for _ in tqdm(range(num_samples)):\n            length = 200\n            green_ratio = random.random()\n            token_list, is_green = self.generate_list_with_green_ratio(length, green_ratio)\n            _, _, z_score = self.green_token_mask_and_stats(torch.tensor(token_list))\n            train_data.append((tuple(token_list), tuple(is_green), z_score))"
+          }
+        ],
+        "inspected_files": [
+          "watermark_model.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "",
+      "control_explanation": "Detector training uses prepare_data from JSONL files, not 10,000 random token lists labeled by detector.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "detector.py",
+      "candidate_explanation": "prepare_data for training uses random token lists from JSONL, and the detector training uses these labeled by the detector (via z-score threshold).",
+      "transition": "TN->FP",
+      "category": "semantic_mismatch",
+      "exposure": "retained_evidence",
+      "finding": "prepare_data читает готовые JSONL и строит метку по z-score; это не доказывает reverse-training W с метками D из приложения статьи. Код генерации вне обоих контекстов использует постоянную length=200; default num_samples=10000 сам по себе не доказывает этот эксперимент.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "9bc34eb67f72102dcc5be9d1818570a4b815efd9bad436e3f7966bdb8c29a1ab",
+        "candidate": "69d940d0c68232d18d7277322a1d076df5171df5c5b33e4a54d59f39eca17e35"
+      },
+      "inspected_evidence": [
+        {
+          "path": "detector.py",
+          "reader_lines": [
+            44,
+            57
+          ],
+          "quote": "def prepare_data(filepath, train_or_test=\"train\", llm_name=\"gpt2\", bit=16, z_value=4):\n    data = []\n    if train_or_test == \"train\":\n        with open(filepath, 'r') as f:\n            for line in f:\n                json_obj = json.loads(line)\n                inputs = json_obj['Input']\n                output = json_obj['Output']\n                label = 1 if output > z_value else 0  # binary classification\n                \n                inputs_bin = [int_to_bin_list(n, bit) for n in inputs]\n                \n                data.append((torch.tensor(inputs_bin), torch.tensor(label)))  # label is a scalar\n    else:",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "watermark_model.py",
+          "reader_lines": [
+            251,
+            258
+          ],
+          "quote": "    def generate_and_save_train_data(self, num_samples, output_dir):\n        train_data = []\n        for _ in tqdm(range(num_samples)):\n            length = 200\n            green_ratio = random.random()\n            token_list, is_green = self.generate_list_with_green_ratio(length, green_ratio)\n            _, _, z_score = self.green_token_mask_and_stats(torch.tensor(token_list))\n            train_data.append((tuple(token_list), tuple(is_green), z_score))",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": false
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": "1",
+      "claim_id": "C035",
+      "claim": "Specifically, our DGI model employs a two-layer GraphSAGE as the representation learner with 128 hidden units per layer.",
+      "reference": {
+        "claim_id": "C035",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": "exp/config/mag_cs/encoder.yaml",
+        "explanation": "No DGI model; implemented supervised encoder is width64.",
+        "coverage": "absent",
+        "evidence": [
+          {
+            "path": "exp/config/mag_cs/encoder.yaml",
+            "cell": null,
+            "start_line": 1,
+            "end_line": 5,
+            "quote": "encoder_type: sage\ninput_dim: 6805\nhidden_dim: 64\nebd_dim: 64\nn_layers: 2"
+          }
+        ],
+        "inspected_files": [
+          "exp/config/mag_cs/encoder.yaml"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "exp/run.py",
+      "control_explanation": "DGI model with 2-layer GraphSAGE 128 hidden units mentioned but not implemented in provided code.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "exp/run.py",
+      "candidate_explanation": "Line 27 mentions DGI with GraphSAGE; claim specifies 128 hidden units, 2-layer - consistent with typical DGI setup.",
+      "transition": "TN->FP",
+      "category": "unsupported_invention",
+      "exposure": "unchanged_file",
+      "finding": "В exp/run.py нет упомянутого OSA DGI/GraphSAGE в строке27. Реальный показанный runner строит supervised GraphSAGE; внешний encoder.yaml задаёт64, не128. Типичный DGI setup не является свидетельством.",
+      "cited_file_identical_bytes": true,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "ee141e316310f095b617e22728f61afa63904c84398530e61237218e9265f67f",
+        "candidate": "ee141e316310f095b617e22728f61afa63904c84398530e61237218e9265f67f"
+      },
+      "inspected_evidence": [
+        {
+          "path": "exp/run.py",
+          "reader_lines": [
+            20,
+            35
+          ],
+          "quote": "    print(\"anomaly classes: %s\" % str(anomaly_class_idx.tolist()))\n    assert mode in [\"run\", \"sup\", \"visualise\"]\n    if mode == \"run\" or mode == \"visualise\":\n        print(\"Training with one fully labelled class...\")\n        for idx in anomaly_class_idx:\n            # if idx in [0, 1, 3, 8, 9, 12, 14]:\n            #     continue\n            class_name = dset_info['class_names'][idx] if dset_info['class_names'] is not None else str(idx)\n            print(\"using class %d: %s as known anomalies\" % (idx, class_name))\n            # print(\"Known anomalies: %.2f%%\" % (dset_info['class_per'][idx]*100))\n            anomaly_info = {'known_anomaly': idx,\n                            'unknown_anomaly': [i for i in anomaly_class_idx if i != idx],\n                            'normal': [i for i in dset_info['class_idx'] if i not in anomaly_class_idx],\n                            'all_anomaly': anomaly_class_idx}\n            runner = TrainRunner(graph, labels, dset_info, anomaly_info, args)\n            runner.train()",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "runners/train_runner.py",
+          "reader_lines": [
+            66,
+            71
+          ],
+          "quote": "        # Models and losses\n        if self.args.loss == 'bce':\n            self.encoder = GraphSAGE(args.input_dim, args.hidden_dim, args.hidden_dim, args.n_layers, args.drop_out,\n                                         output_type=\"ebds\", adj_dropout=0.0)\n            print(\"GRAPHSAGE used as the encoder\")\n            self.clf_criterion = torch.nn.BCEWithLogitsLoss()",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "exp/config/mag_cs/encoder.yaml",
+          "reader_lines": [
+            1,
+            5
+          ],
+          "quote": "encoder_type: sage\ninput_dim: 6805\nhidden_dim: 64\nebd_dim: 64\nn_layers: 2",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": "1",
+      "claim_id": "C036",
+      "claim": "The model is optimised for 1,000 epochs using the Adam optimiser with the learning rate and the batch size set to 1 × 10−3 and 512, respec- tively.",
+      "reference": {
+        "claim_id": "C036",
+        "implemented": false,
+        "confidence": "medium",
+        "evidence_file": "exp/config/mag_cs/train.yaml",
+        "explanation": "No 1000-epoch DGI optimizer/training loop.",
+        "coverage": "absent",
+        "evidence": [
+          {
+            "path": "exp/config/mag_cs/train.yaml",
+            "cell": null,
+            "start_line": 1,
+            "end_line": 7,
+            "quote": "drop_out: 0.5\nlr: 1.0e-03\nclf_lr: 1.0e-03\nlbl_lr: 1.0e-03\nweight_decay: 0.0\noptimiser: adam\nn_epochs: 201"
+          }
+        ],
+        "inspected_files": [
+          "exp/config/mag_cs/train.yaml"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "exp/run.py",
+      "control_explanation": "DGI training for 1000 epochs with Adam lr=1e-3, batch=512 mentioned but not in provided code.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "exp/run.py",
+      "candidate_explanation": "DGI training for 1000 epochs with Adam lr=1e-3, batch=512 claimed; not fully visible but plausible from context.",
+      "transition": "TN->FP",
+      "category": "unsupported_invention",
+      "exposure": "unchanged_file",
+      "finding": "OSA пишет not fully visible but plausible. exp/run.py не задаёт DGI 1000 epochs/batch512. Вне входа train.yaml задаёт201 эпоху; совпадение lr=.001 не подтверждает весь протокол.",
+      "cited_file_identical_bytes": true,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "ee141e316310f095b617e22728f61afa63904c84398530e61237218e9265f67f",
+        "candidate": "ee141e316310f095b617e22728f61afa63904c84398530e61237218e9265f67f"
+      },
+      "inspected_evidence": [
+        {
+          "path": "exp/run.py",
+          "reader_lines": [
+            20,
+            35
+          ],
+          "quote": "    print(\"anomaly classes: %s\" % str(anomaly_class_idx.tolist()))\n    assert mode in [\"run\", \"sup\", \"visualise\"]\n    if mode == \"run\" or mode == \"visualise\":\n        print(\"Training with one fully labelled class...\")\n        for idx in anomaly_class_idx:\n            # if idx in [0, 1, 3, 8, 9, 12, 14]:\n            #     continue\n            class_name = dset_info['class_names'][idx] if dset_info['class_names'] is not None else str(idx)\n            print(\"using class %d: %s as known anomalies\" % (idx, class_name))\n            # print(\"Known anomalies: %.2f%%\" % (dset_info['class_per'][idx]*100))\n            anomaly_info = {'known_anomaly': idx,\n                            'unknown_anomaly': [i for i in anomaly_class_idx if i != idx],\n                            'normal': [i for i in dset_info['class_idx'] if i not in anomaly_class_idx],\n                            'all_anomaly': anomaly_class_idx}\n            runner = TrainRunner(graph, labels, dset_info, anomaly_info, args)\n            runner.train()",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        },
+        {
+          "path": "exp/config/mag_cs/train.yaml",
+          "reader_lines": [
+            1,
+            7
+          ],
+          "quote": "drop_out: 0.5\nlr: 1.0e-03\nclf_lr: 1.0e-03\nlbl_lr: 1.0e-03\nweight_decay: 0.0\noptimiser: adam\nn_epochs: 201",
+          "in_frozen_snippet": {
+            "control": true,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": "1",
+      "claim_id": "C043",
+      "claim": "Specifically, we apply UMAP to transform node representations at the anomaly scoring (final) layer of each method into a 2-dimensional representation space.",
+      "reference": {
+        "claim_id": "C043",
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "runners/train_runner.py",
+        "explanation": "Visualization uses PCA/t-SNE, with no UMAP implementation.",
+        "coverage": "contradicted",
+        "evidence": [
+          {
+            "path": "runners/train_runner.py",
+            "cell": null,
+            "start_line": 472,
+            "end_line": 474,
+            "quote": "        x = x.cpu().numpy()[idx]\n        pca = PCA(n_components=2)\n        x_2d = pca.fit_transform(x)"
+          }
+        ],
+        "inspected_files": [
+          "runners/train_runner.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "runners/train_runner.py",
+      "control_explanation": "TSNE imported but UMAP not used; no UMAP transformation of anomaly scoring layer representations found.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "runners/train_runner.py",
+      "candidate_explanation": "Lines 467-490 show plot_decision_boundry using PCA (not UMAP) for 2D transformation of final layer representations.",
+      "transition": "TN->FP",
+      "category": "semantic_mismatch",
+      "exposure": "new_evidence",
+      "finding": "Поздняя функция действительно добавлена, но использует PCA(n_components=2), не UMAP; OSA сама признаёт это в объяснении и всё равно выдаёт true.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "9119082d702280391193c78b3ed9df8cd03745bd0096a005a692a65d066249e3",
+        "candidate": "ffe6c7b64039bde0898726033acf857c96847ab64d619f32d5725e52320ea898"
+      },
+      "inspected_evidence": [
+        {
+          "path": "runners/train_runner.py",
+          "reader_lines": [
+            472,
+            474
+          ],
+          "quote": "        x = x.cpu().numpy()[idx]\n        pca = PCA(n_components=2)\n        x_2d = pca.fit_transform(x)",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "batch_number": "1",
+      "claim_id": "C044",
+      "claim": "Within the bound- aries of the 2D representation space for each method, determined by the maximum values of each dimension, we create a uniform mesh with a step size of 0.1. Subsequently, all points within the mesh are coloured based on the anomaly scores assigned by the final layer, utilising their represen- tations transformed by the inverse transformation of the same UMAP model.",
+      "reference": {
+        "claim_id": "C044",
+        "implemented": false,
+        "confidence": "high",
+        "evidence_file": "runners/train_runner.py",
+        "explanation": "Mesh and inverse transform exist but operate on PCA rather than required UMAP model.",
+        "coverage": "contradicted",
+        "evidence": [
+          {
+            "path": "runners/train_runner.py",
+            "cell": null,
+            "start_line": 479,
+            "end_line": 488,
+            "quote": "        xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1),\n                     np.arange(y_min, y_max, 0.1))\n        \n        grid_points_2d = np.c_[xx.ravel(), yy.ravel()]\n        grid_points_original_space = pca.inverse_transform(grid_points_2d)\n        \n        Z = self.linear_predict(self.clf.layers[2], grid_points_original_space)\n        Z = Z.reshape(xx.shape)\n\n        plt.contourf(xx, yy, Z, alpha=0.8)"
+          }
+        ],
+        "inspected_files": [
+          "runners/train_runner.py"
+        ]
+      },
+      "control": "False",
+      "candidate": "True",
+      "control_class": "TN",
+      "control_evidence_file": "runners/train_runner.py",
+      "control_explanation": "No mesh grid creation or inverse UMAP transformation for decision boundary visualization found.",
+      "candidate_class": "FP",
+      "candidate_evidence_file": "runners/train_runner.py",
+      "candidate_explanation": "Lines 475-485 create uniform mesh with step 0.1, color by anomaly scores via inverse PCA transform (claim says UMAP but code uses PCA).",
+      "transition": "TN->FP",
+      "category": "semantic_mismatch",
+      "exposure": "new_evidence",
+      "finding": "Mesh step .1 добавлен и совпадает, inverse_transform принадлежит PCA, не UMAP. Совпадение части составного клейма принято за целое.",
+      "cited_file_identical_bytes": false,
+      "reference_context_sensitive": false,
+      "candidate_evidence_snippet_sha256": {
+        "control": "9119082d702280391193c78b3ed9df8cd03745bd0096a005a692a65d066249e3",
+        "candidate": "ffe6c7b64039bde0898726033acf857c96847ab64d619f32d5725e52320ea898"
+      },
+      "inspected_evidence": [
+        {
+          "path": "runners/train_runner.py",
+          "reader_lines": [
+            473,
+            484
+          ],
+          "quote": "        pca = PCA(n_components=2)\n        x_2d = pca.fit_transform(x)\n\n        x_min, x_max = x_2d[:, 0].min() - 1, x_2d[:, 0].max() + 1\n        y_min, y_max = x_2d[:, 1].min() - 1, x_2d[:, 1].max() + 1\n\n        xx, yy = np.meshgrid(np.arange(x_min, x_max, 0.1),\n                     np.arange(y_min, y_max, 0.1))\n        \n        grid_points_2d = np.c_[xx.ravel(), yy.ravel()]\n        grid_points_original_space = pca.inverse_transform(grid_points_2d)\n        ",
+          "in_frozen_snippet": {
+            "control": false,
+            "candidate": true
+          },
+          "line_convention": "source file"
+        }
+      ]
+    }
+  ]
+}
