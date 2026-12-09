@@ -3,13 +3,16 @@ import json
 from argparse import Namespace
 from types import SimpleNamespace
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import pytest
 
 from osa_tool.core.models.agent_status import AgentStatus
+from osa_tool.core.models.event import EventKind, OperationEvent
 from osa_tool.core.models.task import Task, TaskStatus
 from osa_tool.osa_agent.agents.reviewer.agent import ReviewerAgent
 from osa_tool.osa_agent.state import OSAState
+from osa_tool.utils.arguments_parser import build_parser_from_yaml
 from osa_tool.web_chat import ChatProtocolError, JsonLineChatIO, _run, use_web_questions
 from osa_tool.ui.input_for_chat import wait_for_user_clarification
 
@@ -140,3 +143,59 @@ def test_web_run_emits_structured_completion_without_terminal_input():
     assert events[-1]["summary"] == "README updated"
     assert events[-1]["tasks"] == [{"id": "generate_readme", "status": "completed", "result": {"files": ["README.md"]}}]
     assert events[-1]["pull_request_url"] is None
+
+
+@pytest.mark.parametrize("output_args", [[], ["--output", "results"]])
+def test_web_run_processes_uploaded_zip_in_output_directory(tmp_path, monkeypatch, output_args):
+    monkeypatch.chdir(tmp_path)
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    archive = uploads / "project.zip"
+    with ZipFile(archive, "w") as zipped:
+        zipped.writestr("project-main/README.md", "Before processing")
+    args = build_parser_from_yaml(extra_sections=["settings"]).parse_args([*output_args, "--delete-dir"])
+    args.upload_dir = uploads
+    args.log_dir = str(tmp_path / "logs")
+    repo_path = (tmp_path / "results" if output_args else tmp_path) / "project"
+
+    def build_test_graph(context):
+        assert not context.create_fork and not context.create_pull_request and not context.delete_repo
+        assert context.config_manager.get_git_settings().repository == str(repo_path)
+
+        def stream(state, stream_mode):
+            assert state.repo_url == str(repo_path)
+            assert not archive.exists()
+            context.git_agent.clone_repository()
+            (repo_path / "README.md").write_text("After processing")
+            state.artifacts["generate_readme"] = {
+                "events": [OperationEvent(kind=EventKind.WRITTEN, target="README.md")]
+            }
+            state.repo_path = str(repo_path)
+            state.status = AgentStatus.COMPLETED
+            yield state.model_dump()
+
+        return SimpleNamespace(stream=stream)
+
+    start = {"type": "start", "repository": archive.name if output_args else str(archive), "request": "Update README"}
+    sink = io.StringIO()
+    with patch("osa_tool.web_chat.build_graph", side_effect=build_test_graph):
+        assert _run(args, JsonLineChatIO(io.StringIO(json.dumps(start) + "\n"), sink)) == 0
+
+    completed = json.loads(sink.getvalue().splitlines()[-1])
+    assert completed["type"] == "completed"
+    assert completed["artifacts"] == [str(repo_path / "README.md")]
+    assert (repo_path / "README.md").read_text() == "After processing"
+
+
+@pytest.mark.parametrize("configured", [True, False])
+def test_web_zip_requires_session_upload(tmp_path, configured):
+    archive = tmp_path / "project.zip"
+    with ZipFile(archive, "w") as zipped:
+        zipped.writestr("README.md", "Project")
+    uploads = tmp_path / "uploads"
+    uploads.mkdir()
+    args = Namespace(upload_dir=uploads if configured else None)
+    start = {"type": "start", "repository": str(archive), "request": "Update README"}
+    with pytest.raises(ChatProtocolError):
+        _run(args, JsonLineChatIO(io.StringIO(json.dumps(start) + "\n"), io.StringIO()))
+    assert archive.is_file()
