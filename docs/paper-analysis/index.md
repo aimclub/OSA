@@ -223,3 +223,47 @@ head's token budget; selected snippets can contain more shorter lines within tha
 For a cited changed file, `evidence_context.source_line_ranges` and supplied-line counts describe that claim's
 actual context. Notebook ranges refer to the reader's extracted text. Optional evidence rechecking remains
 a separate feature with its own possible requests. See [the step-5 protocol and offline audit](changes-005-relevant-context.md).
+
+## Optional paper context for verification
+
+```toml
+[paper_analysis.verification]
+include_paper_context = true
+# Required with --claims-json; optional override for PDF/sections input:
+# paper_context_path = "/absolute/path/to/paper.txt"
+```
+
+Both defaults are disabled/unset. With the flag disabled, the path is ignored and requests are unchanged.
+With PDF input, verification reuses the already converted `document.md`; with `--sections-json`, it uses the
+provided sections' headings and text. Neither adds a parsing or extraction call. With `--claims-json`, supply a
+nonempty UTF-8 TXT/Markdown file through `paper_context_path`. The pipeline validates this source before model
+calls. An explicit path overrides the derived PDF/section text. Configuration paths resolve from the working directory;
+use an absolute path for repeatable runs. Do not pass a PDF as the text path.
+
+The local selector finds each claim's `original_text` (falling back to `claim`) by exact whitespace-normalized
+matching. `PAGE N` markers and claim `pages` can disambiguate repeated sentences; otherwise the occurrence must
+be unique. It adds surrounding text (initially 400 characters before and 1200 after the whole sentence), merges
+windows, and tries smaller neighborhoods when necessary. Unmatched, ambiguous, and over-budget claims keep their
+original code context and are recorded as skipped for paper supplementation; they are still verified.
+PDF/OCR changes or section text that does not contain the original sentence can therefore reduce coverage.
+
+The full system+user input is capped locally at twice the original token count, and additions also respect the
+configured `context_window` minus `max_tokens` and 32 tokens for chat framing when those settings are available.
+The configured encoder is an estimate, not the provider's guaranteed tokenizer. An already oversized original is
+preserved; this option does not repair the original input's size. Source snippets, tree, claims, system prompt,
+and response contract are preserved. Paper excerpts clarify the claim; they are not evidence of implementation.
+No extra verification requests are introduced. A separately enabled evidence recheck can still add its own requests;
+its per-request paper budget does not cap total run tokens.
+
+`implementation.paper_context` records the source's text hash, normalized-text hash, source kind/path, selected
+claim indices, normalized character ranges (zero-based, end-exclusive), skipped reasons and input token counts
+for that claim's actual batch. Indices refer to the current verification/recheck claim list. Rechecked decisions
+retain initial metadata under `initial_implementation`. Original input claims are not rewritten.
+
+Direct Python callers can use `ClaimVerifier.verify(..., paper_text=text, paper_context_source={"kind": "provided_text"})`
+with `PaperVerificationSettings(include_paper_context=True)`; a configured text path is also supported.
+Runtime text takes precedence over that path. The default call does not use either source.
+
+This remains opt-in: the [six-paper development experiment](results-007-paper-context.md) improved recall and F1
+but increased false positives. The [integration record](changes-008-paper-context-option.md) distinguishes offline
+compatibility checks from quality evaluation. Default enablement needs further evaluation on other papers.

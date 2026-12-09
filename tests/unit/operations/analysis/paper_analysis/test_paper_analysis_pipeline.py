@@ -307,7 +307,8 @@ def test_request_requires_exactly_one_claim_source(tmp_path):
         )
 
 
-def test_sections_path_analysis_exports_claims_and_never_imports_pdf_stack(monkeypatch, tmp_path):
+@pytest.mark.parametrize("include_context", [False, True])
+def test_sections_path_analysis_exports_claims_and_never_imports_pdf_stack(monkeypatch, tmp_path, include_context):
     repository = tmp_path / "repository"
     repository.mkdir()
     (repository / "main.py").write_text("print('ok')", encoding="utf-8")
@@ -345,7 +346,9 @@ def test_sections_path_analysis_exports_claims_and_never_imports_pdf_stack(monke
     verifier.export.side_effect = _write_fake_verification_report
     verifier.get_model_provenance.return_value = ModelProvenance(configured="verify", used=["verify"])
     config_manager = MagicMock()
-    config_manager.get_paper_analysis_settings.return_value = PaperAnalysisSettings()
+    config_manager.get_paper_analysis_settings.return_value = PaperAnalysisSettings(
+        verification={"include_paper_context": include_context}
+    )
     request = PaperAnalysisRequest(
         repository=str(repository),
         sections_path=sections_path,
@@ -374,6 +377,11 @@ def test_sections_path_analysis_exports_claims_and_never_imports_pdf_stack(monke
     assert handler.system_messages[0] == "custom section filter system"
     assert handler.provenance_reset_count == 1
     assert model_factory.call_count == 2
+    if include_context:
+        assert verifier.verify.call_args.kwargs["paper_text"] == "2. Method\nThe model uses BERT-base."
+        assert verifier.verify.call_args.kwargs["paper_context_source"]["kind"] == "sections_json"
+    else:
+        assert "paper_text" not in verifier.verify.call_args.kwargs
 
 
 @pytest.mark.parametrize(
@@ -383,8 +391,9 @@ def test_sections_path_analysis_exports_claims_and_never_imports_pdf_stack(monke
         ("marker", "mistral-ocr", "mistral-ocr"),
     ],
 )
+@pytest.mark.parametrize("include_context", [False, True])
 def test_pdf_parser_config_and_request_override_reach_paper_pipeline(
-    tmp_path, configured_parser, request_parser, expected_parser
+    tmp_path, configured_parser, request_parser, expected_parser, include_context
 ):
     pdf = tmp_path / "paper.pdf"
     pdf.write_bytes(b"%PDF-test")
@@ -395,6 +404,8 @@ def test_pdf_parser_config_and_request_override_reach_paper_pipeline(
         meta=ExtractionMetadata(configured_model="claim-model"),
     )
     pipeline_result = SimpleNamespace(extraction=extraction)
+    if include_context:
+        pipeline_result.converted_document = SimpleNamespace(markdown="Converted paper text.")
     observed = {}
 
     class FakePipeline:
@@ -424,6 +435,7 @@ def test_pdf_parser_config_and_request_override_reach_paper_pipeline(
         request,
         paper_pipeline_factory=lambda _handler: FakePipeline(),
     )
+    operation._include_paper_context = include_context
     operation._load_claims(
         tmp_path / "analysis",
         MagicMock(),
@@ -433,3 +445,38 @@ def test_pdf_parser_config_and_request_override_reach_paper_pipeline(
 
     assert observed["options"].pdf_parser == expected_parser
     assert observed["options"].force_parser_refresh is True
+    assert operation._paper_context_text == ("Converted paper text." if include_context else None)
+
+
+@pytest.mark.parametrize("mode", ["disabled", "external", "missing", "empty"])
+def test_claims_paper_context_preflight_and_external_source(monkeypatch, tmp_path, mode):
+    path = tmp_path / "paper.txt"
+    if mode in {"external", "empty"}:
+        path.write_text("BERT context." if mode == "external" else "", encoding="utf-8")
+    config = MagicMock()
+    config.get_paper_analysis_settings.return_value = PaperAnalysisSettings(
+        verification={
+            "include_paper_context": mode != "disabled",
+            "paper_context_path": None if mode == "missing" else path,
+        }
+    )
+    verifier = MagicMock()
+    verifier.verify.return_value = _verification_result()
+    verifier.export.side_effect = _write_fake_verification_report
+    verifier.get_model_provenance.return_value = ModelProvenance()
+    factory = MagicMock(return_value=MagicMock())
+    monkeypatch.setattr("osa_tool.operations.analysis.paper_analysis.pipeline.ModelHandlerFactory.build", factory)
+    operation = _operation(tmp_path, include_repository_quality=False, verifier=verifier, config_manager=config)
+    if mode in {"missing", "empty"}:
+        with pytest.raises(ValueError, match="paper_context_path|empty"):
+            operation.run()
+        factory.assert_not_called()
+        verifier.verify.assert_not_called()
+    else:
+        result = operation.run()
+        if mode == "external":
+            assert verifier.verify.call_args.kwargs["paper_text"] == "BERT context."
+            assert result.meta.source["paper_context"] == {"kind": "text_file", "path": str(path)}
+        else:
+            assert "paper_text" not in verifier.verify.call_args.kwargs
+            assert "paper_context" not in result.meta.source

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from copy import deepcopy
@@ -18,6 +19,7 @@ from osa_tool.utils.utils import read_file
 from .data_context import CsvAnalyzer
 from .evidence_context import EvidenceContext
 from .models import ClaimSelection, ClaimVerificationResult, ClaimVerificationStats
+from .paper_context import add_paper_context, load_paper_text
 from .relevant_context import select_snippets, tokens
 
 Progress = Callable[[str, float], None] | None
@@ -63,6 +65,8 @@ class ClaimVerifier:
         self._prompts = prompts or PromptLoader()
         self._evidence_context = EvidenceContext(self._clone_dir, [])
         self._source_documents: dict[str, str] = {}
+        self._paper_text: str | None = None
+        self._paper_context_source: dict[str, Any] = {}
 
     def verify(
         self,
@@ -72,12 +76,16 @@ class ClaimVerifier:
         only_high_medium_verifiability: bool = True,
         hide_low_confidence: bool = True,
         on_progress: Progress = None,
+        paper_text: str | None = None,
+        paper_context_source: dict[str, Any] | None = None,
     ) -> ClaimVerificationResult:
         """Verify claims in strict, output-safe batches and return reportable results."""
         self._evidence_context = EvidenceContext(
             self._clone_dir, flat_paths[: self._settings.repository_tree_max_paths]
         )
         self._source_documents = {}
+        self._paper_text = None
+        self._paper_context_source = {}
         source_total = len(claims)
         eligible, excluded_low, excluded_invalid = self._eligible_claims(claims, only_high_medium_verifiability)
         selection = ClaimSelection(
@@ -87,6 +95,18 @@ class ClaimVerifier:
         )
         if not eligible:
             return self._result([], selection, source_total, excluded_low, excluded_invalid, csv_stats=[])
+
+        if self._settings.include_paper_context:
+            if paper_text is None and self._settings.paper_context_path is not None:
+                paper_text, paper_context_source = load_paper_text(self._settings.paper_context_path)
+            if not isinstance(paper_text, str) or not paper_text.strip():
+                raise ValueError("include_paper_context requires paper_text or a nonempty UTF-8 paper_context_path")
+            self._paper_text = paper_text
+            self._paper_context_source = {
+                "kind": "provided_text",
+                **(paper_context_source or {}),
+                "sha256": hashlib.sha256(paper_text.encode("utf-8")).hexdigest(),
+            }
 
         self._progress(on_progress, "Identifying candidate source files...", 0.0)
         snippets = self._read_candidate_code(flat_paths, on_progress)
@@ -381,6 +401,7 @@ class ClaimVerifier:
         batch_starts = list(range(0, len(indexed_claims), self._settings.batch_size))
         verification_by_index: dict[int, dict[str, Any]] = {}
         selection_by_index: dict[int, dict[str, Any]] = {}
+        paper_context_by_index: dict[int, dict[str, Any]] = {}
         for batch_number, start in enumerate(batch_starts, start=1):
             batch = indexed_claims[start : start + self._settings.batch_size]
             expected_indices = {item["index"] for item in batch}
@@ -427,6 +448,26 @@ class ClaimVerifier:
                     "files": selected,
                 }
                 selection_by_index.update({item["index"]: metadata for item in batch})
+            system = self._prompts.get("paper_analysis.verify_system")
+            if self._paper_text is not None:
+                model_settings = getattr(self._model_handler, "model_settings", None)
+                encoding = getattr(model_settings, "encoder", None)
+                encoding = encoding if isinstance(encoding, str) else "cl100k_base"
+                window = getattr(model_settings, "context_window", None)
+                output = getattr(model_settings, "max_tokens", None)
+                # Leave room for output and chat framing; never evict existing source.
+                available = max(0, window - output - 32) if type(window) is int and type(output) is int else None
+                prompt, details = add_paper_context(
+                    system,
+                    prompt,
+                    claims[start : start + len(batch)],
+                    self._paper_text,
+                    [item["index"] for item in batch],
+                    encoding=encoding,
+                    max_input_tokens=available,
+                )
+                details["source"] = self._paper_context_source
+                paper_context_by_index.update({item["index"]: details for item in batch})
             self._progress(
                 on_progress,
                 f"Verifying batch {batch_number}/{len(batch_starts)}: claims {start + 1}-{start + len(batch)} of {len(claims)}.",
@@ -435,7 +476,7 @@ class ClaimVerifier:
             parsed = self._model_handler.send_and_parse(
                 prompt,
                 partial(self._parse_verification_batch, expected_indices=expected_indices),
-                self._prompts.get("paper_analysis.verify_system"),
+                system,
             )
             verification_by_index.update({item["index"]: item for item in parsed})
 
@@ -448,6 +489,7 @@ class ClaimVerifier:
                     "evidence_file": verification_by_index[index].get("evidence_file"),
                     "explanation": verification_by_index[index].get("explanation", ""),
                     **({"context_selection": selection_by_index[index]} if index in selection_by_index else {}),
+                    **({"paper_context": paper_context_by_index[index]} if index in paper_context_by_index else {}),
                 },
             }
             for index, claim in enumerate(claims)

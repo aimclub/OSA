@@ -31,6 +31,7 @@ from .models import (
     PaperAnalysisRequest,
     PaperAnalysisResult,
 )
+from .paper_context import load_paper_text
 from .verifier import ClaimVerifier
 
 ProgressCallback = Callable[[str, float], None] | None
@@ -53,10 +54,16 @@ class PaperAnalysisOperation:
         self._request = request
         self._paper_pipeline_factory = paper_pipeline_factory
         self._verifier_factory = verifier_factory
+        self._include_paper_context = False
+        self._paper_context_text: str | None = None
+        self._paper_context_source: dict[str, Any] | None = None
 
     def run(self, *, on_progress: ProgressCallback = None) -> PaperAnalysisResult:
         """Create JSON/text artifacts and return their typed canonical result."""
         settings = self._config_manager.get_paper_analysis_settings()
+        self._include_paper_context = settings.verification.include_paper_context is True
+        self._paper_context_text = None
+        self._paper_context_source = None
         output_dir = self._resolve_output_dir()
         claim_input = self._run_stage(
             "Claim input preflight",
@@ -173,6 +180,11 @@ class PaperAnalysisOperation:
         finish: float,
         on_progress: ProgressCallback,
     ) -> tuple[Any, Path]:
+        context_kwargs = (
+            {"paper_text": self._paper_context_text, "paper_context_source": self._paper_context_source}
+            if self._include_paper_context
+            else {}
+        )
         verification = verifier.verify(
             claims,
             flat_paths,
@@ -183,6 +195,7 @@ class PaperAnalysisOperation:
                 message,
                 start + (finish - start) * fraction,
             ),
+            **context_kwargs,
         )
         report_path = verifier.export(
             verification,
@@ -198,7 +211,17 @@ class PaperAnalysisOperation:
             paper = {"kind": "sections_json", "path": str(self._request.sections_path)}
         else:
             paper = {"kind": "claims_json", "path": str(self._request.claims_path)}
-        return {"repository": self._request.repository, "paper": paper}
+        source: dict[str, Any] = {"repository": self._request.repository, "paper": paper}
+        if self._paper_context_source is not None:
+            source["paper_context"] = self._paper_context_source
+        return source
+
+    def _set_derived_paper_context(self, text: str, kind: str, path: Path) -> None:
+        if self._include_paper_context and self._paper_context_text is None:
+            if not text.strip():
+                raise ValueError("Paper context text must not be empty")
+            self._paper_context_text = text
+            self._paper_context_source = {"kind": kind, "path": str(path)}
 
     def _claim_stage_name(self) -> str:
         if self._request.claims_path is not None:
@@ -251,6 +274,12 @@ class PaperAnalysisOperation:
         if self._request.sections_path is not None:
             assert isinstance(claim_input, LoadedSectionsArtifact)
             loaded_sections = claim_input
+            if self._include_paper_context and self._paper_context_text is None:
+                self._set_derived_paper_context(
+                    "\n\n".join(f"{section.heading_meta.raw}\n{section.text}" for section in loaded_sections.sections),
+                    "sections_json",
+                    loaded_sections.source_path,
+                )
             extraction = run_claim_extraction_from_sections(
                 handler,
                 loaded_sections.sections,
@@ -304,6 +333,12 @@ class PaperAnalysisOperation:
             pipeline_options,
             show_progress=False,
         )
+        if self._include_paper_context and self._paper_context_text is None:
+            self._set_derived_paper_context(
+                pipeline_result.converted_document.markdown,
+                "converted_markdown",
+                paper_output_dir / "document.md",
+            )
         claims_path = pipeline.export(pipeline_result, paper_output_dir, legacy=False)
         claims = [claim.model_dump(mode="json") for claim in pipeline_result.extraction.claims]
         return claims, PaperClaimsSummary(
@@ -321,6 +356,14 @@ class PaperAnalysisOperation:
 
     def _preflight_claim_input(self) -> LoadedClaimsArtifact | LoadedSectionsArtifact | Path:
         """Validate the selected claim source before repository-quality model calls."""
+        if self._include_paper_context:
+            path = self._config_manager.get_paper_analysis_settings().verification.paper_context_path
+            if path is not None:
+                self._paper_context_text, self._paper_context_source = load_paper_text(path)
+            elif self._request.claims_path is not None:
+                raise ValueError(
+                    "include_paper_context with claims JSON requires paper_context_path (UTF-8 TXT/Markdown)"
+                )
         if self._request.claims_path is not None:
             return load_claims_json(self._request.claims_path)
         if self._request.sections_path is not None:
