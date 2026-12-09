@@ -20,6 +20,7 @@ from .data_context import CsvAnalyzer
 from .evidence_context import EvidenceContext
 from .models import ClaimSelection, ClaimVerificationResult, ClaimVerificationStats
 from .paper_context import add_paper_context, load_paper_text
+from .positive_review import review_positives
 from .relevant_context import select_snippets, tokens
 
 Progress = Callable[[str, float], None] | None
@@ -67,6 +68,7 @@ class ClaimVerifier:
         self._source_documents: dict[str, str] = {}
         self._paper_text: str | None = None
         self._paper_context_source: dict[str, Any] = {}
+        self._positive_review_contexts: dict[int, dict[str, Any]] = {}
 
     def verify(
         self,
@@ -86,6 +88,7 @@ class ClaimVerifier:
         self._source_documents = {}
         self._paper_text = None
         self._paper_context_source = {}
+        self._positive_review_contexts = {}
         source_total = len(claims)
         eligible, excluded_low, excluded_invalid = self._eligible_claims(claims, only_high_medium_verifiability)
         selection = ClaimSelection(
@@ -118,6 +121,16 @@ class ClaimVerifier:
 
         if self._settings.recheck_outside_context:
             self._recheck_outside_context(annotated, flat_paths, snippets, csv_section, on_progress)
+
+        if self._settings.review_positive_claims:
+            self._progress(on_progress, "Reviewing positive decisions for explicit code contradictions...", 0.95)
+            review_positives(
+                annotated,
+                self._positive_review_contexts,
+                self._model_handler,
+                self._prompts.get("paper_analysis.positive_review_system"),
+                max_batches=self._settings.positive_review_max_batches,
+            )
 
         if hide_low_confidence:
             reportable = [claim for claim in annotated if not self._is_low_confidence(claim)]
@@ -228,6 +241,8 @@ class ClaimVerifier:
                 implementation["initial_implementation"] = previous["initial_implementation"]
                 implementation["recheck"] = {**previous["recheck"], "status": "completed"}
                 original["implementation"] = implementation
+                if self._settings.review_positive_claims:
+                    self._positive_review_contexts[id(original)] = self._positive_review_contexts[id(updated)]
 
     @staticmethod
     def _annotate_context(implementation: dict[str, Any], context: EvidenceContext) -> None:
@@ -402,8 +417,10 @@ class ClaimVerifier:
         verification_by_index: dict[int, dict[str, Any]] = {}
         selection_by_index: dict[int, dict[str, Any]] = {}
         paper_context_by_index: dict[int, dict[str, Any]] = {}
+        review_context_by_index: dict[int, dict[str, Any]] = {}
         for batch_number, start in enumerate(batch_starts, start=1):
             batch = indexed_claims[start : start + self._settings.batch_size]
+            batch_snippets = snippets
             expected_indices = {item["index"] for item in batch}
             expected_list = sorted(expected_indices)
             prompt = (
@@ -436,6 +453,7 @@ class ClaimVerifier:
                     context, encoding
                 ):
                     prompt = revised_prompt
+                    batch_snippets = revised_snippets
                 else:
                     selected = []  # Whole-message token boundaries can differ.
                 metadata = {
@@ -449,6 +467,10 @@ class ClaimVerifier:
                 }
                 selection_by_index.update({item["index"]: metadata for item in batch})
             system = self._prompts.get("paper_analysis.verify_system")
+            if self._settings.review_positive_claims:
+                encoding = getattr(getattr(self._model_handler, "model_settings", None), "encoder", None)
+                encoding = encoding if isinstance(encoding, str) else "cl100k_base"
+                before_paper_tokens = tokens(system + "\n" + prompt, encoding)
             if self._paper_text is not None:
                 model_settings = getattr(self._model_handler, "model_settings", None)
                 encoding = getattr(model_settings, "encoder", None)
@@ -479,8 +501,18 @@ class ClaimVerifier:
                 system,
             )
             verification_by_index.update({item["index"]: item for item in parsed})
+            if self._settings.review_positive_claims:
+                request_hash = hashlib.sha256((system + "\n" + prompt).encode()).hexdigest()
+                context_record = {
+                    "request_sha256": request_hash,
+                    "snippets": list(batch_snippets),
+                    "before_paper_tokens": before_paper_tokens,
+                    "initial_input_tokens": tokens(system + "\n" + prompt, encoding),
+                    "encoding": encoding,
+                }
+                review_context_by_index.update({item["index"]: context_record for item in batch})
 
-        return [
+        results = [
             {
                 **claim,
                 "implementation": {
@@ -494,6 +526,10 @@ class ClaimVerifier:
             }
             for index, claim in enumerate(claims)
         ]
+        if self._settings.review_positive_claims:
+            for index, updated in enumerate(results):
+                self._positive_review_contexts[id(updated)] = review_context_by_index[index]
+        return results
 
     @staticmethod
     def _parse_verification_batch(raw: str, expected_indices: set[int]) -> list[dict[str, Any]]:

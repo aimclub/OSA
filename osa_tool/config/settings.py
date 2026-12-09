@@ -161,6 +161,8 @@ class PaperVerificationSettings(BaseModel):
     csv_file_limit: PositiveInt = 5
     include_paper_context: bool = False
     paper_context_path: Path | None = None
+    review_positive_claims: bool = False
+    positive_review_max_batches: int = Field(default=1, ge=0, le=50)
     claim_relevant_context: bool = False
     recheck_outside_context: bool = False
     recheck_max_batches: int = Field(default=1, ge=0, le=50)

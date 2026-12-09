@@ -1,0 +1,95 @@
+{
+  "mode": "conditional_frozen_initial_predictions",
+  "complete": true,
+  "paired_claims": 221,
+  "planned_claims": 221,
+  "coverage": [
+    {
+      "paper_id": "5iENGLEJKG",
+      "status": "completed"
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "status": "completed"
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "status": "completed"
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "status": "completed"
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "status": "completed"
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "status": "completed"
+    }
+  ],
+  "review_statuses": {
+    "not_positive": 118,
+    "kept": 83,
+    "skipped_no_supplied_source": 8,
+    "rejected": 3,
+    "skipped_token_budget": 5,
+    "retained_insufficient_context": 4
+  },
+  "metrics": {
+    "control": {
+      "claims": 221,
+      "confusion_matrix": {
+        "TN": 89,
+        "FN": 29,
+        "TP": 83,
+        "FP": 20
+      },
+      "accuracy": 0.7782805429864253,
+      "precision": 0.8058252427184466,
+      "recall": 0.7410714285714286,
+      "f1": 0.772093023255814
+    },
+    "candidate": {
+      "claims": 221,
+      "confusion_matrix": {
+        "TN": 91,
+        "FN": 30,
+        "TP": 82,
+        "FP": 18
+      },
+      "accuracy": 0.7828054298642534,
+      "precision": 0.82,
+      "recall": 0.7321428571428571,
+      "f1": 0.7735849056603774
+    }
+  },
+  "transitions": {
+    "fixed_FP": 2,
+    "new_FN": 1
+  },
+  "gate_passed": false,
+  "api_usage": {
+    "historical_before_paper": {
+      "response_metadata_files": 6,
+      "input_tokens": 68751,
+      "output_tokens": 15614,
+      "total_tokens": 84365
+    },
+    "historical_paper_context": {
+      "response_metadata_files": 6,
+      "input_tokens": 112341,
+      "output_tokens": 15352,
+      "total_tokens": 127693
+    },
+    "new_reviewer": {
+      "response_metadata_files": 6,
+      "input_tokens": 48598,
+      "output_tokens": 8680,
+      "total_tokens": 57278
+    },
+    "note": "Combined historical+new usage is a conditional estimate, not a fresh full-run bill.",
+    "combined_total_ratio_to_before_paper": 1.678930836247259
+  }
+}

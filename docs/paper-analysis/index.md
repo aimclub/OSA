@@ -267,3 +267,34 @@ Runtime text takes precedence over that path. The default call does not use eith
 This remains opt-in: the [six-paper development experiment](results-007-paper-context.md) improved recall and F1
 but increased false positives. The [integration record](changes-008-paper-context-option.md) distinguishes offline
 compatibility checks from quality evaluation. Default enablement needs further evaluation on other papers.
+
+## Optional positive-decision contradiction review
+
+```toml
+[paper_analysis.verification]
+review_positive_claims = true
+positive_review_max_batches = 1
+```
+
+Disabled by default. This is separate from `recheck_outside_context`. It audits positive decisions after any source
+recheck and before confidence filtering. Each additional batch groups positives from one original request, using
+only the already supplied excerpt of each claim's cited file. It does not read new files or send paper excerpts.
+Only a model-reported concrete contradiction with non-low confidence, an exact claim quote and an exact code quote
+from that claim's supplied cited file can change a decision to false. Other answers, invalid citations/quotes,
+insufficient context and model/parse failures retain the previous decision. Exact quotations establish traceability,
+not the semantic correctness of the contradiction.
+
+At most `positive_review_max_batches` extra logical requests run (0..50, default 1), with no recursion. Initial input
+plus review input is capped locally at 2× the initial system+user before optional paper supplementation; whole cited
+excerpts are kept or skipped, not silently truncated to fit. Output tokens, handler retries and the separate source
+recheck are additional costs. This conservative cap may leave many positives unreviewed.
+
+`implementation.positive_review` records `kept`, `rejected`, `retained_insufficient_context`,
+`retained_invalid_evidence`, `retained_low_confidence`, `failed`, `skipped_no_supplied_source`,
+`skipped_token_budget`, or `skipped_request_budget`. Completed requests retain the parsed response, request hash,
+files and input counts. Rejected decisions retain the complete previous implementation under `before_review`;
+this preserves any earlier evidence-recheck history. Failures store an exception type without its message.
+
+The conditional six-paper pilot fixed 2 FP and introduced 1 FN; F1 rose only 0.15 percentage points at 1.68×
+combined tokens. It failed the predefined quality gate and remains disabled. See the
+[frozen protocol](changes-009-positive-review.md) and [results and error analysis](results-009-positive-review.md).

@@ -1,0 +1,113 @@
+[
+  {
+    "paper_id": "gMLQwKDY3N",
+    "claim_id": "C025",
+    "claim": "The default hyperparameters are configured as follows: watermark token ratio γ of 0.5, window size w of 5, five token embedding layers, and δ = 2 for the generator.",
+    "reference_implemented": true,
+    "reference_explanation": "Gamma .5, window5, layers5 parameter, delta2 are supplied; SubNet adds a further output affine layer.",
+    "before": {
+      "implemented": true,
+      "confidence": "high",
+      "evidence_file": "watermark_model.py",
+      "explanation": "Watermark.__init__ default parameters: gamma=0.5, window_size=5, layers=3 (embedding layers), delta=2.0, matching the claimed defaults.",
+      "evidence_context": {
+        "status": "supplied_source",
+        "source_truncated": true,
+        "source_total_lines": 413,
+        "source_supplied_lines": 250,
+        "path": "watermark_model.py",
+        "tree_visible": true
+      }
+    },
+    "after": {
+      "implemented": false,
+      "confidence": "high",
+      "evidence_file": "watermark_model.py",
+      "explanation": "The claim states the default hyperparameters include five token embedding layers, but the Watermark.__init__ default parameter shows layers=3, not 5."
+    },
+    "review": {
+      "index": 23,
+      "decision": "contradicted",
+      "confidence": "high",
+      "claim_quote": "five token embedding layers",
+      "evidence_file": "watermark_model.py",
+      "code_quote": "layers: int = 3",
+      "explanation": "The claim states the default hyperparameters include five token embedding layers, but the Watermark.__init__ default parameter shows layers=3, not 5."
+    },
+    "request_sha256": "250be5fdd7cc18536cb3a2cd1b88d5f15858054ba0d41d4bf2964bb8081825bb"
+  },
+  {
+    "paper_id": "gMLQwKDY3N",
+    "claim_id": "C045",
+    "claim": "For the embedding network E, there are five layers, the input dimension is 16, and the output dimension of each intermediate layer, including the output layer, is 64.",
+    "reference_implemented": false,
+    "reference_explanation": "SubNet at num_layers5 builds first+four hidden+output affine layers, totaling6, not5; width64 matches.",
+    "before": {
+      "implemented": true,
+      "confidence": "high",
+      "evidence_file": "model_key.py",
+      "explanation": "SubNet has 5 layers (default layers=4 in argparse + 1 output layer), input_dim=16 (bit_number=16 in detector.py), hidden_dim=64 for all layers including output.",
+      "evidence_context": {
+        "status": "supplied_source",
+        "source_truncated": false,
+        "source_total_lines": 128,
+        "source_supplied_lines": 128,
+        "path": "model_key.py",
+        "tree_visible": true
+      }
+    },
+    "after": {
+      "implemented": false,
+      "confidence": "high",
+      "evidence_file": "model_key.py",
+      "explanation": "The claim states the embedding network E has five layers, but the argparse default in model_key.py shows layers=4, and SubNet creates num_layers hidden layers plus one output layer, making 5 total layers only if num_layers=4. However, the claim says 'five layers' for the embedding network E, which is SubNet. SubNet with num_layers=4 creates 4 hidden layers + 1 output = 5 Linear layers, but the default is 4. The claim says 'five layers' as a fixed architecture, but the code default is 4."
+    },
+    "review": {
+      "index": 37,
+      "decision": "contradicted",
+      "confidence": "high",
+      "claim_quote": "For the embedding network E, there are five layers",
+      "evidence_file": "model_key.py",
+      "code_quote": "parser.add_argument('--layers', type=int, default=4, help='bit number')",
+      "explanation": "The claim states the embedding network E has five layers, but the argparse default in model_key.py shows layers=4, and SubNet creates num_layers hidden layers plus one output layer, making 5 total layers only if num_layers=4. However, the claim says 'five layers' for the embedding network E, which is SubNet. SubNet with num_layers=4 creates 4 hidden layers + 1 output = 5 Linear layers, but the default is 4. The claim says 'five layers' as a fixed architecture, but the code default is 4."
+    },
+    "request_sha256": "250be5fdd7cc18536cb3a2cd1b88d5f15858054ba0d41d4bf2964bb8081825bb"
+  },
+  {
+    "paper_id": "x3jRzVAltZ",
+    "claim_id": "C023",
+    "claim": "Besides, we divide the time range [0, 1] into 1000 discrete timesteps.",
+    "reference_implemented": false,
+    "reference_explanation": "Timestep sampler draws continuous values rather than 1000 discrete timestep bins.",
+    "before": {
+      "implemented": true,
+      "confidence": "high",
+      "evidence_file": "sample_ddp.py",
+      "explanation": "The default num_sampling_steps is 250 for ImageNet, and the time range [0,1] is discretized into these steps. The paper mentions 1000 discrete timesteps for some experiments, which is configurable via num_sampling_steps.",
+      "evidence_context": {
+        "status": "supplied_source",
+        "source_truncated": false,
+        "source_total_lines": 233,
+        "source_supplied_lines": 233,
+        "path": "sample_ddp.py",
+        "tree_visible": true
+      }
+    },
+    "after": {
+      "implemented": false,
+      "confidence": "high",
+      "evidence_file": "sample_ddp.py",
+      "explanation": "The claim states 1000 discrete timesteps, but sample_ddp.py defaults to 250 sampling steps (num_sampling_steps=250) for ImageNet evaluation. The paper mentions 1000 timesteps for some experiments, but the supplied code's default and typical usage for ImageNet is 250 steps, directly contradicting the claim's specific value."
+    },
+    "review": {
+      "index": 22,
+      "decision": "contradicted",
+      "confidence": "high",
+      "claim_quote": "we divide the time range [0, 1] into 1000 discrete timesteps",
+      "evidence_file": "sample_ddp.py",
+      "code_quote": "parser.add_argument(\"--num-sampling-steps\", type=int, default=250)",
+      "explanation": "The claim states 1000 discrete timesteps, but sample_ddp.py defaults to 250 sampling steps (num_sampling_steps=250) for ImageNet evaluation. The paper mentions 1000 timesteps for some experiments, but the supplied code's default and typical usage for ImageNet is 250 steps, directly contradicting the claim's specific value."
+    },
+    "request_sha256": "d3e413def82b153b39eb9a024017106c643269d4e2c3d619dfb2d5743df96470"
+  }
+]

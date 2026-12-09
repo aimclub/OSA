@@ -1,0 +1,104 @@
+{
+  "mode": "offline_preparation_not_predictions",
+  "new_model_requests": 0,
+  "units": [
+    {
+      "paper_id": "5iENGLEJKG",
+      "claims": 14,
+      "initial_positives": 1,
+      "planned_review_claims": 1,
+      "planning_statuses": {
+        "not_positive": 13,
+        "planned_review": 1
+      },
+      "before_paper_input_tokens": 8880,
+      "initial_input_tokens": 8880,
+      "review_input_tokens": 1507,
+      "combined_input_ratio_to_before_paper": 1.1697072072072072
+    },
+    {
+      "paper_id": "ISqx8giekS",
+      "claims": 47,
+      "initial_positives": 14,
+      "planned_review_claims": 14,
+      "planning_statuses": {
+        "planned_review": 14,
+        "not_positive": 33
+      },
+      "before_paper_input_tokens": 11172,
+      "initial_input_tokens": 11172,
+      "review_input_tokens": 9263,
+      "combined_input_ratio_to_before_paper": 1.829126387397064
+    },
+    {
+      "paper_id": "SQpnEfv9WH",
+      "claims": 35,
+      "initial_positives": 17,
+      "planned_review_claims": 13,
+      "planning_statuses": {
+        "planned_review": 13,
+        "not_positive": 18,
+        "skipped_no_supplied_source": 4
+      },
+      "before_paper_input_tokens": 12847,
+      "initial_input_tokens": 12847,
+      "review_input_tokens": 5272,
+      "combined_input_ratio_to_before_paper": 1.4103681793414804
+    },
+    {
+      "paper_id": "gMLQwKDY3N",
+      "claims": 50,
+      "initial_positives": 28,
+      "planned_review_claims": 27,
+      "planning_statuses": {
+        "planned_review": 27,
+        "not_positive": 22,
+        "skipped_token_budget": 1
+      },
+      "before_paper_input_tokens": 10949,
+      "initial_input_tokens": 10949,
+      "review_input_tokens": 10844,
+      "combined_input_ratio_to_before_paper": 1.990410083112613
+    },
+    {
+      "paper_id": "kSvoX0xdlO",
+      "claims": 44,
+      "initial_positives": 30,
+      "planned_review_claims": 25,
+      "planning_statuses": {
+        "planned_review": 25,
+        "not_positive": 14,
+        "skipped_no_supplied_source": 1,
+        "skipped_token_budget": 4
+      },
+      "before_paper_input_tokens": 7909,
+      "initial_input_tokens": 7909,
+      "review_input_tokens": 7852,
+      "combined_input_ratio_to_before_paper": 1.9927930206094322
+    },
+    {
+      "paper_id": "x3jRzVAltZ",
+      "claims": 31,
+      "initial_positives": 13,
+      "planned_review_claims": 10,
+      "planning_statuses": {
+        "skipped_no_supplied_source": 3,
+        "not_positive": 18,
+        "planned_review": 10
+      },
+      "before_paper_input_tokens": 11820,
+      "initial_input_tokens": 11820,
+      "review_input_tokens": 10161,
+      "combined_input_ratio_to_before_paper": 1.8596446700507614
+    }
+  ],
+  "initial_arm": "control_without_optional_paper_context",
+  "planned_claims": 221,
+  "planned_requests": 6,
+  "initial_positives": 103,
+  "planned_review_claims": 90,
+  "initial_input_tokens": 63577,
+  "review_input_tokens": 44899,
+  "combined_input_ratio": 1.7062145115371912,
+  "frozen_plan_sha256": "e397e1d98e81898c37941776c7790699643f1fdf9c4152c2fe28e72cd4ccde58"
+}
