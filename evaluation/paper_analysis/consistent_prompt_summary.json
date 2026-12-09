@@ -1,0 +1,893 @@
+{
+  "canonical": {
+    "mode": "fresh_paired_development_not_full_benchmark",
+    "planned_papers": 6,
+    "planned_claims": 221,
+    "paired_claims": 171,
+    "coverage": [
+      {
+        "paper_id": "5iENGLEJKG",
+        "batch_number": 2,
+        "claims": 14,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "batch_number": 1,
+        "claims": 47,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "batch_number": 1,
+        "claims": 35,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "batch_number": 1,
+        "claims": 50,
+        "control": "failed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "batch_number": 1,
+        "claims": 44,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "batch_number": 1,
+        "claims": 31,
+        "control": "completed",
+        "candidate": "completed"
+      }
+    ],
+    "metrics": {
+      "control": {
+        "claims": 171,
+        "confusion_matrix": {
+          "TN": 74,
+          "FN": 20,
+          "TP": 63,
+          "FP": 14
+        },
+        "accuracy": 0.8011695906432749,
+        "precision": 0.8181818181818182,
+        "recall": 0.7590361445783133,
+        "f1": 0.7875
+      },
+      "candidate": {
+        "claims": 171,
+        "confusion_matrix": {
+          "TN": 73,
+          "FN": 24,
+          "TP": 59,
+          "FP": 15
+        },
+        "accuracy": 0.7719298245614035,
+        "precision": 0.7972972972972973,
+        "recall": 0.7108433734939759,
+        "f1": 0.7515923566878981
+      }
+    },
+    "transitions": {
+      "TN->TN": 68,
+      "FN->FN": 20,
+      "TP->TP": 59,
+      "TN->FP": 6,
+      "FP->FP": 9,
+      "TP->FN": 4,
+      "FP->TN": 5
+    },
+    "acceptance_gates": {
+      "all_pairs_completed": false,
+      "precision_not_lower": false,
+      "f1_improved": false,
+      "recall_loss_at_most_1pp": false
+    },
+    "passes_development_gate": false,
+    "usage": {
+      "control": {
+        "responses": 6,
+        "input_tokens": 68751,
+        "output_tokens": 15061,
+        "total_tokens": 83812,
+        "reported_cost_usd": 0
+      },
+      "candidate": {
+        "responses": 6,
+        "input_tokens": 69729,
+        "output_tokens": 15977,
+        "total_tokens": 85706,
+        "reported_cost_usd": 0
+      }
+    },
+    "response_usage": [
+      {
+        "paper_id": "5iENGLEJKG",
+        "batch_number": 2,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 9761,
+          "output_tokens": 964,
+          "total_tokens": 10725,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "5iENGLEJKG",
+        "batch_number": 2,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 9924,
+          "output_tokens": 1171,
+          "total_tokens": 11095,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 11920,
+          "output_tokens": 2723,
+          "total_tokens": 14643,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 12083,
+          "output_tokens": 2847,
+          "total_tokens": 14930,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 14195,
+          "output_tokens": 2344,
+          "total_tokens": 16539,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 14358,
+          "output_tokens": 2727,
+          "total_tokens": 17085,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 11677,
+          "output_tokens": 3358,
+          "total_tokens": 15035,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 11840,
+          "output_tokens": 3936,
+          "total_tokens": 15776,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 8444,
+          "output_tokens": 3209,
+          "total_tokens": 11653,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 8607,
+          "output_tokens": 3055,
+          "total_tokens": 11662,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 12754,
+          "output_tokens": 2463,
+          "total_tokens": 15217,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 12917,
+          "output_tokens": 2241,
+          "total_tokens": 15158,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    ],
+    "per_paper": {
+      "5iENGLEJKG": {
+        "control": {
+          "claims": 14,
+          "confusion_matrix": {
+            "TN": 5,
+            "FN": 8,
+            "TP": 1
+          },
+          "accuracy": 0.42857142857142855,
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.2
+        },
+        "candidate": {
+          "claims": 14,
+          "confusion_matrix": {
+            "TN": 5,
+            "FN": 8,
+            "TP": 1
+          },
+          "accuracy": 0.42857142857142855,
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.2
+        }
+      },
+      "ISqx8giekS": {
+        "control": {
+          "claims": 47,
+          "confusion_matrix": {
+            "TP": 13,
+            "TN": 27,
+            "FN": 7
+          },
+          "accuracy": 0.851063829787234,
+          "precision": 1.0,
+          "recall": 0.65,
+          "f1": 0.7878787878787878
+        },
+        "candidate": {
+          "claims": 47,
+          "confusion_matrix": {
+            "TP": 13,
+            "TN": 22,
+            "FP": 5,
+            "FN": 7
+          },
+          "accuracy": 0.7446808510638298,
+          "precision": 0.7222222222222222,
+          "recall": 0.65,
+          "f1": 0.6842105263157895
+        }
+      },
+      "SQpnEfv9WH": {
+        "control": {
+          "claims": 35,
+          "confusion_matrix": {
+            "TP": 16,
+            "FP": 1,
+            "FN": 1,
+            "TN": 17
+          },
+          "accuracy": 0.9428571428571428,
+          "precision": 0.9411764705882353,
+          "recall": 0.9411764705882353,
+          "f1": 0.9411764705882353
+        },
+        "candidate": {
+          "claims": 35,
+          "confusion_matrix": {
+            "TP": 16,
+            "FP": 2,
+            "FN": 1,
+            "TN": 16
+          },
+          "accuracy": 0.9142857142857143,
+          "precision": 0.8888888888888888,
+          "recall": 0.9411764705882353,
+          "f1": 0.9142857142857143
+        }
+      },
+      "kSvoX0xdlO": {
+        "control": {
+          "claims": 44,
+          "confusion_matrix": {
+            "TP": 24,
+            "FN": 4,
+            "TN": 11,
+            "FP": 5
+          },
+          "accuracy": 0.7954545454545454,
+          "precision": 0.8275862068965517,
+          "recall": 0.8571428571428571,
+          "f1": 0.8421052631578947
+        },
+        "candidate": {
+          "claims": 44,
+          "confusion_matrix": {
+            "TP": 23,
+            "FN": 5,
+            "TN": 11,
+            "FP": 5
+          },
+          "accuracy": 0.7727272727272727,
+          "precision": 0.8214285714285714,
+          "recall": 0.8214285714285714,
+          "f1": 0.8214285714285714
+        }
+      },
+      "x3jRzVAltZ": {
+        "control": {
+          "claims": 31,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 14,
+            "FP": 8
+          },
+          "accuracy": 0.7419354838709677,
+          "precision": 0.5294117647058824,
+          "recall": 1.0,
+          "f1": 0.6923076923076923
+        },
+        "candidate": {
+          "claims": 31,
+          "confusion_matrix": {
+            "FN": 3,
+            "TP": 6,
+            "TN": 19,
+            "FP": 3
+          },
+          "accuracy": 0.8064516129032258,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        }
+      }
+    }
+  },
+  "aa_canonical": {
+    "mode": "identical_request_one_repeat_not_variance_estimate",
+    "planned_claims": 221,
+    "paired_claims": 171,
+    "changed_verdicts": 18,
+    "flip_rate": 0.10526315789473684,
+    "metrics": {
+      "previous": {
+        "claims": 171,
+        "confusion_matrix": {
+          "FP": 21,
+          "FN": 21,
+          "TN": 67,
+          "TP": 62
+        },
+        "accuracy": 0.7543859649122807,
+        "precision": 0.7469879518072289,
+        "recall": 0.7469879518072289,
+        "f1": 0.7469879518072289
+      },
+      "fresh": {
+        "claims": 171,
+        "confusion_matrix": {
+          "TN": 74,
+          "FN": 20,
+          "TP": 63,
+          "FP": 14
+        },
+        "accuracy": 0.8011695906432749,
+        "precision": 0.8181818181818182,
+        "recall": 0.7590361445783133,
+        "f1": 0.7875
+      }
+    },
+    "coverage": [
+      {
+        "paper_id": "5iENGLEJKG",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "previous": "completed",
+        "fresh": "failed"
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "previous": "completed",
+        "fresh": "completed"
+      }
+    ]
+  },
+  "supplemental": {
+    "mode": "posthoc_syntax_repair_supplement_not_acceptance",
+    "planned_claims": 221,
+    "paired_claims": 221,
+    "repaired_responses": 1,
+    "model_requests": 0,
+    "metrics": {
+      "previous": {
+        "claims": 221,
+        "confusion_matrix": {
+          "FP": 28,
+          "FN": 25,
+          "TN": 81,
+          "TP": 87
+        },
+        "accuracy": 0.7601809954751131,
+        "precision": 0.7565217391304347,
+        "recall": 0.7767857142857143,
+        "f1": 0.7665198237885462
+      },
+      "control": {
+        "claims": 221,
+        "confusion_matrix": {
+          "TN": 90,
+          "FN": 24,
+          "TP": 88,
+          "FP": 19
+        },
+        "accuracy": 0.8054298642533937,
+        "precision": 0.822429906542056,
+        "recall": 0.7857142857142857,
+        "f1": 0.8036529680365296
+      },
+      "candidate": {
+        "claims": 221,
+        "confusion_matrix": {
+          "TN": 89,
+          "FN": 29,
+          "TP": 83,
+          "FP": 20
+        },
+        "accuracy": 0.7782805429864253,
+        "precision": 0.8058252427184466,
+        "recall": 0.7410714285714286,
+        "f1": 0.772093023255814
+      }
+    },
+    "transitions": {
+      "TN->TN": 83,
+      "FN->FN": 23,
+      "TP->TP": 82,
+      "TN->FP": 7,
+      "FP->FP": 13,
+      "TP->FN": 6,
+      "FN->TP": 1,
+      "FP->TN": 6
+    },
+    "aa_changed_verdicts": 22,
+    "aa_flip_rate": 0.09954751131221719,
+    "per_paper": {
+      "5iENGLEJKG": {
+        "previous": {
+          "claims": 14,
+          "confusion_matrix": {
+            "FP": 2,
+            "FN": 4,
+            "TN": 3,
+            "TP": 5
+          },
+          "accuracy": 0.5714285714285714,
+          "precision": 0.7142857142857143,
+          "recall": 0.5555555555555556,
+          "f1": 0.625
+        },
+        "control": {
+          "claims": 14,
+          "confusion_matrix": {
+            "TN": 5,
+            "FN": 8,
+            "TP": 1
+          },
+          "accuracy": 0.42857142857142855,
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.2
+        },
+        "candidate": {
+          "claims": 14,
+          "confusion_matrix": {
+            "TN": 5,
+            "FN": 8,
+            "TP": 1
+          },
+          "accuracy": 0.42857142857142855,
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.2
+        }
+      },
+      "ISqx8giekS": {
+        "previous": {
+          "claims": 47,
+          "confusion_matrix": {
+            "TP": 12,
+            "TN": 27,
+            "FN": 8
+          },
+          "accuracy": 0.8297872340425532,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        "control": {
+          "claims": 47,
+          "confusion_matrix": {
+            "TP": 13,
+            "TN": 27,
+            "FN": 7
+          },
+          "accuracy": 0.851063829787234,
+          "precision": 1.0,
+          "recall": 0.65,
+          "f1": 0.7878787878787878
+        },
+        "candidate": {
+          "claims": 47,
+          "confusion_matrix": {
+            "TP": 13,
+            "TN": 22,
+            "FP": 5,
+            "FN": 7
+          },
+          "accuracy": 0.7446808510638298,
+          "precision": 0.7222222222222222,
+          "recall": 0.65,
+          "f1": 0.6842105263157895
+        }
+      },
+      "SQpnEfv9WH": {
+        "previous": {
+          "claims": 35,
+          "confusion_matrix": {
+            "TP": 13,
+            "FN": 4,
+            "FP": 3,
+            "TN": 15
+          },
+          "accuracy": 0.8,
+          "precision": 0.8125,
+          "recall": 0.7647058823529411,
+          "f1": 0.7878787878787878
+        },
+        "control": {
+          "claims": 35,
+          "confusion_matrix": {
+            "TP": 16,
+            "FP": 1,
+            "FN": 1,
+            "TN": 17
+          },
+          "accuracy": 0.9428571428571428,
+          "precision": 0.9411764705882353,
+          "recall": 0.9411764705882353,
+          "f1": 0.9411764705882353
+        },
+        "candidate": {
+          "claims": 35,
+          "confusion_matrix": {
+            "TP": 16,
+            "FP": 2,
+            "FN": 1,
+            "TN": 16
+          },
+          "accuracy": 0.9142857142857143,
+          "precision": 0.8888888888888888,
+          "recall": 0.9411764705882353,
+          "f1": 0.9142857142857143
+        }
+      },
+      "gMLQwKDY3N": {
+        "previous": {
+          "claims": 50,
+          "confusion_matrix": {
+            "TP": 25,
+            "FN": 4,
+            "TN": 14,
+            "FP": 7
+          },
+          "accuracy": 0.78,
+          "precision": 0.78125,
+          "recall": 0.8620689655172413,
+          "f1": 0.819672131147541
+        },
+        "control": {
+          "claims": 50,
+          "confusion_matrix": {
+            "TP": 25,
+            "FN": 4,
+            "TN": 16,
+            "FP": 5
+          },
+          "accuracy": 0.82,
+          "precision": 0.8333333333333334,
+          "recall": 0.8620689655172413,
+          "f1": 0.847457627118644
+        },
+        "candidate": {
+          "claims": 50,
+          "confusion_matrix": {
+            "TP": 24,
+            "FN": 5,
+            "TN": 16,
+            "FP": 5
+          },
+          "accuracy": 0.8,
+          "precision": 0.8275862068965517,
+          "recall": 0.8275862068965517,
+          "f1": 0.8275862068965517
+        }
+      },
+      "kSvoX0xdlO": {
+        "previous": {
+          "claims": 44,
+          "confusion_matrix": {
+            "TP": 24,
+            "FN": 4,
+            "FP": 7,
+            "TN": 9
+          },
+          "accuracy": 0.75,
+          "precision": 0.7741935483870968,
+          "recall": 0.8571428571428571,
+          "f1": 0.8135593220338984
+        },
+        "control": {
+          "claims": 44,
+          "confusion_matrix": {
+            "TP": 24,
+            "FN": 4,
+            "TN": 11,
+            "FP": 5
+          },
+          "accuracy": 0.7954545454545454,
+          "precision": 0.8275862068965517,
+          "recall": 0.8571428571428571,
+          "f1": 0.8421052631578947
+        },
+        "candidate": {
+          "claims": 44,
+          "confusion_matrix": {
+            "TP": 23,
+            "FN": 5,
+            "TN": 11,
+            "FP": 5
+          },
+          "accuracy": 0.7727272727272727,
+          "precision": 0.8214285714285714,
+          "recall": 0.8214285714285714,
+          "f1": 0.8214285714285714
+        }
+      },
+      "x3jRzVAltZ": {
+        "previous": {
+          "claims": 31,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 13,
+            "FP": 9,
+            "FN": 1
+          },
+          "accuracy": 0.6774193548387096,
+          "precision": 0.47058823529411764,
+          "recall": 0.8888888888888888,
+          "f1": 0.6153846153846154
+        },
+        "control": {
+          "claims": 31,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 14,
+            "FP": 8
+          },
+          "accuracy": 0.7419354838709677,
+          "precision": 0.5294117647058824,
+          "recall": 1.0,
+          "f1": 0.6923076923076923
+        },
+        "candidate": {
+          "claims": 31,
+          "confusion_matrix": {
+            "FN": 3,
+            "TP": 6,
+            "TN": 19,
+            "FP": 3
+          },
+          "accuracy": 0.8064516129032258,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        }
+      }
+    }
+  },
+  "repair_log": {
+    "source": "pilot/requests/gMLQwKDY3N-1-control/call.raw.txt",
+    "source_sha256": "54136fa113239b70eb88363df74f920d569782b40340789dc82f8b048e94458e",
+    "fixed_sha256": "7498fdc9dbf94ac280cc9ad64918618dc4b3fd28104e3265354a5df0692393a7",
+    "edits": [
+      {
+        "offset_zero_based": 3487,
+        "line_one_based": 15,
+        "old": "\"",
+        "new": "",
+        "reason": "Remove stray quote after JSON boolean true; no verdict content changed"
+      }
+    ],
+    "parsed_claims": 50,
+    "canonical_status_unchanged": "failed",
+    "not_used_for_acceptance_gate": true
+  },
+  "confirmation_executed": false,
+  "default_changed": false,
+  "quota": {
+    "free_model_daily_requests": {
+      "used": 22,
+      "limit": 50,
+      "remaining": 28
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0"
+    }
+  }
+}
