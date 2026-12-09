@@ -1,5 +1,8 @@
 # Paper Analysis
 
+Development branch status, accepted defaults, optional experiments and rejected candidates:
+[complete branch summary](branch-summary.md).
+
 `paper_analysis` is OSA's canonical analysis-only workflow for extracting technical claims from a paper and verifying
 their implementation against an OSA-supported repository. It never invokes scheduler workflows, README generation,
 forks, pull requests, repository mutation, Streamlit, leaderboard logic, or PDF presentation.
