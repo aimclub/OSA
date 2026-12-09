@@ -1,0 +1,3409 @@
+{
+  "quality": {
+    "mode": "fresh_paired_development_not_full_benchmark",
+    "planned_papers": 6,
+    "planned_claims": 221,
+    "paired_claims": 221,
+    "coverage": [
+      {
+        "paper_id": "5iENGLEJKG",
+        "batch_number": 2,
+        "claims": 14,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "batch_number": 1,
+        "claims": 47,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "batch_number": 1,
+        "claims": 35,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "batch_number": 1,
+        "claims": 50,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "batch_number": 1,
+        "claims": 44,
+        "control": "completed",
+        "candidate": "completed"
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "batch_number": 1,
+        "claims": 31,
+        "control": "completed",
+        "candidate": "completed"
+      }
+    ],
+    "metrics": {
+      "control": {
+        "claims": 221,
+        "confusion_matrix": {
+          "TN": 89,
+          "FN": 29,
+          "TP": 83,
+          "FP": 20
+        },
+        "accuracy": 0.7782805429864253,
+        "precision": 0.8058252427184466,
+        "recall": 0.7410714285714286,
+        "f1": 0.772093023255814
+      },
+      "candidate": {
+        "claims": 221,
+        "confusion_matrix": {
+          "FP": 28,
+          "FN": 17,
+          "TN": 81,
+          "TP": 95
+        },
+        "accuracy": 0.7963800904977375,
+        "precision": 0.7723577235772358,
+        "recall": 0.8482142857142857,
+        "f1": 0.8085106382978723
+      }
+    },
+    "transitions": {
+      "TN->FP": 14,
+      "FN->FN": 17,
+      "TN->TN": 75,
+      "TP->TP": 83,
+      "FN->TP": 12,
+      "FP->TN": 6,
+      "FP->FP": 14
+    },
+    "acceptance_gates": {
+      "all_pairs_completed": true,
+      "precision_not_lower": false,
+      "f1_improved": true,
+      "recall_loss_at_most_1pp": true
+    },
+    "passes_development_gate": false,
+    "usage": {
+      "control": {
+        "responses": 6,
+        "input_tokens": 68751,
+        "output_tokens": 15614,
+        "total_tokens": 84365,
+        "reported_cost_usd": 0
+      },
+      "candidate": {
+        "responses": 6,
+        "input_tokens": 112341,
+        "output_tokens": 15352,
+        "total_tokens": 127693,
+        "reported_cost_usd": 0
+      }
+    },
+    "response_usage": [
+      {
+        "paper_id": "5iENGLEJKG",
+        "batch_number": 2,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 9761,
+          "output_tokens": 964,
+          "total_tokens": 10725,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 8768
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "5iENGLEJKG",
+        "batch_number": 2,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 12398,
+          "output_tokens": 735,
+          "total_tokens": 13133,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 11920,
+          "output_tokens": 2859,
+          "total_tokens": 14779,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 23360,
+          "output_tokens": 3283,
+          "total_tokens": 26643,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 14195,
+          "output_tokens": 2911,
+          "total_tokens": 17106,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 20344,
+          "output_tokens": 2185,
+          "total_tokens": 22529,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 11677,
+          "output_tokens": 3389,
+          "total_tokens": 15066,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 8768
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 19479,
+          "output_tokens": 3384,
+          "total_tokens": 22863,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 8444,
+          "output_tokens": 3064,
+          "total_tokens": 11508,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 4384
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 16560,
+          "output_tokens": 3531,
+          "total_tokens": 20091,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "batch_number": 1,
+        "arm": "control",
+        "usage": {
+          "input_tokens": 12754,
+          "output_tokens": 2427,
+          "total_tokens": 15181,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "batch_number": 1,
+        "arm": "candidate",
+        "usage": {
+          "input_tokens": 20200,
+          "output_tokens": 2234,
+          "total_tokens": 22434,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        },
+        "cost": 0,
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      }
+    ],
+    "per_paper": {
+      "5iENGLEJKG": {
+        "control": {
+          "claims": 14,
+          "confusion_matrix": {
+            "TN": 5,
+            "FN": 8,
+            "TP": 1
+          },
+          "accuracy": 0.42857142857142855,
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.2
+        },
+        "candidate": {
+          "claims": 14,
+          "confusion_matrix": {
+            "FP": 1,
+            "FN": 7,
+            "TN": 4,
+            "TP": 2
+          },
+          "accuracy": 0.42857142857142855,
+          "precision": 0.6666666666666666,
+          "recall": 0.2222222222222222,
+          "f1": 0.3333333333333333
+        }
+      },
+      "ISqx8giekS": {
+        "control": {
+          "claims": 47,
+          "confusion_matrix": {
+            "TP": 13,
+            "TN": 26,
+            "FN": 7,
+            "FP": 1
+          },
+          "accuracy": 0.8297872340425532,
+          "precision": 0.9285714285714286,
+          "recall": 0.65,
+          "f1": 0.7647058823529411
+        },
+        "candidate": {
+          "claims": 47,
+          "confusion_matrix": {
+            "TP": 13,
+            "TN": 27,
+            "FN": 7
+          },
+          "accuracy": 0.851063829787234,
+          "precision": 1.0,
+          "recall": 0.65,
+          "f1": 0.7878787878787878
+        }
+      },
+      "SQpnEfv9WH": {
+        "control": {
+          "claims": 35,
+          "confusion_matrix": {
+            "TP": 14,
+            "FN": 3,
+            "FP": 3,
+            "TN": 15
+          },
+          "accuracy": 0.8285714285714286,
+          "precision": 0.8235294117647058,
+          "recall": 0.8235294117647058,
+          "f1": 0.8235294117647058
+        },
+        "candidate": {
+          "claims": 35,
+          "confusion_matrix": {
+            "TP": 17,
+            "FP": 6,
+            "TN": 12
+          },
+          "accuracy": 0.8285714285714286,
+          "precision": 0.7391304347826086,
+          "recall": 1.0,
+          "f1": 0.85
+        }
+      },
+      "gMLQwKDY3N": {
+        "control": {
+          "claims": 50,
+          "confusion_matrix": {
+            "TP": 24,
+            "FN": 5,
+            "TN": 17,
+            "FP": 4
+          },
+          "accuracy": 0.82,
+          "precision": 0.8571428571428571,
+          "recall": 0.8275862068965517,
+          "f1": 0.8421052631578947
+        },
+        "candidate": {
+          "claims": 50,
+          "confusion_matrix": {
+            "TP": 27,
+            "TN": 10,
+            "FN": 2,
+            "FP": 11
+          },
+          "accuracy": 0.74,
+          "precision": 0.7105263157894737,
+          "recall": 0.9310344827586207,
+          "f1": 0.8059701492537313
+        }
+      },
+      "kSvoX0xdlO": {
+        "control": {
+          "claims": 44,
+          "confusion_matrix": {
+            "TP": 23,
+            "FN": 5,
+            "FP": 7,
+            "TN": 9
+          },
+          "accuracy": 0.7272727272727273,
+          "precision": 0.7666666666666667,
+          "recall": 0.8214285714285714,
+          "f1": 0.7931034482758621
+        },
+        "candidate": {
+          "claims": 44,
+          "confusion_matrix": {
+            "TP": 27,
+            "TN": 11,
+            "FP": 5,
+            "FN": 1
+          },
+          "accuracy": 0.8636363636363636,
+          "precision": 0.84375,
+          "recall": 0.9642857142857143,
+          "f1": 0.9
+        }
+      },
+      "x3jRzVAltZ": {
+        "control": {
+          "claims": 31,
+          "confusion_matrix": {
+            "TP": 8,
+            "TN": 17,
+            "FP": 5,
+            "FN": 1
+          },
+          "accuracy": 0.8064516129032258,
+          "precision": 0.6153846153846154,
+          "recall": 0.8888888888888888,
+          "f1": 0.7272727272727273
+        },
+        "candidate": {
+          "claims": 31,
+          "confusion_matrix": {
+            "TP": 9,
+            "TN": 17,
+            "FP": 5
+          },
+          "accuracy": 0.8387096774193549,
+          "precision": 0.6428571428571429,
+          "recall": 1.0,
+          "f1": 0.782608695652174
+        }
+      }
+    }
+  },
+  "aa": {
+    "mode": "identical_request_one_repeat_not_variance_estimate",
+    "planned_claims": 221,
+    "paired_claims": 221,
+    "changed_verdicts": 22,
+    "flip_rate": 0.09954751131221719,
+    "metrics": {
+      "previous": {
+        "claims": 221,
+        "confusion_matrix": {
+          "FP": 28,
+          "FN": 25,
+          "TN": 81,
+          "TP": 87
+        },
+        "accuracy": 0.7601809954751131,
+        "precision": 0.7565217391304347,
+        "recall": 0.7767857142857143,
+        "f1": 0.7665198237885462
+      },
+      "fresh": {
+        "claims": 221,
+        "confusion_matrix": {
+          "TN": 89,
+          "FN": 29,
+          "TP": 83,
+          "FP": 20
+        },
+        "accuracy": 0.7782805429864253,
+        "precision": 0.8058252427184466,
+        "recall": 0.7410714285714286,
+        "f1": 0.772093023255814
+      }
+    },
+    "coverage": [
+      {
+        "paper_id": "5iENGLEJKG",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "previous": "completed",
+        "fresh": "completed"
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "previous": "completed",
+        "fresh": "completed"
+      }
+    ]
+  },
+  "offline_1215": {
+    "mode": "offline_input_audit_not_model_quality",
+    "model_requests": 0,
+    "papers": 29,
+    "batches": 35,
+    "claims": 1215,
+    "matched_claims": 1176,
+    "selected_claim_contexts": 1127,
+    "original_input_tokens": 303228,
+    "augmented_input_tokens": 492639,
+    "max_batch_ratio": 1.9996214272193829,
+    "source_plan_sha256": "b3490000c3d40a17c22e160929d13150e1a9efc0736e349e215b5ebb312c2389",
+    "batches_metadata": [
+      {
+        "paper_id": "1BuWv9poWz",
+        "batch_number": 1,
+        "claims": 33,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 9697,
+        "augmented_full_input_tokens": 14619,
+        "max_ratio": 2,
+        "matched_claims": 32,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "skipped": [
+          {
+            "index": 9,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            17558,
+            21123
+          ],
+          [
+            22746,
+            29433
+          ],
+          [
+            34087,
+            36862
+          ],
+          [
+            37340,
+            39415
+          ]
+        ]
+      },
+      {
+        "paper_id": "5a79AqFr0c",
+        "batch_number": 1,
+        "claims": 30,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 13812,
+        "augmented_full_input_tokens": 18604,
+        "max_ratio": 2,
+        "matched_claims": 29,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "skipped": [
+          {
+            "index": 14,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            9042,
+            20049
+          ],
+          [
+            24743,
+            26775
+          ],
+          [
+            41451,
+            45393
+          ],
+          [
+            47426,
+            49144
+          ]
+        ]
+      },
+      {
+        "paper_id": "5iENGLEJKG",
+        "batch_number": 1,
+        "claims": 50,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 11055,
+        "augmented_full_input_tokens": 16259,
+        "max_ratio": 2,
+        "matched_claims": 48,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "skipped": [
+          {
+            "index": 26,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 36,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            15198,
+            19893
+          ],
+          [
+            20215,
+            27994
+          ],
+          [
+            28083,
+            35451
+          ],
+          [
+            52854,
+            56228
+          ]
+        ]
+      },
+      {
+        "paper_id": "5iENGLEJKG",
+        "batch_number": 2,
+        "claims": 14,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 8880,
+        "augmented_full_input_tokens": 11336,
+        "max_ratio": 2,
+        "matched_claims": 14,
+        "selected_claim_indices": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            55283,
+            64473
+          ],
+          [
+            67519,
+            68678
+          ]
+        ]
+      },
+      {
+        "paper_id": "6vF0ZJGor4",
+        "batch_number": 1,
+        "claims": 38,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 6871,
+        "augmented_full_input_tokens": 13693,
+        "max_ratio": 2,
+        "matched_claims": 38,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "skipped": [
+          {
+            "index": 37,
+            "reason": "token_budget"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            10494,
+            23822
+          ],
+          [
+            49422,
+            55498
+          ],
+          [
+            56024,
+            57715
+          ],
+          [
+            57984,
+            62397
+          ]
+        ]
+      },
+      {
+        "paper_id": "7JfKCZQPxJ",
+        "batch_number": 1,
+        "claims": 50,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 5283,
+        "augmented_full_input_tokens": 10564,
+        "max_ratio": 2,
+        "matched_claims": 46,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          26,
+          27,
+          29,
+          30,
+          31,
+          33,
+          34
+        ],
+        "skipped": [
+          {
+            "index": 25,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 28,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 32,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 49,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 35,
+            "reason": "token_budget"
+          },
+          {
+            "index": 36,
+            "reason": "token_budget"
+          },
+          {
+            "index": 37,
+            "reason": "token_budget"
+          },
+          {
+            "index": 38,
+            "reason": "token_budget"
+          },
+          {
+            "index": 39,
+            "reason": "token_budget"
+          },
+          {
+            "index": 40,
+            "reason": "token_budget"
+          },
+          {
+            "index": 41,
+            "reason": "token_budget"
+          },
+          {
+            "index": 42,
+            "reason": "token_budget"
+          },
+          {
+            "index": 43,
+            "reason": "token_budget"
+          },
+          {
+            "index": 44,
+            "reason": "token_budget"
+          },
+          {
+            "index": 45,
+            "reason": "token_budget"
+          },
+          {
+            "index": 46,
+            "reason": "token_budget"
+          },
+          {
+            "index": 47,
+            "reason": "token_budget"
+          },
+          {
+            "index": 48,
+            "reason": "token_budget"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            9884,
+            15970
+          ],
+          [
+            17811,
+            21232
+          ],
+          [
+            22021,
+            25045
+          ],
+          [
+            26961,
+            28939
+          ],
+          [
+            29624,
+            33505
+          ],
+          [
+            45115,
+            46904
+          ]
+        ]
+      },
+      {
+        "paper_id": "7JfKCZQPxJ",
+        "batch_number": 2,
+        "claims": 1,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 1955,
+        "augmented_full_input_tokens": 2423,
+        "max_ratio": 2,
+        "matched_claims": 1,
+        "selected_claim_indices": [
+          50
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            74620,
+            76412
+          ]
+        ]
+      },
+      {
+        "paper_id": "92vMaHotTM",
+        "batch_number": 1,
+        "claims": 38,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 6623,
+        "augmented_full_input_tokens": 12373,
+        "max_ratio": 2,
+        "matched_claims": 36,
+        "selected_claim_indices": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "skipped": [
+          {
+            "index": 1,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 18,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            15547,
+            21692
+          ],
+          [
+            26680,
+            30157
+          ],
+          [
+            30988,
+            33122
+          ],
+          [
+            58863,
+            61808
+          ],
+          [
+            62265,
+            64535
+          ],
+          [
+            66275,
+            68007
+          ]
+        ]
+      },
+      {
+        "paper_id": "9OMvtboTJg",
+        "batch_number": 1,
+        "claims": 50,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 5215,
+        "augmented_full_input_tokens": 10396,
+        "max_ratio": 2,
+        "matched_claims": 48,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ],
+        "skipped": [
+          {
+            "index": 3,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 42,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 43,
+            "reason": "token_budget"
+          },
+          {
+            "index": 44,
+            "reason": "token_budget"
+          },
+          {
+            "index": 45,
+            "reason": "token_budget"
+          },
+          {
+            "index": 46,
+            "reason": "token_budget"
+          },
+          {
+            "index": 47,
+            "reason": "token_budget"
+          },
+          {
+            "index": 48,
+            "reason": "token_budget"
+          },
+          {
+            "index": 49,
+            "reason": "token_budget"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            14544,
+            16719
+          ],
+          [
+            16847,
+            30227
+          ],
+          [
+            35031,
+            40373
+          ],
+          [
+            54785,
+            55311
+          ]
+        ]
+      },
+      {
+        "paper_id": "CEkIyshNbC",
+        "batch_number": 1,
+        "claims": 30,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 12524,
+        "augmented_full_input_tokens": 16021,
+        "max_ratio": 2,
+        "matched_claims": 30,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            13511,
+            22717
+          ],
+          [
+            23746,
+            26411
+          ],
+          [
+            26812,
+            28606
+          ],
+          [
+            43183,
+            45046
+          ]
+        ]
+      },
+      {
+        "paper_id": "HiTg16qhxp",
+        "batch_number": 1,
+        "claims": 32,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 8639,
+        "augmented_full_input_tokens": 14899,
+        "max_ratio": 2,
+        "matched_claims": 32,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            13203,
+            16267
+          ],
+          [
+            19017,
+            26389
+          ],
+          [
+            27574,
+            32854
+          ],
+          [
+            45597,
+            47294
+          ],
+          [
+            48322,
+            52205
+          ],
+          [
+            57116,
+            58927
+          ]
+        ]
+      },
+      {
+        "paper_id": "INqLJwqUmc",
+        "batch_number": 1,
+        "claims": 18,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 7029,
+        "augmented_full_input_tokens": 11964,
+        "max_ratio": 2,
+        "matched_claims": 18,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            19549,
+            21845
+          ],
+          [
+            22872,
+            30587
+          ],
+          [
+            30611,
+            32700
+          ],
+          [
+            34443,
+            37842
+          ],
+          [
+            50652,
+            52390
+          ]
+        ]
+      },
+      {
+        "paper_id": "ISqx8giekS",
+        "batch_number": 1,
+        "claims": 47,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 11172,
+        "augmented_full_input_tokens": 21005,
+        "max_ratio": 2,
+        "matched_claims": 43,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          30,
+          31,
+          32,
+          33,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "skipped": [
+          {
+            "index": 3,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 11,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 29,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 34,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            16401,
+            27626
+          ],
+          [
+            30383,
+            32885
+          ],
+          [
+            33433,
+            36620
+          ],
+          [
+            59475,
+            63251
+          ],
+          [
+            63563,
+            66939
+          ],
+          [
+            66978,
+            72174
+          ]
+        ]
+      },
+      {
+        "paper_id": "QHROe7Mfcb",
+        "batch_number": 1,
+        "claims": 47,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 14294,
+        "augmented_full_input_tokens": 24479,
+        "max_ratio": 2,
+        "matched_claims": 46,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "skipped": [
+          {
+            "index": 18,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            8958,
+            11033
+          ],
+          [
+            12396,
+            23825
+          ],
+          [
+            27591,
+            30898
+          ],
+          [
+            31060,
+            34865
+          ],
+          [
+            35927,
+            37628
+          ],
+          [
+            56855,
+            61274
+          ],
+          [
+            63544,
+            69206
+          ]
+        ]
+      },
+      {
+        "paper_id": "RemfXx7ebP",
+        "batch_number": 1,
+        "claims": 50,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 6017,
+        "augmented_full_input_tokens": 11795,
+        "max_ratio": 2,
+        "matched_claims": 49,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "skipped": [
+          {
+            "index": 15,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            13706,
+            25865
+          ],
+          [
+            27139,
+            29642
+          ],
+          [
+            30739,
+            32440
+          ],
+          [
+            50131,
+            54498
+          ]
+        ]
+      },
+      {
+        "paper_id": "RemfXx7ebP",
+        "batch_number": 2,
+        "claims": 48,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 5510,
+        "augmented_full_input_tokens": 10156,
+        "max_ratio": 2,
+        "matched_claims": 46,
+        "selected_claim_indices": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97
+        ],
+        "skipped": [
+          {
+            "index": 57,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 70,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            52899,
+            61031
+          ],
+          [
+            61143,
+            63658
+          ],
+          [
+            66506,
+            68369
+          ],
+          [
+            69428,
+            75613
+          ]
+        ]
+      },
+      {
+        "paper_id": "SQpnEfv9WH",
+        "batch_number": 1,
+        "claims": 35,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 12847,
+        "augmented_full_input_tokens": 18586,
+        "max_ratio": 2,
+        "matched_claims": 34,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34
+        ],
+        "skipped": [
+          {
+            "index": 31,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            13701,
+            22962
+          ],
+          [
+            27761,
+            34872
+          ],
+          [
+            49263,
+            51000
+          ],
+          [
+            54252,
+            58751
+          ]
+        ]
+      },
+      {
+        "paper_id": "SUUrkC3STJ",
+        "batch_number": 1,
+        "claims": 31,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 15389,
+        "augmented_full_input_tokens": 20534,
+        "max_ratio": 2,
+        "matched_claims": 31,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            10099,
+            13479
+          ],
+          [
+            18312,
+            28402
+          ],
+          [
+            28604,
+            30378
+          ],
+          [
+            70975,
+            73134
+          ]
+        ]
+      },
+      {
+        "paper_id": "VVgGbB9TNV",
+        "batch_number": 1,
+        "claims": 42,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 9904,
+        "augmented_full_input_tokens": 18168,
+        "max_ratio": 2,
+        "matched_claims": 42,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            15120,
+            23082
+          ],
+          [
+            23330,
+            30574
+          ],
+          [
+            58821,
+            63961
+          ],
+          [
+            69793,
+            71693
+          ],
+          [
+            72617,
+            74353
+          ],
+          [
+            74768,
+            77188
+          ],
+          [
+            79063,
+            80925
+          ]
+        ]
+      },
+      {
+        "paper_id": "X0CxfByJog",
+        "batch_number": 1,
+        "claims": 27,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 12348,
+        "augmented_full_input_tokens": 17388,
+        "max_ratio": 2,
+        "matched_claims": 24,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "skipped": [
+          {
+            "index": 6,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 11,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 14,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            17873,
+            20615
+          ],
+          [
+            21322,
+            24734
+          ],
+          [
+            26176,
+            32993
+          ],
+          [
+            34260,
+            35981
+          ],
+          [
+            36856,
+            39803
+          ]
+        ]
+      },
+      {
+        "paper_id": "X1U74IwuxG",
+        "batch_number": 1,
+        "claims": 34,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 12539,
+        "augmented_full_input_tokens": 18584,
+        "max_ratio": 2,
+        "matched_claims": 32,
+        "selected_claim_indices": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "skipped": [
+          {
+            "index": 1,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 17,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            8851,
+            10575
+          ],
+          [
+            10654,
+            13197
+          ],
+          [
+            17493,
+            22293
+          ],
+          [
+            23744,
+            27096
+          ],
+          [
+            31128,
+            32958
+          ],
+          [
+            49266,
+            52582
+          ],
+          [
+            52911,
+            55074
+          ],
+          [
+            55237,
+            57071
+          ]
+        ]
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "batch_number": 1,
+        "claims": 50,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 10949,
+        "augmented_full_input_tokens": 18243,
+        "max_ratio": 2,
+        "matched_claims": 49,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "skipped": [
+          {
+            "index": 10,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            4300,
+            6156
+          ],
+          [
+            12269,
+            16900
+          ],
+          [
+            16969,
+            20601
+          ],
+          [
+            22612,
+            33620
+          ],
+          [
+            46947,
+            55660
+          ]
+        ]
+      },
+      {
+        "paper_id": "gMLQwKDY3N",
+        "batch_number": 2,
+        "claims": 6,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 7701,
+        "augmented_full_input_tokens": 8814,
+        "max_ratio": 2,
+        "matched_claims": 6,
+        "selected_claim_indices": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            55637,
+            59809
+          ]
+        ]
+      },
+      {
+        "paper_id": "jkpGIxSsUD",
+        "batch_number": 1,
+        "claims": 31,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 7718,
+        "augmented_full_input_tokens": 15318,
+        "max_ratio": 2,
+        "matched_claims": 29,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "skipped": [
+          {
+            "index": 5,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 20,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            13647,
+            15399
+          ],
+          [
+            16047,
+            17926
+          ],
+          [
+            18297,
+            20509
+          ],
+          [
+            22097,
+            25487
+          ],
+          [
+            26749,
+            29826
+          ],
+          [
+            32485,
+            34160
+          ],
+          [
+            35772,
+            37451
+          ],
+          [
+            48808,
+            53327
+          ],
+          [
+            53424,
+            55816
+          ],
+          [
+            64546,
+            66252
+          ],
+          [
+            68775,
+            70635
+          ],
+          [
+            75398,
+            77168
+          ]
+        ]
+      },
+      {
+        "paper_id": "jsvvPVVzwf",
+        "batch_number": 1,
+        "claims": 17,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 2623,
+        "augmented_full_input_tokens": 5156,
+        "max_ratio": 2,
+        "matched_claims": 17,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "skipped": [
+          {
+            "index": 13,
+            "reason": "token_budget"
+          },
+          {
+            "index": 14,
+            "reason": "token_budget"
+          },
+          {
+            "index": 15,
+            "reason": "token_budget"
+          },
+          {
+            "index": 16,
+            "reason": "token_budget"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            9473,
+            14109
+          ],
+          [
+            14653,
+            16429
+          ],
+          [
+            18213,
+            19955
+          ],
+          [
+            23020,
+            23972
+          ]
+        ]
+      },
+      {
+        "paper_id": "kSvoX0xdlO",
+        "batch_number": 1,
+        "claims": 44,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 7909,
+        "augmented_full_input_tokens": 15152,
+        "max_ratio": 2,
+        "matched_claims": 40,
+        "selected_claim_indices": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "skipped": [
+          {
+            "index": 1,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 9,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 22,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 31,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            15109,
+            16985
+          ],
+          [
+            21406,
+            32032
+          ],
+          [
+            34620,
+            36532
+          ],
+          [
+            37338,
+            39167
+          ],
+          [
+            44201,
+            47205
+          ],
+          [
+            64285,
+            67899
+          ],
+          [
+            68288,
+            71936
+          ]
+        ]
+      },
+      {
+        "paper_id": "kjVgyR3RFr",
+        "batch_number": 1,
+        "claims": 23,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 2941,
+        "augmented_full_input_tokens": 5872,
+        "max_ratio": 2,
+        "matched_claims": 23,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "skipped": [
+          {
+            "index": 15,
+            "reason": "token_budget"
+          },
+          {
+            "index": 16,
+            "reason": "token_budget"
+          },
+          {
+            "index": 17,
+            "reason": "token_budget"
+          },
+          {
+            "index": 18,
+            "reason": "token_budget"
+          },
+          {
+            "index": 19,
+            "reason": "token_budget"
+          },
+          {
+            "index": 20,
+            "reason": "token_budget"
+          },
+          {
+            "index": 21,
+            "reason": "token_budget"
+          },
+          {
+            "index": 22,
+            "reason": "token_budget"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            13109,
+            17175
+          ],
+          [
+            18361,
+            21591
+          ],
+          [
+            22828,
+            25237
+          ],
+          [
+            28683,
+            30752
+          ]
+        ]
+      },
+      {
+        "paper_id": "obYVdcMMIT",
+        "batch_number": 1,
+        "claims": 50,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 7021,
+        "augmented_full_input_tokens": 14005,
+        "max_ratio": 2,
+        "matched_claims": 50,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "skipped": [
+          {
+            "index": 37,
+            "reason": "token_budget"
+          },
+          {
+            "index": 38,
+            "reason": "token_budget"
+          },
+          {
+            "index": 39,
+            "reason": "token_budget"
+          },
+          {
+            "index": 40,
+            "reason": "token_budget"
+          },
+          {
+            "index": 41,
+            "reason": "token_budget"
+          },
+          {
+            "index": 42,
+            "reason": "token_budget"
+          },
+          {
+            "index": 43,
+            "reason": "token_budget"
+          },
+          {
+            "index": 44,
+            "reason": "token_budget"
+          },
+          {
+            "index": 45,
+            "reason": "token_budget"
+          },
+          {
+            "index": 46,
+            "reason": "token_budget"
+          },
+          {
+            "index": 47,
+            "reason": "token_budget"
+          },
+          {
+            "index": 48,
+            "reason": "token_budget"
+          },
+          {
+            "index": 49,
+            "reason": "token_budget"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            13646,
+            22295
+          ],
+          [
+            22702,
+            25682
+          ],
+          [
+            26463,
+            28238
+          ],
+          [
+            40029,
+            42976
+          ],
+          [
+            43045,
+            44872
+          ],
+          [
+            67054,
+            69622
+          ],
+          [
+            70461,
+            72166
+          ],
+          [
+            73198,
+            75678
+          ],
+          [
+            75739,
+            76579
+          ]
+        ]
+      },
+      {
+        "paper_id": "obYVdcMMIT",
+        "batch_number": 2,
+        "claims": 19,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 4435,
+        "augmented_full_input_tokens": 7326,
+        "max_ratio": 2,
+        "matched_claims": 19,
+        "selected_claim_indices": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            95920,
+            99765
+          ],
+          [
+            100018,
+            103439
+          ],
+          [
+            103584,
+            105360
+          ],
+          [
+            106207,
+            108283
+          ]
+        ]
+      },
+      {
+        "paper_id": "qCyhvr0GG8",
+        "batch_number": 1,
+        "claims": 50,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 8841,
+        "augmented_full_input_tokens": 14344,
+        "max_ratio": 2,
+        "matched_claims": 49,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "skipped": [
+          {
+            "index": 35,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            13557,
+            31260
+          ],
+          [
+            32264,
+            33963
+          ],
+          [
+            45888,
+            48000
+          ]
+        ]
+      },
+      {
+        "paper_id": "qCyhvr0GG8",
+        "batch_number": 2,
+        "claims": 38,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 7799,
+        "augmented_full_input_tokens": 11543,
+        "max_ratio": 2,
+        "matched_claims": 35,
+        "selected_claim_indices": [
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87
+        ],
+        "skipped": [
+          {
+            "index": 56,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 67,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 75,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            46733,
+            62801
+          ]
+        ]
+      },
+      {
+        "paper_id": "rObkvzJxTG",
+        "batch_number": 1,
+        "claims": 38,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 11601,
+        "augmented_full_input_tokens": 18961,
+        "max_ratio": 2,
+        "matched_claims": 36,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "skipped": [
+          {
+            "index": 36,
+            "reason": "no_exact_match"
+          },
+          {
+            "index": 37,
+            "reason": "no_exact_match"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            13859,
+            16942
+          ],
+          [
+            17093,
+            18954
+          ],
+          [
+            20019,
+            22527
+          ],
+          [
+            24950,
+            28044
+          ],
+          [
+            28874,
+            31388
+          ],
+          [
+            35927,
+            37659
+          ],
+          [
+            46253,
+            56024
+          ]
+        ]
+      },
+      {
+        "paper_id": "rxlF2Zv8x0",
+        "batch_number": 1,
+        "claims": 32,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 7956,
+        "augmented_full_input_tokens": 13355,
+        "max_ratio": 2,
+        "matched_claims": 32,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            11716,
+            15075
+          ],
+          [
+            16281,
+            21821
+          ],
+          [
+            22016,
+            25693
+          ],
+          [
+            27880,
+            29673
+          ],
+          [
+            43545,
+            45491
+          ],
+          [
+            47706,
+            49407
+          ],
+          [
+            51964,
+            53640
+          ]
+        ]
+      },
+      {
+        "paper_id": "uH0FGECSEI",
+        "batch_number": 1,
+        "claims": 41,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 6311,
+        "augmented_full_input_tokens": 12584,
+        "max_ratio": 2,
+        "matched_claims": 41,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "skipped": [
+          {
+            "index": 39,
+            "reason": "token_budget"
+          },
+          {
+            "index": 40,
+            "reason": "token_budget"
+          }
+        ],
+        "normalized_char_ranges": [
+          [
+            17468,
+            20669
+          ],
+          [
+            22337,
+            29789
+          ],
+          [
+            31053,
+            34261
+          ],
+          [
+            59326,
+            66561
+          ],
+          [
+            67249,
+            68690
+          ]
+        ]
+      },
+      {
+        "paper_id": "x3jRzVAltZ",
+        "batch_number": 1,
+        "claims": 31,
+        "normalization": "whitespace only",
+        "source_text_is_implementation_evidence": false,
+        "original_full_input_tokens": 11820,
+        "augmented_full_input_tokens": 18120,
+        "max_ratio": 2,
+        "matched_claims": 31,
+        "selected_claim_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "skipped": [],
+        "normalized_char_ranges": [
+          [
+            13701,
+            15664
+          ],
+          [
+            19690,
+            27365
+          ],
+          [
+            30318,
+            32365
+          ],
+          [
+            32712,
+            34576
+          ],
+          [
+            45248,
+            54695
+          ]
+        ]
+      }
+    ]
+  },
+  "provider_probe": [
+    {
+      "run": "relevant-context-2026-12-08",
+      "status": 200,
+      "generation_id": "gen-1796776639-PbGMgXyR8OFzCVJNgvsE",
+      "provider_name": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+      "created_at": "2026-12-09T00:37:18.997Z",
+      "native_tokens_reasoning": 0,
+      "total_cost": 0,
+      "router": null,
+      "native_finish_reason": "stop"
+    },
+    {
+      "run": "consistent-prompt-2026-12-09",
+      "status": 200,
+      "generation_id": "gen-1796801699-J4aTMmCvxizBJe8gjixM",
+      "provider_name": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+      "created_at": "2026-12-09T07:34:59.026Z",
+      "native_tokens_reasoning": 0,
+      "total_cost": 0,
+      "router": null,
+      "native_finish_reason": "stop"
+    },
+    {
+      "run": "paper-context-2026-12-09",
+      "status": 200,
+      "generation_id": "gen-1796802768-0BzmEFVEINvKEFspqShE",
+      "provider_name": "Nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+      "created_at": "2026-12-09T07:52:48.183Z",
+      "native_tokens_reasoning": 0,
+      "total_cost": 0,
+      "router": null,
+      "native_finish_reason": "stop"
+    }
+  ],
+  "confirmation_executed": false,
+  "default_changed": false,
+  "quota_verified_final": {
+    "free_model_daily_requests": {
+      "used": 36,
+      "limit": 50,
+      "remaining": 14
+    },
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "pricing": {
+      "prompt": "0",
+      "completion": "0"
+    }
+  }
+}
