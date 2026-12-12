@@ -13,13 +13,13 @@ import torch
 
 from osa_tool.utils.logger import logger
 
-from . import doc_geometry, paper_utils
-from .doc_pages import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing import doc_geometry, paper_utils
+from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_pages import (
     DEFAULT_PAGE_CACHE_SIZE,
     DEFAULT_RENDER_DPI,
     PageStore,
 )
-from .graph_utils import element_node_id
+from osa_tool.operations.analysis.repository_validation.paper_parsing.graph_utils import element_node_id
 
 DEFAULT_LAYOUT_BATCH_SIZE = 4
 

@@ -1,19 +1,19 @@
 """Layout-aware paper parsing and standalone document graph construction."""
 
-from .doc_geometry import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_geometry import (
     compute_reading_order_ranks,
     order_page_elements,
 )
-from .doc_graph import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_graph import (
     build_document_graph,
     run_graph_building,
 )
-from .exceptions import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing.exceptions import (
     DescriptionError,
     LayoutDetectionError,
     PaperParsingError,
 )
-from .models import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing.models import (
     PaperParsingOptions,
     PaperParsingResult,
 )

@@ -4,17 +4,17 @@ import asyncio
 import json
 from pathlib import Path
 
-from .doc_graph import build_document_graph
-from .doc_headers import filter_running_headers
-from .doc_layout import LayoutExtractor
-from .doc_ocr import ImageDescription
-from .exceptions import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_graph import build_document_graph
+from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_headers import filter_running_headers
+from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_layout import LayoutExtractor
+from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_ocr import ImageDescription
+from osa_tool.operations.analysis.repository_validation.paper_parsing.exceptions import (
     DescriptionError,
     LayoutDetectionError,
 )
-from .graph_utils import save_graph
-from .layout_io import load_layout, save_layout
-from .models import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing.graph_utils import save_graph
+from osa_tool.operations.analysis.repository_validation.paper_parsing.layout_io import load_layout, save_layout
+from osa_tool.operations.analysis.repository_validation.paper_parsing.models import (
     PaperParsingOptions,
     PaperParsingResult,
 )

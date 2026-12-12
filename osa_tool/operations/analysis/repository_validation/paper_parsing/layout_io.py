@@ -18,12 +18,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .doc_pages import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_pages import (
     DEFAULT_PAGE_CACHE_SIZE,
     PageStore,
 )
-from .exceptions import LayoutDetectionError
-from .paper_utils import to_base64_str
+from osa_tool.operations.analysis.repository_validation.paper_parsing.exceptions import LayoutDetectionError
+from osa_tool.operations.analysis.repository_validation.paper_parsing.paper_utils import to_base64_str
 from osa_tool.utils.logger import logger
 
 LAYOUT_FILENAME = "layout.json"

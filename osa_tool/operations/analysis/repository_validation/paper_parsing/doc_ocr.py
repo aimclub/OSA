@@ -14,7 +14,7 @@ from tqdm import tqdm
 
 from osa_tool.utils.logger import logger
 
-from . import paper_utils
+from osa_tool.operations.analysis.repository_validation.paper_parsing import paper_utils
 
 
 class ImageDescription:

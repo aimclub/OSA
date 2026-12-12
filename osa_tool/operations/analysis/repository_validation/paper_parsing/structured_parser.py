@@ -13,11 +13,11 @@ from pathlib import Path
 import dotenv
 
 from osa_tool.config.settings import ModelSettings
-from .models import (
+from osa_tool.operations.analysis.repository_validation.paper_parsing.models import (
     PaperParsingOptions,
     PaperParsingResult,
 )
-from .pipeline import PaperParsingPipeline
+from osa_tool.operations.analysis.repository_validation.paper_parsing.pipeline import PaperParsingPipeline
 
 DEFAULT_API_KEY_ENV = "OPENAI_API_KEY"
 
