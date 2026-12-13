@@ -259,6 +259,12 @@ VseGPT:
 python -m osa_tool.run -r https://github.com/aimclub/OSA --api openai --base-url https://api.vsegpt.ru/v1 --model openai/gpt-3.5-turbo
 ```
 
+airub:
+
+```sh
+python -m osa_tool.run -r https://github.com/aimclub/OSA --api openai --base-url https://api.airub.ru/v1 --model claude-sonnet-5-5
+```
+
 Openrouter:
 
 ```sh
