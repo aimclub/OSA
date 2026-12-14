@@ -167,6 +167,7 @@ OSA supports the subscription-backed Host LLM provider directly, any OpenAI-comp
 | **OpenAI** | OpenAI-compatible | gpt-4, gpt-3.5-turbo, gpt-4o | 💰 Paid | High-quality, reliable results | openai | <https://api.openai.com/v1> | OPENAI_API_KEY | gpt-4o |
 | **OpenRouter** | OpenAI-compatible | 100+ models (Claude, Llama, Mistral) | 💰/🆓 Mixed | Flexibility, cost optimization | openai | <https://openrouter.ai/api/v1> | OPENAI_API_KEY | qwen/qwen3-30b |
 | **VseGPT** | OpenAI-compatible | OpenAI models via Russian proxy | 💰 Paid | Users in Russia/CIS region | openai | <https://api.vsegpt.ru/v1> | OPENAI_API_KEY | openai/gpt-3.5-turbo |
+| **airub** | OpenAI-compatible | GPT, Claude, Gemini, Grok and other models | 💰 Paid | Users in Russia | openai | <https://api.airub.ru/v1> | OPENAI_API_KEY | claude-sonnet-5-5 |
 | **Ollama** | Local/Ollama API | Llama 3, Gemma, Mistral, custom | 🆓 Free | Privacy, offline use, customization | ollama | <http://localhost:11434> | None | gemma3:27b |
 | **ITMO Hosted** | OpenAI-compatible | ITMO fine-tuned models | 🆓 Free* | Research, testing, ITMO community | openai | <https://osa.nsslab.onti.actcognitive.org/api/v1> | None (or ITMO_API_KEY) | itmo-research |
 | **Gigachat** | Native API | GigaChat models by Sber | 💰 Paid | Russian language, local compliance | openai | <https://gigachat.devices.sberbank.ru/api/v1> | AUTHORIZATION_KEY | GigaChat |
@@ -232,6 +233,18 @@ python -m osa_tool.run \
   --api openai \
   --base-url https://api.vsegpt.ru/v1 \
   --model openai/gpt-3.5-turbo
+```
+
+**airub:**
+
+```bash
+export OPENAI_API_KEY="your-airub-key"
+
+python -m osa_tool.run \
+  -r https://github.com/username/repo \
+  --api openai \
+  --base-url https://api.airub.ru/v1 \
+  --model claude-sonnet-5-5
 ```
 
 **Ollama (Local):**
