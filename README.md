@@ -204,10 +204,11 @@ To process an uploaded repository snapshot, pass its ZIP path to `--repository`.
 osa-tool --repository ./project.zip --output ./results
 ```
 
-OSA installs the working copy in `./results/project` and removes the upload after installation. If cleanup fails, OSA
-logs a warning and continues with the installed copy. ZIP files inside a project stay intact. If an archive contains
-only another ZIP at its root, OSA unwraps it. A sole top-level folder becomes the project root when its name matches
-the archive stem or ends in `-main`, `-master`, or the supplied branch suffix. Other folders retain their paths.
+OSA installs the working copy in `./results/project` and keeps the original ZIP by default. Add `--delete-zip` to
+remove the original ZIP after installation. If cleanup fails, OSA logs a warning and continues with the installed copy.
+ZIP files inside a project stay intact. If an archive contains only another ZIP at its root, OSA unwraps it. A sole
+top-level folder becomes the project root when its name matches the archive stem or ends in `-main`, `-master`, or the
+supplied branch suffix. Other folders retain their paths.
 OSA ignores macOS archive metadata and embedded Git metadata. Extraction allows up to 100,000 entries and 2 GiB of
 expanded data across 16 nested wrappers, with a 32 MiB central directory limit per archive.
 The working copy starts with a fresh Git commit and supports local processing. Use a Git URL for publishing or a Git
@@ -248,6 +249,7 @@ documentation, see the [Workflow Generator README](./osa_tool/operations/codebas
 | `--attachment`         | Path to a local PDF or .docx file, or a URL to a PDF resource                       | `None`                         |
 | `-m`, `--mode`         | Operation mode for repository processing: `basic`, `auto` (default), or `advanced`. | `auto`                         |
 | `--delete-dir`         | Enable deleting the downloaded repository after processing                          | `disabled`                     |
+| `--delete-zip`         | Delete the source ZIP after installing its Git working copy                         | `disabled`                     |
 | `--no-fork`            | Avoid create fork for target repository                                             | `False`                        |
 | `--no-pull-request`    | Avoid create pull request for target repository                                     | `False`                        |
 | `--artefacts-language` | Language for report generation                                                      | `English`                      |

@@ -15,8 +15,9 @@ passes the directory as `--upload-dir DIR` when launching web chat. Send the fil
 {"type":"start","repository":"project.zip","request":"Improve the README"}
 ```
 
-OSA installs the Git working copy under `--output` or the current directory and then removes the ZIP. A cleanup
-failure logs a warning and processing continues. Review and completion events include generated artifact paths.
+OSA installs the Git working copy under `--output` or the current directory and keeps the ZIP by default. Launch web chat
+with `--delete-zip` to remove the ZIP after installation. A cleanup failure logs a warning and processing continues.
+Review and completion events include generated artifact paths.
 When `--output` is omitted, ZIP artifact paths are scoped to the installed working copy.
 
 OSA sends `started`, `progress`, `review`, `question`, `completed`, `stopped`, or `error` events. A question has an `id`, `question`, `kind`, and `fields` array. Answer it with:

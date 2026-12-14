@@ -154,10 +154,15 @@ settings:
     type: flag
     description: "Delete the repository copy downloaded by this run after successful processing."
 
+  delete_zip:
+    aliases: [ "--delete-zip" ]
+    type: flag
+    description: "Delete the source ZIP after installing its Git working copy."
+
   repository:
     aliases: [ "-r", "--repository" ]
     type: str
-    description: "Git repository URL, local Git checkout, or path to a ZIP snapshot. A successfully unpacked ZIP is removed."
+    description: "Git repository URL, local Git checkout, or path to a ZIP snapshot. The source ZIP is kept by default."
     required: true
 
   mode:

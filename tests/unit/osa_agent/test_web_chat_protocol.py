@@ -146,14 +146,18 @@ def test_web_run_emits_structured_completion_without_terminal_input():
 
 
 @pytest.mark.parametrize("output_args", [[], ["--output", "results"]])
-def test_web_run_processes_uploaded_zip_in_output_directory(tmp_path, monkeypatch, output_args):
+@pytest.mark.parametrize("delete_zip", [False, True])
+def test_web_run_processes_uploaded_zip_in_output_directory(tmp_path, monkeypatch, output_args, delete_zip):
     monkeypatch.chdir(tmp_path)
     uploads = tmp_path / "uploads"
     uploads.mkdir()
     archive = uploads / "project.zip"
     with ZipFile(archive, "w") as zipped:
         zipped.writestr("project-main/README.md", "Before processing")
-    args = build_parser_from_yaml(extra_sections=["settings"]).parse_args([*output_args, "--delete-dir"])
+    argv = [*output_args, "--delete-dir"]
+    if delete_zip:
+        argv.append("--delete-zip")
+    args = build_parser_from_yaml(extra_sections=["settings"]).parse_args(argv)
     args.upload_dir = uploads
     args.log_dir = str(tmp_path / "logs")
     repo_path = (tmp_path / "results" if output_args else tmp_path) / "project"
@@ -164,7 +168,7 @@ def test_web_run_processes_uploaded_zip_in_output_directory(tmp_path, monkeypatc
 
         def stream(state, stream_mode):
             assert state.repo_url == str(repo_path)
-            assert not archive.exists()
+            assert archive.exists() == (not delete_zip)
             context.git_agent.clone_repository()
             (repo_path / "README.md").write_text("After processing")
             state.artifacts["generate_readme"] = {

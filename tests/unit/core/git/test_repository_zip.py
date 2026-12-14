@@ -41,7 +41,7 @@ def test_repository_zip_preserves_project_archives(tmp_path):
 
     assert root == output / "upload"
     assert list(output.iterdir()) == [root]
-    assert not source.exists()
+    assert source.is_file()
     assert (root / "resources/dependencies.zip").read_bytes() == dependencies
     assert (root / "resources/dependencies/fixture.csv").read_text() == "42"
     with Repo(root) as repo:
@@ -81,7 +81,7 @@ def test_invalid_zip_preserves_upload_and_removes_staging(tmp_path, name, conten
     output = tmp_path / "results"
 
     with pytest.raises(ValueError, match=message):
-        unpack_repository_zip(str(source), output)
+        unpack_repository_zip(str(source), output, delete_zip=True)
 
     assert source.read_bytes() == original
     assert list(output.iterdir()) == []
@@ -110,7 +110,7 @@ def test_zip_preserves_existing_output_and_upload(tmp_path):
     existing.write_text("existing content")
 
     with pytest.raises(FileExistsError, match="Repository output already exists"):
-        unpack_repository_zip(str(source), tmp_path)
+        unpack_repository_zip(str(source), tmp_path, delete_zip=True)
 
     assert source.is_file()
     assert existing.read_text() == "existing content"
@@ -135,7 +135,7 @@ def test_cleanup_failure_keeps_installed_snapshot_usable(tmp_path, monkeypatch):
         return unlink(path, *args, **kwargs)
 
     monkeypatch.setattr(Path, "unlink", fail_upload_cleanup)
-    root = unpack_repository_zip(str(source), tmp_path)
+    root = unpack_repository_zip(str(source), tmp_path, delete_zip=True)
     assert source.exists()
     assert (root / "README.md").read_text() == "Project"
 

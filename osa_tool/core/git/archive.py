@@ -31,8 +31,14 @@ def is_repository_zip(repository: str | None) -> bool:
     return path.suffix.lower() == ".zip" and not path.is_dir()
 
 
-def unpack_repository_zip(archive: str, output_dir: str | Path, branch: str | None = None) -> Path:
-    """Install a validated snapshot before removing the uploaded archive."""
+def unpack_repository_zip(
+    archive: str,
+    output_dir: str | Path,
+    branch: str | None = None,
+    *,
+    delete_zip: bool = False,
+) -> Path:
+    """Install a validated snapshot and optionally delete the source ZIP."""
     source = Path(os.path.abspath(Path(archive).expanduser()))
     source_stat = source.lstat()
     if not stat.S_ISREG(source_stat.st_mode):
@@ -56,6 +62,9 @@ def unpack_repository_zip(archive: str, output_dir: str | Path, branch: str | No
         # Both paths are on the same filesystem. A concurrent OSA import can
         # only have installed a nonempty directory, which rename cannot replace.
         root.rename(target)
+
+    if not delete_zip:
+        return target
 
     try:
         current_stat = source.lstat()

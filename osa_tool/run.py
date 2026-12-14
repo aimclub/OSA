@@ -318,7 +318,12 @@ def prepare_zip_input(args) -> Path | None:
             raise FileNotFoundError(f"Custom configuration file not found: {args.config_file}")
     if getattr(args, "based_on_date", None) or getattr(args, "_cli_defaults", {}).get("based_on_date"):
         raise ValueError("--based-on-date requires Git history. Use a Git URL or a local Git checkout.")
-    snapshot = unpack_repository_zip(args.repository, args.output or Path.cwd(), getattr(args, "branch", None))
+    snapshot = unpack_repository_zip(
+        args.repository,
+        args.output or Path.cwd(),
+        getattr(args, "branch", None),
+        delete_zip=getattr(args, "delete_zip", False),
+    )
     args.repository = str(snapshot)
     logger.info("Repository ZIP extracted to %s", snapshot)
     return snapshot

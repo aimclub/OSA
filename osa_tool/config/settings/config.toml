@@ -81,6 +81,7 @@ translate_dirs = false
 translate_readme = []
 # convert_notebooks = []
 delete_dir = false
+delete_zip = false
 # ensure_license = ""
 community_docs = false
 docstring = false
