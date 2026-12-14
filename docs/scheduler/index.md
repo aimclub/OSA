@@ -163,6 +163,7 @@ The tables below are generated from the metadata used by the `osa-tool` command-
 | `config_file` | `--config-file` | str | — | Path to custom configuration file (TOML format). | — |
 | `context_window` | `--context-window` | int | — | Total number of model context (Input + Output). | — |
 | `delete_dir` | `--delete-dir` | flag | — | Delete the repository copy downloaded by this run after successful processing. | — |
+| `delete_zip` | `--delete-zip` | flag | — | Delete the source ZIP after installing its Git working copy. | — |
 | `max_retries` | `--max-retries` | int | — | Maximum retry attempts for LLM API calls | — |
 | `max_tokens` | `--max-tokens` | int | — | Maximum number of output tokens the model can generate in a single response. | — |
 | `mode` | `-m`<br>`--mode` | str | — | Select the operation mode for repository processing:<br>basic           — run a minimal predefined set of tasks.<br>auto (default)  — automatically determine necessary actions based on repository analysis.<br>advanced        — run all enabled features based on provided flags. | `basic`, `auto`, `advanced` |
@@ -176,7 +177,7 @@ The tables below are generated from the metadata used by the `osa-tool` command-
 | `no_fork` | `--no-fork` | flag | — | Do not create a public fork to the target repository. | — |
 | `no_pull_request` | `--no-pull-request` | flag | — | Do not create a pull request to the target repository. | — |
 | `output` | `-o`<br>`--output` | str | — | Path to the output directory | — |
-| `repository` | `-r`<br>`--repository` | str | yes | URL of the GitHub repository | — |
+| `repository` | `-r`<br>`--repository` | str | yes | Git repository URL, local Git checkout, or path to a ZIP snapshot. The source ZIP is kept by default. | — |
 | `temperature` | `--temperature` | float | — | Sampling temperature to use for the LLM output (0 = deterministic, 1 = creative). | — |
 | `top_p` | `--top-p` | float | — | Nucleus sampling probability (1.0 = all tokens considered). | — |
 | `use_single_model` | `--use-single-model` | flag | — | Use the same model for all tasks (from default configuration). | — |

@@ -8,6 +8,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from osa_tool.tools.repository_quality import __main__ as quality_cli
+from osa_tool.utils.logger import logger
 
 
 def test_quality_tool_clones_once_and_writes_the_existing_report(monkeypatch, tmp_path, capsys):
@@ -39,6 +40,8 @@ def test_quality_tool_clones_once_and_writes_the_existing_report(monkeypatch, tm
 
     monkeypatch.setattr(quality_cli, "build_parser", MagicMock(return_value=parser))
     monkeypatch.setattr(quality_cli, "configure_focused_tool_logging", MagicMock())
+    # Isolate stdout from console handlers installed by earlier tests.
+    monkeypatch.setattr(logger, "handlers", [])
     monkeypatch.setattr(quality_cli, "ConfigManager", MagicMock(return_value=config_manager))
     monkeypatch.setattr(quality_cli, "initialize_git_platform", MagicMock(return_value=(git_agent, MagicMock())))
     monkeypatch.setattr(quality_cli, "RepositoryQualityScorer", MagicMock(return_value=scorer))

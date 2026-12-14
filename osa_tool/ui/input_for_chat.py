@@ -1,7 +1,7 @@
 from contextvars import ContextVar
 from typing import Callable, Optional
 
-from pydantic import BaseModel
+from pydantic import AliasChoices, BaseModel, Field
 from rich.console import Console
 
 from osa_tool.osa_agent.state import OSAState
@@ -13,7 +13,7 @@ _web_question_handler: ContextVar[Callable[["OSAState"], dict] | None] = Context
 
 
 class InitialChatInput(BaseModel):
-    repo_url: str
+    repository: str = Field(validation_alias=AliasChoices("repository", "repo_url"))
     user_request: str
     attachment: Optional[str] = None
 
@@ -21,15 +21,15 @@ class InitialChatInput(BaseModel):
 def collect_user_input() -> InitialChatInput:
     """
     Collect required interactive input from the user via console.
-    repo_url and user_request are required, attachment is optional.
+    repository and user_request are required. The attachment is optional.
     """
     console.print("\n[bold green]Enter the parameters for analysis:[/]\n")
 
-    repo_url = ""
-    while not repo_url:
-        repo_url = console.input("[cyan]Repository URL:[/] ").strip()  # todo add repo_url validation
-        if not repo_url:
-            console.print("[red]Repository URL is required![/]")
+    repository = ""
+    while not repository:
+        repository = console.input("[cyan]Git URL, local repository path, or ZIP path:[/] ").strip()
+        if not repository:
+            console.print("[red]A repository is required![/]")
 
     user_request = ""
     while not user_request:
@@ -46,7 +46,7 @@ def collect_user_input() -> InitialChatInput:
         attachment = None
 
     return InitialChatInput(
-        repo_url=repo_url,
+        repository=repository,
         user_request=user_request,
         attachment=attachment,
     )

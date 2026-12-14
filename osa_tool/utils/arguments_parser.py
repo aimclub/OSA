@@ -124,6 +124,8 @@ def _attach_explicit_cli_args_tracking(
 
         # The custom config file is only known at parse time, so its values replace the packaged defaults here.
         config_file = _find_config_file_arg(raw_args, config_file_aliases)
+        if config_file:
+            config_file = os.path.expanduser(config_file)
         if config_file and os.path.exists(config_file):
             config_data = load_config_data(config_file)
             defaults = {dest: get_default_from_config(config_data, dest) for dest in default_by_dest}

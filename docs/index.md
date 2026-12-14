@@ -163,6 +163,10 @@ Run Open-Source-Advisor using the following command:
 python -m osa_tool.run -r {repository} [--api {api}] [--base-url {base_url}] [--model {model_name}] [--attachment {article}]
 ```
 
+Use `osa-tool --repository ./project.zip --output ./results` to process a ZIP snapshot. OSA preserves ZIP assets inside the project
+and saves a Git working copy in `./results/project`. The original ZIP is kept by default. Add `--delete-zip` to remove it
+after installing the working copy. Use a Git checkout with history for `--based-on-date`.
+
 **Using `docker`** &nbsp;
 [<img align="center" src="https://img.shields.io/badge/Docker-2CA5E0.svg?style={badge_style}&logo=docker&logoColor=white" />](https://www.docker.com/)
 
@@ -184,7 +188,7 @@ documentation, see the [GitHub Action Workflow Generator README](workflow-genera
 
 | Flag                   | Description                                                                         | Default                     |
 |------------------------|-------------------------------------------------------------------------------------|-----------------------------|
-| `-r`, `--repository`   | URL of the GitHub/GitLab/Gitverse repository (**Mandatory**)                        |                             |
+| `-r`, `--repository`   | Git repository URL, local Git checkout, or ZIP snapshot                            |                             |
 | `-b`, `--branch`       | Branch name of the repository                                                       | Default branch              |
 | `--based-on-date`      | Analyse the repository version closest to the given date (forces no fork / no PR)   | `None`                      |
 | `-o`, `--output`       | Path to the output directory                                                        | Current working directory   |
@@ -198,6 +202,7 @@ documentation, see the [GitHub Action Workflow Generator README](workflow-genera
 | `--attachment`         | Path to a local PDF or .docx file, or a URL to a PDF resource                       | `None`                      |
 | `-m`, `--mode`         | Operation mode for repository processing: `basic`, `auto` (default), or `advanced`. | `auto`                      |
 | `--delete-dir`         | Enable deleting the downloaded repository after processing                          | `disabled`                  |
+| `--delete-zip`         | Delete the source ZIP after installing its Git working copy                         | `disabled`                  |
 | `--no-fork`            | Avoid create fork for target repository                                             | `False`                     |
 | `--no-pull-request`    | Avoid create pull request for target repository                                     | `False`                     |
 | `--artefacts-language` | Language for reports generation                                                     | `English`                   |
