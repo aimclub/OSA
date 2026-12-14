@@ -1,6 +1,6 @@
 from typing import Optional, List, Dict, Any, Literal
 
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 
 from osa_tool.core.git.metadata import RepositoryMetadata
 from osa_tool.core.models.agent_status import AgentStatus
@@ -14,7 +14,7 @@ class OSAState(BaseModel):
     """
 
     # User input
-    repo_url: Optional[str] = None
+    repository: Optional[str] = Field(default=None, validation_alias=AliasChoices("repository", "repo_url"))
     attachment: Optional[str] = None
 
     # Unified request flow
@@ -94,7 +94,7 @@ class OSAState(BaseModel):
         return (
             f"OSAState(\n"
             f"  session_id={self.session_id},\n"
-            f"  repo_url={self.repo_url},\n"
+            f"  repository={self.repository},\n"
             f"  attachment={self.attachment},\n"
             f"  active_request={self.active_request},\n"
             f"  active_request_source={self.active_request_source},\n"

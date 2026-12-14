@@ -67,8 +67,8 @@ class FinalizerAgent(BaseAgent):
 
         # Delete repository after processing
         if self.context.delete_repo:
-            delete_repository(state.repo_url)
-            logger.info("Cloned repository deleted: %s", state.repo_url)
+            delete_repository(state.repository)
+            logger.info("Cloned repository deleted: %s", state.repository)
 
         state.status = AgentStatus.COMPLETED
         logger.debug("Session memory entries: %s", len(state.session_memory))

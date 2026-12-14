@@ -39,3 +39,10 @@ def test_osa_state_str_contains_session_and_intent():
     # Assert
     assert "session_id=abc" in text
     assert "intent=new_task" in text
+
+
+def test_osa_state_reads_legacy_repository_field():
+    state = OSAState.model_validate({"session_id": "sid", "repo_url": "./project"})
+
+    assert state.repository == "./project"
+    assert state.model_dump()["repository"] == "./project"

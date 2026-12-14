@@ -33,10 +33,10 @@ def main():
 
     # Initialize logging
     logs_dir = os.path.join(os.path.dirname(osa_project_root()), "logs")
-    repo_name = parse_folder_name(user_input.repo_url)
+    repo_name = parse_folder_name(user_input.repository)
     setup_logging(repo_name, logs_dir)
 
-    args.repository = user_input.repo_url
+    args.repository = user_input.repository
     prepare_repository_input(args)
 
     # Initialize infrastructure
@@ -59,7 +59,7 @@ def main():
 
     # Create initial state from user input
     initial_state = OSAState(
-        repo_url=args.repository,
+        repository=args.repository,
         attachment=user_input.attachment,
         active_request=user_input.user_request,
         active_request_source="user",

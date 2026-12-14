@@ -210,7 +210,7 @@ def _run(args, io: JsonLineChatIO) -> int:
         )
     )
     state = OSAState(
-        repo_url=args.repository,
+        repository=args.repository,
         attachment=start["attachment"],
         active_request=start["request"],
         active_request_source="user",

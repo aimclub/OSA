@@ -167,7 +167,7 @@ def test_web_run_processes_uploaded_zip_in_output_directory(tmp_path, monkeypatc
         assert context.config_manager.get_git_settings().repository == str(repo_path)
 
         def stream(state, stream_mode):
-            assert state.repo_url == str(repo_path)
+            assert state.repository == str(repo_path)
             assert archive.exists() == (not delete_zip)
             context.git_agent.clone_repository()
             (repo_path / "README.md").write_text("After processing")
