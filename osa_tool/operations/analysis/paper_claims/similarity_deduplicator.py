@@ -156,10 +156,14 @@ class SimilarityClaimDeduplicator(ClaimDeduplicator):
 
         Merging them would leave both sides of the flagged pair on one claim and drop the warning.
         """
+
         def ids(claim):
             return {claim.claim_id, *(s.claim_id for s in claim.sources)}
-        return bool(ids(left) & set(right.potential_inconsistency_claim_ids)
-                    or ids(right) & set(left.potential_inconsistency_claim_ids))
+
+        return bool(
+            ids(left) & set(right.potential_inconsistency_claim_ids)
+            or ids(right) & set(left.potential_inconsistency_claim_ids)
+        )
 
     @staticmethod
     def merge(left: ExtractedClaim, right: ExtractedClaim) -> ExtractedClaim:
@@ -170,17 +174,23 @@ class SimilarityClaimDeduplicator(ClaimDeduplicator):
             sources[source.claim_id] = source
         # A conflict between the two merged claims no longer identifies a distinct pair.
         merged = {left.claim_id, right.claim_id}
-        warnings = dict.fromkeys(cid for cid in left.potential_inconsistency_claim_ids
-                                 + right.potential_inconsistency_claim_ids if cid not in merged)
+        warnings = dict.fromkeys(
+            cid
+            for cid in left.potential_inconsistency_claim_ids + right.potential_inconsistency_claim_ids
+            if cid not in merged
+        )
         comments = {c.pair_id: c for c in right.review_comments}
         comments.update({c.pair_id: c for c in left.review_comments})
-        return left.model_copy(update={
-            "sources": list(sources.values()),
-            "contradiction": left.contradiction or right.contradiction,
-            "potential_inconsistency_claim_ids": list(warnings),
-            "review_comments": [c for c in comments.values()
-                                if c.category == "reporting_issue" or c.other_claim_id not in merged],
-        })
+        return left.model_copy(
+            update={
+                "sources": list(sources.values()),
+                "contradiction": left.contradiction or right.contradiction,
+                "potential_inconsistency_claim_ids": list(warnings),
+                "review_comments": [
+                    c for c in comments.values() if c.category == "reporting_issue" or c.other_claim_id not in merged
+                ],
+            }
+        )
 
     def candidate_pairs(self, claims: list[ExtractedClaim]) -> list[tuple[int, int, float]]:
         bags = [Counter(t for t in re.findall(r"\w+", c.claim.lower()) if t not in self.stopwords) for c in claims]
@@ -389,7 +399,8 @@ class SimilarityClaimDeduplicator(ClaimDeduplicator):
                 self.audit["protected_merge_rejections"].append([active[left].claim_id, active[right].claim_id])
                 continue
             if any(
-                self.incompatible(unique[a].claim, unique[b].claim) or self.scope_collision(unique[a], unique[b])
+                self.incompatible(unique[a].claim, unique[b].claim)
+                or self.scope_collision(unique[a], unique[b])
                 or self.flagged_against(unique[a], unique[b])
                 for a in groups[left]
                 for b in groups[right]

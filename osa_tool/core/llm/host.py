@@ -396,8 +396,11 @@ def run_host_llm_sync(
     timeout = timeout_seconds or max(30, int(os.getenv("HOST_LLM_REQUEST_TIMEOUT_SECONDS", "600")))
     if host_bridge_dir():
         if images:
-            raise HostLlmError("Visual paper extraction requires a vision provider or direct Codex host command.",
-                               status=400, provider_code="image_attachments_unsupported")
+            raise HostLlmError(
+                "Visual paper extraction requires a vision provider or direct Codex host command.",
+                status=400,
+                provider_code="image_attachments_unsupported",
+            )
         return _run_host_bridge_sync(
             model=model,
             system_prompt=system_prompt,
@@ -611,10 +614,16 @@ class HostLlmHandler(ModelHandler):
 
     async def async_request_with_images(self, prompt, system_message=None, *, images):
         model = self.model_settings.model
-        value = await asyncio.to_thread(run_host_llm_sync, model=model, system_prompt=self._system(system_message),
-                                        user_message=prompt, images=tuple(images),
-                                        max_tokens=self.model_settings.max_tokens,
-                                        temperature=self.model_settings.temperature, top_p=self.model_settings.top_p)
+        value = await asyncio.to_thread(
+            run_host_llm_sync,
+            model=model,
+            system_prompt=self._system(system_message),
+            user_message=prompt,
+            images=tuple(images),
+            max_tokens=self.model_settings.max_tokens,
+            temperature=self.model_settings.temperature,
+            top_p=self.model_settings.top_p,
+        )
         self._record_successful_model(model)
         return value
 

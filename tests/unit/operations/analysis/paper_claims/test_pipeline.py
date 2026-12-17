@@ -410,16 +410,21 @@ async def test_paper_assertions_report_the_configured_model_and_every_model_used
 
     async def dedup_on_another_fallback(self, claims, selected_ids, *, source=None, model=None):
         self.handler.used("C")
-        return ClaimExtractionResult(claims=[], deduplication=[], selected_section_ids=selected_ids,
-                                     meta=ExtractionMetadata(source=source, model=model))
+        return ClaimExtractionResult(
+            claims=[],
+            deduplication=[],
+            selected_section_ids=selected_ids,
+            meta=ExtractionMetadata(source=source, model=model),
+        )
 
     monkeypatch.setattr(claim_coverage_recovery, "extract_window", images_on_fallback)
     monkeypatch.setattr(ClaimExtractor, "process_extracted_claims", dedup_on_another_fallback)
     pdf = tmp_path / "paper.pdf"
     create_pdf(pdf)
 
-    result = await PaperClaimPipeline(handler).arun(pdf, PipelineOptions(extraction_profile="paper_assertions"),
-                                                    show_progress=False)
+    result = await PaperClaimPipeline(handler).arun(
+        pdf, PipelineOptions(extraction_profile="paper_assertions"), show_progress=False
+    )
 
     meta = result.extraction.meta
     assert (meta.configured_model, meta.models_used, meta.model) == ("A", ["B", "C"], "C")

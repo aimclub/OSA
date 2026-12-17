@@ -35,8 +35,11 @@ async def extract_claims_from_sections(
         check_contradictions=options.check_contradictions,
         review_cross_section_pairs=options.review_cross_section_pairs,
         review_pair_counterevidence=options.review_pair_counterevidence,
-        repository_lookup=repository_lookup(options.contradiction_repository)
-        if options.check_contradictions and options.contradiction_repository else None,
+        repository_lookup=(
+            repository_lookup(options.contradiction_repository)
+            if options.check_contradictions and options.contradiction_repository
+            else None
+        ),
         show_progress=show_progress,
     ).extract(sections, source=source, model=configured_model)
     provenance = model_provenance(handler, configured=configured_model)

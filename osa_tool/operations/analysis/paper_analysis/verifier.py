@@ -283,8 +283,11 @@ class ClaimVerifier:
                     "confidence": verification_by_index[index].get("confidence", "low"),
                     "evidence_file": verification_by_index[index].get("evidence_file"),
                     "explanation": verification_by_index[index].get("explanation", ""),
-                    "status": ("contradicted_by_code" if verification_by_index[index].get("code_conflict")
-                               else "supported" if verification_by_index[index]["implemented"] else "unconfirmed"),
+                    "status": (
+                        "contradicted_by_code"
+                        if verification_by_index[index].get("code_conflict")
+                        else "supported" if verification_by_index[index]["implemented"] else "unconfirmed"
+                    ),
                     "code_conflict": verification_by_index[index].get("code_conflict"),
                 },
             }
@@ -303,8 +306,12 @@ class ClaimVerifier:
             conflict = item.get("code_conflict")
             if conflict is not None:
                 file = item.get("evidence_file")
-                if (not isinstance(conflict, dict) or not isinstance(file, str) or item["implemented"]
-                        or not str(item.get("explanation") or "").strip()):
+                if (
+                    not isinstance(conflict, dict)
+                    or not isinstance(file, str)
+                    or item["implemented"]
+                    or not str(item.get("explanation") or "").strip()
+                ):
                     raise ValueError("A code conflict requires a file and a reason for incompatibility")
                 start, quote = conflict.get("line_start"), conflict.get("quote")
                 if type(start) is not int or start < 1 or not isinstance(quote, str) or not quote.strip():
@@ -314,7 +321,7 @@ class ClaimVerifier:
                 if lines and (lines[-1].startswith("... (truncated,") or lines[-1].startswith("[could not read:")):
                     lines.pop()
                 quoted = quote.splitlines()
-                if lines[start-1:start-1+len(quoted)] != quoted:
+                if lines[start - 1 : start - 1 + len(quoted)] != quoted:
                     raise ValueError("The code conflict quote does not match the supplied file and lines")
                 if file.lower().endswith(".ipynb"):
                     # Notebooks are shown as converted cell text, so its line numbers are not file lines.
@@ -322,11 +329,20 @@ class ClaimVerifier:
                     cell = sum(1 for line in lines[:start] if re.fullmatch(r"# --- (CODE|MARKDOWN) CELL ---", line))
                     if cell == 0:
                         raise ValueError("The code conflict quote is outside notebook cells")
-                    item["code_conflict"] = {"path": file, "notebook_cell": cell, "line_start": None,
-                                             "line_end": None, "quote": quote}
+                    item["code_conflict"] = {
+                        "path": file,
+                        "notebook_cell": cell,
+                        "line_start": None,
+                        "line_end": None,
+                        "quote": quote,
+                    }
                 else:
-                    item["code_conflict"] = {"path": file, "line_start": start, "line_end": start + len(quoted)-1,
-                                             "quote": quote}
+                    item["code_conflict"] = {
+                        "path": file,
+                        "line_start": start,
+                        "line_end": start + len(quoted) - 1,
+                        "quote": quote,
+                    }
             if type(item.get("confidence")) is not str or item["confidence"] not in ClaimVerifier._CONFIDENCE_LEVELS:
                 raise ValueError("Each verification result must include confidence: high, medium, or low")
             indices.append(item["index"])

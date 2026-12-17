@@ -64,6 +64,7 @@ class ClaimExtractor:
         self.show_progress = show_progress
         self._input_planner = ClaimInputPlanner(lambda: getattr(self.handler, "model_settings", None))
         from .similarity_deduplicator import SimilarityClaimDeduplicator
+
         deduplicator = SimilarityClaimDeduplicator if similarity_deduplication else ClaimDeduplicator
         prompt = "similarity_deduplication_system" if similarity_deduplication else "deduplication_system"
         self._deduplicator = deduplicator(
@@ -383,8 +384,9 @@ class ClaimExtractor:
         """Review one claim snapshot and retain evidence for each selected pair."""
         from .contradiction_checker import ContradictionChecker, attach_contradiction_links
 
-        checker = ContradictionChecker(self._request_validated, repository_lookup=repository_lookup,
-                                       inspect_windows=self.similarity_deduplication)
+        checker = ContradictionChecker(
+            self._request_validated, repository_lookup=repository_lookup, inspect_windows=self.similarity_deduplication
+        )
         analysis = await checker.check(claims)
         if self.review_cross_section_pairs:
             from .cross_section_pairs import propose, augment
@@ -417,9 +419,11 @@ class ClaimExtractor:
         """Check the complete source snapshot, then deduplicate with protected endpoints."""
         extraction_model = getattr(self.handler, "last_successful_model", None) or model
         analysis = {}
+
         def annotate(claims):
-            identities = [{"claim_id": c.claim_id, "sources": [{"claim_id": s.claim_id} for s in c.sources]}
-                          for c in claims]
+            identities = [
+                {"claim_id": c.claim_id, "sources": [{"claim_id": s.claim_id} for s in c.sources]} for c in claims
+            ]
             annotations = review_annotations(identities, analysis)
             return [c.model_copy(update=annotations[c.claim_id]) for c in claims]
 

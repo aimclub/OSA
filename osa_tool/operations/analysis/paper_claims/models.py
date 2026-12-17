@@ -144,15 +144,24 @@ def summarize_pair_reviews(claims: list[dict[str, Any]], analysis: dict[str, Any
 
     def side(item, quote):
         source_id = item["claim_id"]
-        return ReviewSide(source_claim_id=source_id, claim_id=representatives.get(source_id),
-                          claim=item["claim"], quote=quote)
+        return ReviewSide(
+            source_claim_id=source_id, claim_id=representatives.get(source_id), claim=item["claim"], quote=quote
+        )
 
-    return [PairReview(pair_id=d["pair_id"], left=side(pairs[d["pair_id"]]["left"], d.get("left_claim_quote", "")),
-                       right=side(pairs[d["pair_id"]]["right"], d.get("right_claim_quote", "")), consistency_status=d["status"],
-                       finding_target=d.get("finding_target", "undetermined"),
-                       finding_kind=d.get("finding_kind"), finding_support=d.get("finding_support"),
-                       reason=d["reason"], evidence_ids=d["evidence_ids"])
-            for d in decisions]
+    return [
+        PairReview(
+            pair_id=d["pair_id"],
+            left=side(pairs[d["pair_id"]]["left"], d.get("left_claim_quote", "")),
+            right=side(pairs[d["pair_id"]]["right"], d.get("right_claim_quote", "")),
+            consistency_status=d["status"],
+            finding_target=d.get("finding_target", "undetermined"),
+            finding_kind=d.get("finding_kind"),
+            finding_support=d.get("finding_support"),
+            reason=d["reason"],
+            evidence_ids=d["evidence_ids"],
+        )
+        for d in decisions
+    ]
 
 
 def review_annotations(claims, analysis):
@@ -181,14 +190,23 @@ def review_annotations(claims, analysis):
                 role = "affected_claim"
             else:
                 role = "supporting_context"
-            comments[cid].append(ClaimReviewComment(
-                pair_id=review.pair_id, category=status if is_pair else "reporting_issue", role=role,
-                other_claim_id=other_id, other_source_claim_id=other.source_claim_id,
-                finding_kind=review.finding_kind, comment=review.reason))
+            comments[cid].append(
+                ClaimReviewComment(
+                    pair_id=review.pair_id,
+                    category=status if is_pair else "reporting_issue",
+                    role=role,
+                    other_claim_id=other_id,
+                    other_source_claim_id=other.source_claim_id,
+                    finding_kind=review.finding_kind,
+                    comment=review.reason,
+                )
+            )
             if status == "potential_inconsistency" and other_id and other_id not in warnings[cid]:
                 warnings[cid].append(other_id)
-    return {cid: {"review_comments": items, "potential_inconsistency_claim_ids": warnings[cid]}
-            for cid, items in comments.items()}
+    return {
+        cid: {"review_comments": items, "potential_inconsistency_claim_ids": warnings[cid]}
+        for cid, items in comments.items()
+    }
 
 
 class ExtractedClaim(StrictModel):

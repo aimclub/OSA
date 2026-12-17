@@ -3,6 +3,7 @@
 Lexical retrieval is bounded and deliberately allows different numbers/negations.
 It is not exhaustive and does not decide which source assertion is correct.
 """
+
 from __future__ import annotations
 
 import json
@@ -14,7 +15,13 @@ from typing import Literal
 
 from pydantic import Field, TypeAdapter
 
-from osa_tool.operations.analysis.paper_claims.models import ExtractedClaim, FindingKind, FindingSupport, FindingTarget, StrictModel
+from osa_tool.operations.analysis.paper_claims.models import (
+    ExtractedClaim,
+    FindingKind,
+    FindingSupport,
+    FindingTarget,
+    StrictModel,
+)
 from osa_tool.operations.analysis.paper_claims.component_links import linked_interface_pairs
 from osa_tool.operations.analysis.paper_claims.object_links import object_pairs
 
@@ -110,16 +117,32 @@ def attach_contradiction_links(claims, analysis):
             if left != right and left in neighbors and right in neighbors:
                 neighbors[left].add(right)
                 neighbors[right].add(left)
-    return [claim.model_copy(update={
-        "contradicts_claim_ids": sorted(neighbors[claim.claim_id]),
-        "potential_inconsistency_claim_ids": sorted(potential[claim.claim_id]),
-        "contradiction": claim.contradiction or bool(neighbors[claim.claim_id]),
-    }) for claim in claims]
+    return [
+        claim.model_copy(
+            update={
+                "contradicts_claim_ids": sorted(neighbors[claim.claim_id]),
+                "potential_inconsistency_claim_ids": sorted(potential[claim.claim_id]),
+                "contradiction": claim.contradiction or bool(neighbors[claim.claim_id]),
+            }
+        )
+        for claim in claims
+    ]
 
 
 class ContradictionChecker:
-    def __init__(self, request_validated, *, max_pairs=64, neighbors=3, batch_size=8, figure_context=None,
-                 use_component_links=True, use_object_links=True, repository_lookup=None, inspect_windows=False):
+    def __init__(
+        self,
+        request_validated,
+        *,
+        max_pairs=64,
+        neighbors=3,
+        batch_size=8,
+        figure_context=None,
+        use_component_links=True,
+        use_object_links=True,
+        repository_lookup=None,
+        inspect_windows=False,
+    ):
         if min(max_pairs, neighbors, batch_size) < 1:
             raise ValueError("Pair limits must be positive")
         self.request_validated = request_validated
@@ -139,7 +162,9 @@ class ContradictionChecker:
     @staticmethod
     def words(text):
         words = re.findall(r"[a-z]+", text.lower())
-        stop = set("a an the is are was were be been of to in on at for from by with and or that this these those it its as using used use has have than our their".split())
+        stop = set(
+            "a an the is are was were be been of to in on at for from by with and or that this these those it its as using used use has have than our their".split()
+        )
         result = []
         for word in words:
             if word in stop or len(word) < 3:
@@ -155,14 +180,15 @@ class ContradictionChecker:
 
     def candidates(self, claims):
         self.relation_pairs, self.component_links = (
-            linked_interface_pairs(claims) if self.use_component_links else ({}, []))
+            linked_interface_pairs(claims) if self.use_component_links else ({}, [])
+        )
         bags = [self.words(c.claim) for c in claims]
         df = Counter(w for b in bags for w in b)
         vectors = []
         for bag in bags:
-            v = {w: (1 + math.log(n)) * (1 + math.log((len(bags) + 1)/(df[w] + 1))) for w, n in bag.items()}
-            norm = math.sqrt(sum(x*x for x in v.values())) or 1
-            vectors.append({w: x/norm for w, x in v.items()})
+            v = {w: (1 + math.log(n)) * (1 + math.log((len(bags) + 1) / (df[w] + 1))) for w, n in bag.items()}
+            norm = math.sqrt(sum(x * x for x in v.values())) or 1
+            vectors.append({w: x / norm for w, x in v.items()})
         eligible = []
         for i, j in combinations(range(len(claims)), 2):
             shared = bags[i].keys() & bags[j].keys()
@@ -182,29 +208,39 @@ class ContradictionChecker:
             i, j, _, risk = row
             nearest[i].append(row)
             nearest[j].append(row)
-        selected = {(r[0], r[1]) for rows in nearest.values()
-                    for r in sorted(rows, key=lambda r: (-r[3], r[0], r[1]))[:self.neighbors]}
+        selected = {
+            (r[0], r[1])
+            for rows in nearest.values()
+            for r in sorted(rows, key=lambda r: (-r[3], r[0], r[1]))[: self.neighbors]
+        }
         ranked = sorted((r for r in eligible if r[:2] in selected), key=lambda r: (-r[3], r[0], r[1]))
         # Reserve at most half the unchanged budget for explicit component links.
         # Stable document order, not gold labels or manually selected claim IDs.
         relation_rows = [(i, j, 0.0, 0.0) for i, j in sorted(self.relation_pairs)]
-        relation_selected = relation_rows[:max(1, self.max_pairs // 2)]
+        relation_selected = relation_rows[: max(1, self.max_pairs // 2)]
         selected_keys = {row[:2] for row in relation_selected}
         object_rows = object_pairs(claims) if self.use_object_links else []
         object_rows = [r for r in object_rows if r[:2] not in selected_keys]
-        object_selected = object_rows[:(self.max_pairs-len(relation_selected)) // 2]
+        object_selected = object_rows[: (self.max_pairs - len(relation_selected)) // 2]
         self.object_pair_context = {r[:2]: {"kind": r[2][0], "number": r[2][1]} for r in object_selected}
         selected_keys.update(self.object_pair_context)
-        combined = relation_selected + [(r[0], r[1], 0.0, 0.0) for r in object_selected] + [
-            r for r in ranked if r[:2] not in selected_keys]
+        combined = (
+            relation_selected
+            + [(r[0], r[1], 0.0, 0.0) for r in object_selected]
+            + [r for r in ranked if r[:2] not in selected_keys]
+        )
         all_keys = {r[:2] for r in ranked} | set(self.relation_pairs) | {r[:2] for r in object_rows}
-        return combined[:self.max_pairs], {
+        return combined[: self.max_pairs], {
             "eligible": len({r[:2] for r in eligible} | set(self.relation_pairs) | {r[:2] for r in object_rows}),
-            "before_cap": len(all_keys), "omitted_by_cap": max(0, len(all_keys)-self.max_pairs),
-            "relation_candidates": len(relation_rows), "relation_selected": len(relation_selected),
-            "relation_omitted_by_quota": len(relation_rows)-len(relation_selected),
-            "object_candidates": len(object_rows), "object_selected": len(object_selected),
-            "object_omitted_by_quota": len(object_rows)-len(object_selected)}
+            "before_cap": len(all_keys),
+            "omitted_by_cap": max(0, len(all_keys) - self.max_pairs),
+            "relation_candidates": len(relation_rows),
+            "relation_selected": len(relation_selected),
+            "relation_omitted_by_quota": len(relation_rows) - len(relation_selected),
+            "object_candidates": len(object_rows),
+            "object_selected": len(object_selected),
+            "object_omitted_by_quota": len(object_rows) - len(object_selected),
+        }
 
     @staticmethod
     def evidence(claim):
@@ -225,10 +261,14 @@ class ContradictionChecker:
                     continue
                 seen.add(observation)
                 pages = ", ".join(str(p) for p in record.get("pages") or [])
-                items.append({"id": f"{claim.claim_id}#visual{len(items)}",
-                              "text": f"[Visual observation of page {pages or '?'} image, not a verbatim quotation] "
-                                      f"{observation}",
-                              "section_id": source.section_id})
+                items.append(
+                    {
+                        "id": f"{claim.claim_id}#visual{len(items)}",
+                        "text": f"[Visual observation of page {pages or '?'} image, not a verbatim quotation] "
+                        f"{observation}",
+                        "section_id": source.section_id,
+                    }
+                )
         return items
 
     def plan(self, claims):
@@ -237,24 +277,40 @@ class ContradictionChecker:
         pairs, coverage = self.candidates(claims)
         rows = []
         for n, (i, j, score, risk) in enumerate(pairs):
+
             def item(c):
                 return {"claim_id": c.claim_id, "claim": c.claim, "evidence": self.evidence(c)}
-            row = {"pair_id": f"p{n:04}", "left": item(claims[i]), "right": item(claims[j]),
-                   "similarity": score, "priority": risk}
+
+            row = {
+                "pair_id": f"p{n:04}",
+                "left": item(claims[i]),
+                "right": item(claims[j]),
+                "similarity": score,
+                "priority": risk,
+            }
             if (i, j) in self.object_pair_context:
                 row["retrieval_route"] = "same_document_object"
                 row["object_reference"] = self.object_pair_context[i, j]
             if (i, j) in self.relation_pairs:
                 row["retrieval_route"] = "source_component_link"
                 row["relation_context"] = [
-                    {"id": f"{row['pair_id']}#link{k}", "text": link["quote"],
-                     "relation": link["kind"], "child": link["child"], "parent": link["parent"],
-                     "source_evidence_id": link["evidence_id"]}
-                    for k, link in enumerate(self.relation_pairs[i, j])]
-            refs = set(re.findall(r"\bfigure\s+(\d+)", claims[i].claim.lower()+" "+claims[j].claim.lower()))
+                    {
+                        "id": f"{row['pair_id']}#link{k}",
+                        "text": link["quote"],
+                        "relation": link["kind"],
+                        "child": link["child"],
+                        "parent": link["parent"],
+                        "source_evidence_id": link["evidence_id"],
+                    }
+                    for k, link in enumerate(self.relation_pairs[i, j])
+                ]
+            refs = set(re.findall(r"\bfigure\s+(\d+)", claims[i].claim.lower() + " " + claims[j].claim.lower()))
             if refs and self.figure_context:
-                row["figure_context"] = [x.model_dump() for x in self.figure_context
-                                        if not x.figure_numbers or refs.intersection(x.figure_numbers)]
+                row["figure_context"] = [
+                    x.model_dump()
+                    for x in self.figure_context
+                    if not x.figure_numbers or refs.intersection(x.figure_numbers)
+                ]
             rows.append(row)
         return rows, coverage
 
@@ -270,18 +326,26 @@ class ContradictionChecker:
         seen = {frozenset([p["left"]["claim_id"], p["right"]["claim_id"]]) for p in pairs}
         failures = []
         for offset in range(0, len(claims), 80):
-            window = claims[max(0, offset - 16):offset + 80]
+            window = claims[max(0, offset - 16) : offset + 80]
             if len(window) < 2:
                 continue
             by_id = {c.claim_id: c for c in window}
             payload = [{"id": c.claim_id, "claim": c.claim, "section": c.section_id} for c in window]
+
             def validate(items):
-                if len(items) > 8 or any(p.left_id == p.right_id or p.left_id not in by_id
-                                         or p.right_id not in by_id for p in items):
+                if len(items) > 8 or any(
+                    p.left_id == p.right_id or p.left_id not in by_id or p.right_id not in by_id for p in items
+                ):
                     raise ValueError("Source-window proposal contains unknown or repeated endpoints")
+
             try:
-                proposed = await self.request_validated(json.dumps(payload, ensure_ascii=False), system,
-                    TypeAdapter(list[ProposedPair]), validate, request_name=f"Source-window candidates {offset}")
+                proposed = await self.request_validated(
+                    json.dumps(payload, ensure_ascii=False),
+                    system,
+                    TypeAdapter(list[ProposedPair]),
+                    validate,
+                    request_name=f"Source-window candidates {offset}",
+                )
             except Exception as exc:
                 failures.append({"first_id": window[0].claim_id, "last_id": window[-1].claim_id, "error": str(exc)})
                 continue
@@ -325,13 +389,15 @@ class ContradictionChecker:
         # Full evidence is retained. Bound payload size by splitting batches; never truncate silently.
         batches, current = [], []
         for pair in pairs:
-            if current and (len(current) >= self.batch_size or len(json.dumps(current+[pair])) > 40000):
-                batches.append(current); current = []
+            if current and (len(current) >= self.batch_size or len(json.dumps(current + [pair])) > 40000):
+                batches.append(current)
+                current = []
             current.append(pair)
         if current:
             batches.append(current)
         for n, batch in enumerate(batches):
             lookup = {p["pair_id"]: p for p in batch}
+
             def validate(decisions):
                 if len(decisions) != len(lookup) or {d.pair_id for d in decisions} != set(lookup):
                     raise ValueError("Return exactly one decision per pair")
@@ -344,11 +410,16 @@ class ContradictionChecker:
                     if context & (left | right):
                         raise ValueError("Context and claim evidence IDs must not collide")
                     code_ids = {s["evidence_id"] for s in pair.get("repository_context", [])}
-                    if not d.reason.strip() or not set(d.evidence_ids) <= left | right | context | relation_context | code_ids:
+                    if (
+                        not d.reason.strip()
+                        or not set(d.evidence_ids) <= left | right | context | relation_context | code_ids
+                    ):
                         raise ValueError("Missing reason or unknown evidence IDs")
                     supported = d.finding_support in {"fully_supported", "partially_supported"}
                     if d.finding_target != "undetermined" and (not supported or d.status != "compatible"):
-                        raise ValueError("Only a supported reporting issue with compatible claims can identify an affected side")
+                        raise ValueError(
+                            "Only a supported reporting issue with compatible claims can identify an affected side"
+                        )
                     if supported and d.finding_kind == "none":
                         raise ValueError("A supported finding requires a concrete kind")
                     if d.status == "contradiction" and (
@@ -357,7 +428,9 @@ class ContradictionChecker:
                         raise ValueError("A contradiction is a fully supported direct conflict")
                     alert = d.status in {"contradiction", "potential_inconsistency"}
                     if alert or supported:
-                        if not (set(d.evidence_ids) & left and set(d.evidence_ids) & right) or (alert and d.issue_type == "none"):
+                        if not (set(d.evidence_ids) & left and set(d.evidence_ids) & right) or (
+                            alert and d.issue_type == "none"
+                        ):
                             raise ValueError("Alerts require evidence from both sides and an issue type")
                         for side in ("left", "right"):
                             quote = getattr(d, f"{side}_claim_quote")
@@ -367,9 +440,15 @@ class ContradictionChecker:
                             raise ValueError("Reference alerts must cite supplied figure context")
                     if not alert and d.issue_type != "none":
                         raise ValueError("Non-alert decisions must have issue_type none")
+
             try:
-                decisions = await self.request_validated(json.dumps(batch, ensure_ascii=False), SYSTEM,
-                    TypeAdapter(list[ConsistencyDecision]), validate, request_name=f"Consistency batch {n+1}")
+                decisions = await self.request_validated(
+                    json.dumps(batch, ensure_ascii=False),
+                    SYSTEM,
+                    TypeAdapter(list[ConsistencyDecision]),
+                    validate,
+                    request_name=f"Consistency batch {n+1}",
+                )
                 result["decisions"].extend(d.model_dump() for d in decisions)
             except Exception as exc:
                 result["failed_batches"].append({"pair_ids": list(lookup), "error": str(exc)})

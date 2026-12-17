@@ -845,7 +845,9 @@ def test_payload_factory_without_system_message(mock_config_manager):
 
 
 @pytest.mark.asyncio
-async def test_async_request_with_images_uses_the_same_fallback_models(tmp_path, mock_config_manager, patch_llm_connector):
+async def test_async_request_with_images_uses_the_same_fallback_models(
+    tmp_path, mock_config_manager, patch_llm_connector
+):
     model_settings = mock_config_manager.get_model_settings("general")
     model_settings.fallback_models = ["vision-fallback"]
     handler = LangChainHandler(model_settings)

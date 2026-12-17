@@ -1,10 +1,13 @@
 """Bounded retrieval by explicitly named document objects, without a model."""
+
 import re
 from collections import defaultdict
 from itertools import combinations, zip_longest
 
 REF = re.compile(r"\b(figure|fig\.?|table|algorithm|alg\.?)\s*(\d+[a-z]?)(?:\(([a-z])\))?", re.I)
-DESCRIPTION = re.compile(r"\b(caption|depicts?|shows?|illustrates?|describes?|plots?|contains?|summari[sz]es?|showcases?)\b", re.I)
+DESCRIPTION = re.compile(
+    r"\b(caption|depicts?|shows?|illustrates?|describes?|plots?|contains?|summari[sz]es?|showcases?)\b", re.I
+)
 
 
 def references(text):

@@ -3,6 +3,7 @@
 Aliases and part-of links are distinct. Neither is evidence of a contradiction.
 Only one part-of hop is allowed; shared ancestors do not make siblings equivalent.
 """
+
 import re
 
 
@@ -16,25 +17,35 @@ def component_links(claims):
                 row = ("alias", m[1], m[2], m[0])
                 if row[:3] not in seen:
                     seen.add(row[:3])
-                    links.append(dict(kind=row[0], child=row[1], parent=row[2],
-                                      quote=row[3], evidence_id=f"{claim.claim_id}#source0"))
+                    links.append(
+                        dict(
+                            kind=row[0],
+                            child=row[1],
+                            parent=row[2],
+                            quote=row[3],
+                            evidence_id=f"{claim.claim_id}#source0",
+                        )
+                    )
         # Explicit caption scope, e.g. "Figure 2: Input block in Decoder."
         for m in re.finditer(
             r"\bFigure\s+\d+\s*:\s*([A-Za-z]+(?:[ \t]+[A-Za-z]+){0,3})"
-            r"[ \t]+in[ \t]+([A-Za-z]+(?:[ \t]+[A-Za-z]+){0,2})[.]", text
+            r"[ \t]+in[ \t]+([A-Za-z]+(?:[ \t]+[A-Za-z]+){0,2})[.]",
+            text,
         ):
             row = ("part_of", m[1].strip(), m[2].strip(), m[0])
             if row[:3] not in seen:
                 seen.add(row[:3])
-                links.append(dict(kind=row[0], child=row[1], parent=row[2],
-                                  quote=row[3], evidence_id=f"{claim.claim_id}#source0"))
+                links.append(
+                    dict(
+                        kind=row[0], child=row[1], parent=row[2], quote=row[3], evidence_id=f"{claim.claim_id}#source0"
+                    )
+                )
     # Ambiguous symbols are not expanded across unrelated definitions.
     definitions = {}
     for link in links:
         if link["kind"] == "alias":
             definitions.setdefault(link["parent"], set()).add(link["child"].lower())
-    return [link for link in links if link["kind"] != "alias"
-            or len(definitions[link["parent"]]) == 1]
+    return [link for link in links if link["kind"] != "alias" or len(definitions[link["parent"]]) == 1]
 
 
 def mentions(text, entity):

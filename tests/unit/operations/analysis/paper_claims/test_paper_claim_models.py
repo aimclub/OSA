@@ -81,7 +81,9 @@ def test_pair_reviews_read_old_claims_with_null_sources():
     assert summarize_pair_reviews(claims, {}) == []
     assert summarize_pair_reviews(claims, None) == []
     side = {"claim_id": "a", "claim": "A"}
-    analysis = {"candidate_pairs": [{"pair_id": "p", "left": side, "right": {"claim_id": "b", "claim": "B"}}],
-                "decisions": [{"pair_id": "p", "status": "compatible", "reason": "Same run.", "evidence_ids": []}]}
-    review, = summarize_pair_reviews(claims, analysis)
+    analysis = {
+        "candidate_pairs": [{"pair_id": "p", "left": side, "right": {"claim_id": "b", "claim": "B"}}],
+        "decisions": [{"pair_id": "p", "status": "compatible", "reason": "Same run.", "evidence_ids": []}],
+    }
+    (review,) = summarize_pair_reviews(claims, analysis)
     assert (review.left.claim_id, review.right.claim_id) == ("a", "b")

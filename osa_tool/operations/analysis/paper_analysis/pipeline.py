@@ -17,7 +17,11 @@ from osa_tool.operations.analysis.paper_claims.io import (
     load_sections_json,
     model_provenance_for_loaded,
 )
-from osa_tool.operations.analysis.paper_claims.models import LoadedClaimsArtifact, LoadedSectionsArtifact, summarize_pair_reviews
+from osa_tool.operations.analysis.paper_claims.models import (
+    LoadedClaimsArtifact,
+    LoadedSectionsArtifact,
+    summarize_pair_reviews,
+)
 from osa_tool.operations.analysis.paper_claims.section_extractor import run_claim_extraction_from_sections
 from osa_tool.operations.analysis.repository_quality.checks import build_file_tree
 from osa_tool.utils.logger import logger
@@ -405,16 +409,22 @@ class PaperAnalysisOperation:
         stats = result.claim_verification.stats
         conflicts = []
         reporting_reviews = [
-            review for review in result.paper_claims.pair_reviews
+            review
+            for review in result.paper_claims.pair_reviews
             if review.consistency_status not in ("contradiction", "potential_inconsistency")
             and review.finding_support in ("fully_supported", "partially_supported")
         ]
         # Show localized, well-supported findings first. The JSON retains every review and its sources.
-        reporting_reviews.sort(key=lambda r: (r.finding_target == "undetermined", r.finding_support != "fully_supported"))
+        reporting_reviews.sort(
+            key=lambda r: (r.finding_target == "undetermined", r.finding_support != "fully_supported")
+        )
         notes = []
         for review in reporting_reviews[:3]:
-            sides = (review.left, review.right) if review.finding_target not in ("left", "right") else (
-                getattr(review, review.finding_target),)
+            sides = (
+                (review.left, review.right)
+                if review.finding_target not in ("left", "right")
+                else (getattr(review, review.finding_target),)
+            )
             label = "review context" if review.finding_target == "undetermined" else "affected"
             ids = ", ".join(s.claim_id or s.source_claim_id for s in sides)
             notes.append(f"  [{review.pair_id}] {label}: {ids} ({review.finding_support}) — {review.reason}")
@@ -424,8 +434,11 @@ class PaperAnalysisOperation:
                 conflicts.append(f"{item.get('claim_id')} conflicts with paper claims {', '.join(peers)}")
             code = item.get("implementation", {}).get("code_conflict")
             if code:
-                where = (f"{code['path']} (notebook cell {code['notebook_cell']})" if code.get("notebook_cell")
-                         else f"{code['path']}:{code['line_start']}")
+                where = (
+                    f"{code['path']} (notebook cell {code['notebook_cell']})"
+                    if code.get("notebook_cell")
+                    else f"{code['path']}:{code['line_start']}"
+                )
                 conflicts.append(f"{item.get('claim_id')} conflicts with code at {where}")
         return "\n".join(
             [
@@ -441,8 +454,14 @@ class PaperAnalysisOperation:
                 f"Reported claims: {stats.total}",
                 f"Implemented claims: {stats.implemented}/{stats.total} ({stats.implementation_rate_pct}%)",
                 *conflicts,
-                *([f"Reporting issues: {len(reporting_reviews)} (showing {len(notes)}; see pair_reviews for evidence)", *notes]
-                  if reporting_reviews else []),
+                *(
+                    [
+                        f"Reporting issues: {len(reporting_reviews)} (showing {len(notes)}; see pair_reviews for evidence)",
+                        *notes,
+                    ]
+                    if reporting_reviews
+                    else []
+                ),
                 "",
             ]
         )
