@@ -17,7 +17,7 @@ request_timeout = 30.0
 
 # Language Model API Settings
 [llm]
-api = "host"
+api = "openai"
 rate_limit = 10
 base_url = "https://openrouter.ai/api/v1"
 encoder = "cl100k_base"

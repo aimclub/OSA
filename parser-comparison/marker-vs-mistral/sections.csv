@@ -1,0 +1,532 @@
+thesis_id,match_type,mistral_section_index,marker_section_index,mistral_section_name,marker_section_name,exact_title_match,normalized_title_match,exact_order_preserved,normalized_order_preserved,mistral_numbering,marker_numbering,numbering_differs,mistral_heading_level,marker_heading_level,heading_level_differs,mistral_word_count,marker_word_count,word_edit_distance,reference_word_count,wer,character_edit_distance,reference_character_count,cer
+thesis_001,exact_match,1,1,CONTENTS,CONTENTS,True,True,True,True,,,False,1,2,True,295,295,0,295,0.00%,0,1806,0.00%
+thesis_001,exact_match,2,2,LIST OF ABBREVIATIONS AND SYMBOLS,LIST OF ABBREVIATIONS AND SYMBOLS,True,True,True,True,,,False,1,2,True,77,77,0,77,0.00%,0,612,0.00%
+thesis_001,exact_match,3,3,TERMS AND DEFINITIONS,TERMS AND DEFINITIONS,True,True,True,True,,,False,1,2,True,1463,1463,0,1463,0.00%,0,10214,0.00%
+thesis_001,exact_match,4,4,INTRODUCTION,INTRODUCTION,True,True,True,True,,,False,1,3,True,0,0,0,0,n/a,0,0,n/a
+thesis_001,exact_match,5,5,Relevance of the Topic,Relevance of the Topic,True,True,True,True,,,False,2,3,True,705,705,0,705,0.00%,0,5163,0.00%
+thesis_001,exact_match,6,6,Degree of Development of the Topic,Degree of Development of the Topic,True,True,True,True,,,False,2,1,True,169,169,0,169,0.00%,0,1234,0.00%
+thesis_001,exact_match,7,7,Problem Statement,Problem Statement,True,True,True,True,,,False,2,3,True,96,96,0,96,0.00%,0,778,0.00%
+thesis_001,exact_match,8,8,Research Gap,Research Gap,True,True,True,True,,,False,2,2,False,109,109,0,109,0.00%,0,876,0.00%
+thesis_001,exact_match,9,9,Goal and Objectives of the Research,Goal and Objectives of the Research,True,True,True,True,,,False,2,3,True,218,218,0,218,0.00%,0,1659,0.00%
+thesis_001,exact_match,10,10,Object and Subject of the Research,Object and Subject of the Research,True,True,True,True,,,False,2,3,True,52,52,0,52,0.00%,0,389,0.00%
+thesis_001,exact_match,11,11,Scientific Novelty,Scientific Novelty,True,True,True,True,,,False,2,1,True,198,198,0,198,0.00%,0,1566,0.00%
+thesis_001,exact_match,12,12,Provisions Submitted for Defense,Provisions Submitted for Defense,True,True,True,True,,,False,2,3,True,83,83,0,83,0.00%,0,640,0.00%
+thesis_001,exact_match,13,13,Practical Significance,Practical Significance,True,True,True,True,,,False,2,1,True,139,139,0,139,0.00%,0,1041,0.00%
+thesis_001,exact_match,14,14,Research Methods,Research Methods,True,True,True,True,,,False,2,3,True,87,87,0,87,0.00%,0,707,0.00%
+thesis_001,exact_match,15,15,Methodological and Theoretical Basis of the Research,Methodological and Theoretical Basis of the Research,True,True,True,True,,,False,2,1,True,99,99,0,99,0.00%,0,724,0.00%
+thesis_001,exact_match,16,16,Reliability and Approbation of Results,Reliability and Approbation of Results,True,True,True,True,,,False,2,3,True,107,107,0,107,0.00%,0,805,0.00%
+thesis_001,exact_match,17,17,Structure of the Thesis,Structure of the Thesis,True,True,True,True,,,False,2,3,True,71,71,0,71,0.00%,0,520,0.00%
+thesis_001,exact_match,18,18,Related Work and Problem Formulation,Related Work and Problem Formulation,True,True,True,True,1,1,False,1,3,True,0,0,0,0,n/a,0,0,n/a
+thesis_001,exact_match,19,19,Epidemic Surveillance and Analytical Reporting in Public Health,Epidemic Surveillance and Analytical Reporting in Public Health,True,True,True,True,1.1,1.1,False,2,4,True,495,495,0,495,0.00%,0,3705,0.00%
+thesis_001,exact_match,20,20,Early Warning Approaches in Infectious Disease Monitoring,Early Warning Approaches in Infectious Disease Monitoring,True,True,True,True,1.2,1.2,False,2,4,True,483,483,0,483,0.00%,0,3509,0.00%
+thesis_001,exact_match,21,21,Short-term Epidemic Forecasting Methods,Short-term Epidemic Forecasting Methods,True,True,True,True,1.3,1.3,False,1,2,True,540,540,0,540,0.00%,0,3931,0.00%
+thesis_001,exact_match,22,22,Explainable Machine Learning in Epidemiology,Explainable Machine Learning in Epidemiology,True,True,True,True,1.4,1.4,False,2,2,False,822,822,0,822,0.00%,0,5966,0.00%
+thesis_001,exact_match,23,23,Grounded Text Generation and Multi-agent LLM Systems,Grounded Text Generation and Multi-agent LLM Systems,True,True,True,True,1.5,1.5,False,2,2,False,657,657,0,657,0.00%,0,4631,0.00%
+thesis_001,exact_match,24,24,Comparative Positioning of Agentic Systems for Epidemic Intelligence and Evidence-Constrained Surveillance-Report Generation,Comparative Positioning of Agentic Systems for Epidemic Intelligence and Evidence-Constrained Surveillance-Report Generation,True,True,True,True,1.6,1.6,False,1,2,True,1135,1103,49,1103,4.44%,254,8107,3.13%
+thesis_001,exact_match,25,25,Research Gap and Formal Problem Statement,Research Gap and Formal Problem Statement,True,True,True,True,1.7,1.7,False,1,2,True,420,420,0,420,0.00%,0,3137,0.00%
+thesis_001,exact_match,26,26,Architecture of the Proposed Epidemic Surveillance System,Architecture of the Proposed Epidemic Surveillance System,True,True,True,True,2,2,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_001,exact_match,27,27,General System Logic and Design Principles,General System Logic and Design Principles,True,True,True,True,2.1,2.1,False,1,2,True,122,630,508,630,80.63%,3737,4674,79.95%
+thesis_001,mistral_only,28,,Concrete Architecture of the AI4Epi Grounded Reporting System,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,29,,Conceptual Overview of the Grounded Analytical Reporting Framework,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,exact_match,30,28,Data Layer,Data Layer,True,True,True,True,2.2,2.2,False,1,2,True,765,765,0,765,0.00%,0,5569,0.00%
+thesis_001,exact_match,31,29,Quantitative Analysis Layer,Quantitative Analysis Layer,True,True,True,True,2.3,2.3,False,1,2,True,771,771,0,771,0.00%,0,5645,0.00%
+thesis_001,exact_match,32,30,Structured Analytical Context Layer,Structured Analytical Context Layer,True,True,True,True,2.4,2.4,False,2,2,False,551,538,13,538,2.42%,105,3813,2.75%
+thesis_001,exact_match,33,31,Report Generation Layer,Report Generation Layer,True,True,True,True,2.5,2.5,False,1,2,True,660,660,0,660,0.00%,1,4645,0.02%
+thesis_001,exact_match,34,32,Evaluation and Output Layer,Evaluation and Output Layer,True,True,True,True,2.6,2.6,False,2,2,False,328,631,303,631,48.02%,2170,4571,47.47%
+thesis_001,mistral_only,35,,Factual Evaluator: Claim-Level Scoring Principle,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,36,,Grammar Evaluator: Fragment-Level Scoring Principle,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,37,,Style Evaluator: Fragment-Level Scoring Principle,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,38,,Orthotypography Evaluator: Fragment-Level Scoring Principle,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,39,,Tautology Evaluator: Claim-Repetition Scoring Principle,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,exact_match,40,33,Empirical Quantitative Analysis Methodology,Empirical Quantitative Analysis Methodology,True,True,True,True,3,3,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_001,exact_match,41,34,Empirical Data and Study Scope,Empirical Data and Study Scope,True,True,True,True,3.1,3.1,False,2,2,False,531,531,0,531,0.00%,0,3799,0.00%
+thesis_001,exact_match,42,35,Data Preprocessing and Feature Construction,Data Preprocessing and Feature Construction,True,True,True,True,3.2,3.2,False,2,2,False,403,403,0,403,0.00%,0,3032,0.00%
+thesis_001,exact_match,43,36,Short-Term Forecasting and Prediction Intervals,Short-Term Forecasting and Prediction Intervals,True,True,True,True,3.3,3.3,False,2,2,False,510,508,3,508,0.59%,14,3764,0.37%
+thesis_001,exact_match,44,37,Epidemic-Wave and Age-Group Analysis,Epidemic-Wave and Age-Group Analysis,True,True,True,True,3.4,3.4,False,1,2,True,416,416,0,416,0.00%,0,2954,0.00%
+thesis_001,exact_match,45,38,SHAP-based Interpretation and Model-Quality Diagnostics,SHAP-based Interpretation and Model-Quality Diagnostics,True,True,True,True,3.5,3.5,False,2,2,False,599,599,0,599,0.00%,0,4296,0.00%
+thesis_001,exact_match,46,39,Experimental Design and Results,Experimental Design and Results,True,True,True,True,4,4,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_001,exact_match,47,40,Experimental Protocol,Experimental Protocol,True,True,True,True,4.1,4.1,False,2,2,False,548,548,0,548,0.00%,0,3964,0.00%
+thesis_001,exact_match,48,41,Section-Level Examples and Qualitative Analysis,Section-Level Examples and Qualitative Analysis,True,True,True,True,4.2,4.2,False,1,2,True,213,993,780,993,78.55%,5371,6920,77.62%
+thesis_001,mistral_only,49,,TeKyuJa cHTyaa,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,50,,KaueCTBO MoJeIu n OgraHueHnI,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,51,,KaueCTBO Ha TeCTOBoB BbIbOpKe,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,52,,OrpanuHnMa MoJIeN,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,53,,Сравнение трёх последних эпидемических волн,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,54,,Возрастная структура заболеваемости ОРВИ,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,55,,Интерпретация модели (SHAP),,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,56,,Краткосочные факторе (1 недели),,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,57,,Догосочные факторе (4 недели),,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,58,,Общий вышид,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,mistral_only,59,,OnncaHne MoJeJn,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_001,exact_match,60,42,Evaluator-Based Diagnostic Results,Evaluator-Based Diagnostic Results,True,True,True,True,4.3,4.3,False,1,2,True,1060,1060,0,1060,0.00%,2,6402,0.03%
+thesis_001,exact_match,61,43,Discussion of Findings and Evaluation Limitations,Discussion of Findings and Evaluation Limitations,True,True,True,True,4.4,4.4,False,2,2,False,864,864,0,864,0.00%,0,6270,0.00%
+thesis_001,exact_match,62,44,CONCLUSION,CONCLUSION,True,True,True,True,,,False,1,2,True,658,658,0,658,0.00%,0,5042,0.00%
+thesis_001,exact_match,63,45,REFERENCES,REFERENCES,True,True,True,True,,,False,1,2,True,2199,2199,0,2199,0.00%,0,14348,0.00%
+thesis_002,exact_match,1,5,TABLE OF CONTENT,TABLE OF CONTENT,True,True,True,True,,,False,1,2,True,350,324,52,324,16.05%,190,1991,9.54%
+thesis_002,exact_match,2,6,INTRODUCTION,INTRODUCTION,True,True,True,True,,,False,1,2,True,387,388,2,388,0.52%,1,2739,0.04%
+thesis_002,exact_match,3,7,THEORETICAL FOUNDATIONS OF AUTOMATED SOFTWARE SPECIFICATION AND ARCHITECTURE GENERATION,THEORETICAL FOUNDATIONS OF AUTOMATED SOFTWARE SPECIFICATION AND ARCHITECTURE GENERATION,True,True,True,True,1,1,False,1,2,True,48,48,0,48,0.00%,0,355,0.00%
+thesis_002,exact_match,4,8,Approaches to automated generation of software architecture and design artifacts,Approaches to automated generation of software architecture and design artifacts,True,True,True,True,1.1,1.1,False,2,2,False,1386,1386,1,1386,0.07%,14,8882,0.16%
+thesis_002,exact_match,5,9,Large language models in software engineering,Large language models in software engineering,True,True,True,True,1.2,1.2,False,2,2,False,736,736,2,736,0.27%,3,4707,0.06%
+thesis_002,exact_match,6,10,Multi-agent systems and workflow orchestration for design generation,Multi-agent systems and workflow orchestration for design generation,True,True,True,True,1.3,1.3,False,2,2,False,221,221,1,221,0.45%,2,1402,0.14%
+thesis_002,exact_match,7,11,ChatDev,ChatDev,True,True,True,True,1.3.1,1.3.1,False,2,2,False,403,404,3,404,0.74%,9,2442,0.37%
+thesis_002,exact_match,8,12,MetaGPT,MetaGPT,True,True,True,True,1.3.2,1.3.2,False,1,2,True,353,174,179,174,102.87%,1120,1004,111.55%
+thesis_002,exact_match,9,18,Croto,Croto,True,True,True,True,1.3.3,1.3.3,False,1,2,True,241,241,0,241,0.00%,1,1502,0.07%
+thesis_002,exact_match,10,19,LPW,LPW,True,True,True,True,1.3.4,1.3.4,False,1,2,True,261,261,0,261,0.00%,1,1522,0.07%
+thesis_002,exact_match,11,20,Common components of LLM agents,Common components of LLM agents,True,True,True,True,1.3.5,1.3.5,False,1,2,True,475,497,49,497,9.86%,28,3238,0.86%
+thesis_002,exact_match,12,21,Contract-first API specifications and architecture descriptions for code generation,Contract-first API specifications and architecture descriptions for code generation,True,True,True,True,1.4,1.4,False,2,2,False,103,103,1,103,0.97%,2,707,0.28%
+thesis_002,exact_match,13,22,OpenAPI as an invariant contract between development stages,OpenAPI as an invariant contract between development stages,True,True,True,True,1.4.1,1.4.1,False,2,2,False,952,596,359,596,60.23%,2526,3928,64.31%
+thesis_002,exact_match,14,24,Evaluation methods for generating specification and architecture artifacts,Evaluation methods for generating specification and architecture artifacts,True,True,True,True,1.5,1.5,False,2,1,True,52,52,0,52,0.00%,0,366,0.00%
+thesis_002,exact_match,15,25,Assessment of completeness and coverage,Assessment of completeness and coverage,True,True,True,True,1.5.1,1.5.1,False,2,2,False,289,289,1,289,0.35%,1,1895,0.05%
+thesis_002,exact_match,16,26,Consistency assessment,Consistency assessment,True,True,True,True,1.5.2,1.5.2,False,2,4,True,324,194,130,194,67.01%,880,1330,66.17%
+thesis_002,exact_match,17,28,OpenAPI structural quality,OpenAPI structural quality,True,True,True,True,1.5.3,1.5.3,False,1,4,True,198,198,0,198,0.00%,0,1315,0.00%
+thesis_002,exact_match,18,29,LLM-as-a-Judge and rubricated assessment,LLM-as-a-Judge and rubricated assessment,True,True,True,True,1.5.4,1.5.4,False,2,2,False,393,393,0,393,0.00%,0,2468,0.00%
+thesis_002,exact_match,19,30,Conclusions on the first chapter:,Conclusions on the first chapter:,True,True,True,True,,,False,1,4,True,400,400,1,400,0.25%,2,2698,0.07%
+thesis_002,exact_match,20,31,DESIGN AND IMPLEMENTATION OF THE ARCHITECT AGENT SUBSYSTEM IN THE PIPELINE,DESIGN AND IMPLEMENTATION OF THE ARCHITECT AGENT SUBSYSTEM IN THE PIPELINE,True,True,True,True,2,2,False,1,2,True,35,35,0,35,0.00%,0,254,0.00%
+thesis_002,exact_match,21,32,"Source requirements, project context, and overview of the multi-agent pipeline up to specification structuring","Source requirements, project context, and overview of the multi-agent pipeline up to specification structuring",True,True,True,True,2.1,2.1,False,1,2,True,793,793,8,793,1.01%,14,5136,0.27%
+thesis_002,exact_match,22,33,"Specification structuring: domain and system models, commands and queries","Specification structuring: domain and system models, commands and queries",True,True,True,True,2.2,2.2,False,1,2,True,206,206,0,206,0.00%,1,1534,0.07%
+thesis_002,exact_match,23,34,Domain entities,Domain entities,True,True,True,True,2.2.1,2.2.1,False,1,2,True,148,148,0,148,0.00%,1,956,0.10%
+thesis_002,exact_match,24,35,System entities,System entities,True,True,True,True,2.2.2,2.2.2,False,1,2,True,105,105,0,105,0.00%,1,719,0.14%
+thesis_002,exact_match,25,36,Commands and queries,Commands and queries,True,True,True,True,2.2.3,2.2.3,False,1,2,True,201,201,0,201,0.00%,2,1365,0.15%
+thesis_002,exact_match,26,37,Derivation of the REST contract in OpenAPI notation,Derivation of the REST contract in OpenAPI notation,True,True,True,True,2.3,2.3,False,1,2,True,488,486,4,486,0.82%,12,3116,0.39%
+thesis_002,exact_match,27,38,Modular architecture and inter-module interfaces,Modular architecture and inter-module interfaces,True,True,True,True,2.4,2.4,False,1,2,True,292,292,0,292,0.00%,2,2047,0.10%
+thesis_002,exact_match,28,39,Design documentation as Mermaid diagrams,Design documentation as Mermaid diagrams,True,True,True,True,2.5,2.5,False,1,2,True,708,708,0,708,0.00%,3,4518,0.07%
+thesis_002,exact_match,29,40,Conclusions on the second chapter:,Conclusions on the second chapter:,True,True,True,True,,,False,2,2,False,204,204,0,204,0.00%,0,1404,0.00%
+thesis_002,exact_match,30,41,EXPERIMENTAL EVALUATION,EXPERIMENTAL EVALUATION,True,True,True,True,3,3,False,1,2,True,97,97,0,97,0.00%,0,623,0.00%
+thesis_002,exact_match,31,42,Case study,Case study,True,True,True,True,3.1,3.1,False,2,2,False,841,842,1,842,0.12%,10,5279,0.19%
+thesis_002,exact_match,32,43,"Gold-standard annotation: contents, criteria for critical elements, and rationale","Gold-standard annotation: contents, criteria for critical elements, and rationale",True,True,True,True,3.2,3.2,False,2,2,False,105,105,0,105,0.00%,0,643,0.00%
+thesis_002,exact_match,33,44,Critical domain entities,Critical domain entities,True,True,True,True,3.2.1,3.2.1,False,2,2,False,334,335,2,335,0.60%,10,2097,0.48%
+thesis_002,exact_match,34,45,Critical system entities,Critical system entities,True,True,True,True,3.2.2,3.2.2,False,1,2,True,272,278,62,278,22.30%,307,1921,15.98%
+thesis_002,exact_match,35,46,Minimum OpenAPI intentions,Minimum OpenAPI intentions,True,True,True,True,3.2.3,3.2.3,False,1,2,True,339,347,17,347,4.90%,11,2136,0.51%
+thesis_002,exact_match,36,47,Results: metric-based assessment and OpenAPI quality analysis,Results: metric-based assessment and OpenAPI quality analysis,True,True,True,True,3.3,3.3,False,1,1,False,204,204,0,204,0.00%,8,1370,0.58%
+thesis_002,exact_match,37,48,Coverage and consistency,Coverage and consistency,True,True,True,True,3.3.1,3.3.1,False,1,3,True,204,122,99,122,81.15%,591,748,79.01%
+thesis_002,exact_match,38,50,OpenAPI specification comparison,OpenAPI specification comparison,True,True,True,True,3.3.2,3.3.2,False,1,4,True,254,235,26,235,11.06%,172,1618,10.63%
+thesis_002,exact_match,39,51,Comparing a pipeline with a Cursor,Comparing a pipeline with a Cursor,True,True,True,True,3.3.3,3.3.3,False,1,1,False,242,252,20,252,7.94%,12,1557,0.77%
+thesis_002,exact_match,40,52,Conclusions on the third chapter:,Conclusions on the third chapter:,True,True,True,True,,,False,2,3,True,208,208,0,208,0.00%,0,1383,0.00%
+thesis_002,exact_match,41,53,CONCLUSION,CONCLUSION,True,True,True,True,,,False,1,2,True,379,380,2,380,0.53%,1,2575,0.04%
+thesis_002,exact_match,42,54,LIST OF REFERENCES AND SOURCES,LIST OF REFERENCES AND SOURCES,True,True,True,True,,,False,1,2,True,662,666,15,666,2.25%,45,4676,0.96%
+thesis_002,exact_match,43,55,APPENDIX A – HR CASE,APPENDIX A – HR CASE,True,True,True,True,,,False,1,3,True,0,0,0,0,n/a,0,0,n/a
+thesis_002,exact_match,44,56,Подробное описание кейса веб-приложения для HR-поиска,Подробное описание кейса веб-приложения для HR-поиска,True,True,True,True,,,False,1,1,False,0,0,0,0,n/a,0,0,n/a
+thesis_002,exact_match,45,57,Назначение приложения,Назначение приложения,True,True,True,True,1,1,False,2,1,True,101,101,0,101,0.00%,16,811,1.97%
+thesis_002,exact_match,46,58,Технологические ограничения,Технологические ограничения,True,True,True,True,2,2,False,2,2,False,31,31,0,31,0.00%,8,267,3.00%
+thesis_002,exact_match,47,59,Общая структура приложения,Общая структура приложения,True,True,True,True,3,3,False,2,2,False,61,61,0,61,0.00%,13,508,2.56%
+thesis_002,exact_match,48,60,Основная сущность приложения,Основная сущность приложения,True,True,True,True,4,4,False,2,1,True,156,156,0,156,0.00%,4,1226,0.33%
+thesis_002,exact_match,49,61,Экран аутентификации,Экран аутентификации,True,True,True,True,5,5,False,2,1,True,29,29,0,29,0.00%,0,225,0.00%
+thesis_002,exact_match,50,62,Пункт меню «Создать запрос»,Пункт меню «Создать запрос»,True,True,True,True,6,6,False,2,2,False,67,148,81,148,54.73%,697,1181,59.02%
+thesis_002,mistral_only,51,,Раздел «Чаты»,,False,False,False,False,7,,,2,,,,,,,,,,
+thesis_002,exact_match,52,63,Экран чата-запроса,Экран чата-запроса,True,True,True,True,8,8,False,2,2,False,28,28,0,28,0.00%,8,222,3.60%
+thesis_002,exact_match,53,64,Левая область: чат,Левая область: чат,True,True,True,True,8.1,8.1,False,3,4,True,81,81,0,81,0.00%,8,642,1.25%
+thesis_002,exact_match,54,65,Сценарий поиска резюме,Сценарий поиска резюме,True,True,True,True,8.2,8.2,False,3,2,True,78,78,1,78,1.28%,9,632,1.42%
+thesis_002,exact_match,55,66,Сценарий публикации черновика вакансии,Сценарий публикации черновика вакансии,True,True,True,True,8.3,8.3,False,3,1,True,81,81,1,81,1.23%,10,696,1.44%
+thesis_002,exact_match,56,67,Ответственность LLM-агента,Ответственность LLM-агента,True,True,True,True,8.4,8.4,False,3,3,False,85,85,0,85,0.00%,13,731,1.78%
+thesis_002,exact_match,57,68,Действия после подготовки спецификации,Действия после подготовки спецификации,True,True,True,True,8.5,8.5,False,3,1,True,50,50,0,50,0.00%,0,401,0.00%
+thesis_002,exact_match,58,69,Обработка ошибок поиска и публикации,Обработка ошибок поиска и публикации,True,True,True,True,8.6,8.6,False,3,3,False,58,58,0,58,0.00%,0,432,0.00%
+thesis_002,exact_match,59,70,Правая область экрана чата: результаты поиска,Правая область экрана чата: результаты поиска,True,True,True,True,9,9,False,3,2,True,75,75,0,75,0.00%,0,572,0.00%
+thesis_002,exact_match,60,71,Модальное окно кандидата из результатов поиска,Модальное окно кандидата из результатов поиска,True,True,True,True,10,10,False,3,2,True,20,20,0,20,0.00%,8,170,4.71%
+thesis_002,exact_match,61,72,Вкладка «Резюме»,Вкладка «Резюме»,True,True,True,True,10.1,10.1,False,3,3,False,51,51,0,51,0.00%,7,366,1.91%
+thesis_002,exact_match,62,73,Вкладка «Скрининг»,Вкладка «Скрининг»,True,True,True,True,10.2,10.2,False,3,3,False,62,62,0,62,0.00%,8,467,1.71%
+thesis_002,exact_match,63,74,Навигационная модель,Навигационная модель,True,True,True,True,11,11,False,2,4,True,82,9,73,9,811.11%,533,69,772.46%
+thesis_002,exact_match,64,76,Границы текущей версии,Границы текущей версии,True,True,True,True,12,12,False,2,2,False,61,61,0,61,0.00%,0,497,0.00%
+thesis_002,marker_only,,1,,THE MINISTRY OF SCIENCE AND HIGHER EDUCATION OF THE RUSSIAN FEDERATION,False,False,False,False,,,,,1,,,,,,,,,
+thesis_002,marker_only,,2,,MASTER'S THESIS,False,False,False,False,,,,,3,,,,,,,,,
+thesis_002,marker_only,,3,,ASSIGNMENT,False,False,False,False,,,,,2,,,,,,,,,
+thesis_002,marker_only,,4,,ABSTRACT,False,False,False,False,,,,,1,,,,,,,,,
+thesis_002,marker_only,,13,,"the product manager,",False,False,False,False,,1,,,1,,,,,,,,,
+thesis_002,marker_only,,14,,"the architect,",False,False,False,False,,2,,,2,,,,,,,,,
+thesis_002,marker_only,,15,,"the project manager,",False,False,False,False,,3,,,2,,,,,,,,,
+thesis_002,marker_only,,16,,"the engineer,",False,False,False,False,,4,,,1,,,,,,,,,
+thesis_002,marker_only,,17,,"the QA engineer,",False,False,False,False,,5,,,2,,,,,,,,,
+thesis_002,marker_only,,23,,Mermaid diagrams as an accompanying artifact,False,False,False,False,,1.4.3,,,2,,,,,,,,,
+thesis_002,marker_only,,27,,dynamic context-adaptive retrieval (DCAR) to save tokens.,False,False,False,False,,4,,,4,,,,,,,,,
+thesis_002,marker_only,,49,,The continuation of Table 5,False,False,False,False,,,,,2,,,,,,,,,
+thesis_002,marker_only,,75,,Основные переходы:,False,False,False,False,,,,,1,,,,,,,,,
+thesis_003,exact_match,1,1,СОДЕРЖАНИЕ,СОДЕРЖАНИЕ,True,True,True,True,,,False,1,2,True,262,262,0,262,0.00%,0,1511,0.00%
+thesis_003,exact_match,2,2,ВВЕДЕНИЕ,ВВЕДЕНИЕ,True,True,True,True,,,False,1,2,True,882,875,24,875,2.74%,146,7228,2.02%
+thesis_003,exact_match,3,3,Актуальность,Актуальность,True,True,True,True,,,False,2,2,False,384,384,0,384,0.00%,0,3228,0.00%
+thesis_003,exact_match,4,4,Цели и задачи,Цели и задачи,True,True,True,True,,,False,2,2,False,185,185,0,185,0.00%,2,1592,0.13%
+thesis_003,exact_match,5,5,ОБЗОР ПРЕДМЕТНОЙ ОБЛАСТИ,ОБЗОР ПРЕДМЕТНОЙ ОБЛАСТИ,True,True,True,True,1,1,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_003,mistral_only,6,,RAG-найплайны: архитектура и задачи,,False,False,False,False,1.1,,,2,,,,,,,,,,
+thesis_003,exact_match,7,7,Задачи RAG и решаемые проблемы,Задачи RAG и решаемые проблемы,True,True,True,True,1.2,1.2,False,2,2,False,308,308,0,308,0.00%,4,2580,0.16%
+thesis_003,exact_match,8,8,Чанкирование документов,Чанкирование документов,True,True,True,True,1.2.1,1.2.1,False,2,2,False,221,221,4,221,1.81%,56,1977,2.83%
+thesis_003,exact_match,9,9,Индексация документов,Индексация документов,True,True,True,True,1.2.2,1.2.2,False,2,4,True,234,234,4,234,1.71%,11,1949,0.56%
+thesis_003,exact_match,10,10,Нахождение и ранжирование чанков,Нахождение и ранжирование чанков,True,True,True,True,1.2.3,1.2.3,False,2,2,False,160,160,0,160,0.00%,0,1310,0.00%
+thesis_003,exact_match,11,11,Контекстная генерация ответа,Контекстная генерация ответа,True,True,True,True,1.2.4,1.2.4,False,2,1,True,48,48,0,48,0.00%,0,389,0.00%
+thesis_003,exact_match,12,12,Постобработка,Постобработка,True,True,True,True,1.2.5,1.2.5,False,2,3,True,51,51,0,51,0.00%,0,447,0.00%
+thesis_003,exact_match,13,13,Развитие архитектур RAG,Развитие архитектур RAG,True,True,True,True,1.3,1.3,False,2,3,True,209,208,9,208,4.33%,60,1800,3.33%
+thesis_003,exact_match,14,14,Большие и малые языковые модели: сравнительный анализ,Большие и малые языковые модели: сравнительный анализ,True,True,True,True,1.4,1.4,False,2,4,True,429,427,6,427,1.41%,11,3280,0.34%
+thesis_003,exact_match,15,15,Обзор смежных исследований,Обзор смежных исследований,True,True,True,True,1.5,1.5,False,2,2,False,554,564,27,564,4.79%,68,4365,1.56%
+thesis_003,exact_match,16,16,РАЗРАБОТКА СИСТЕМЫ МАРШРУТИЗАЦИИ,РАЗРАБОТКА СИСТЕМЫ МАРШРУТИЗАЦИИ,True,True,True,True,2,2,False,1,2,True,124,124,0,124,0.00%,0,1042,0.00%
+thesis_003,exact_match,17,17,Архитектура и ключевые решения,Архитектура и ключевые решения,True,True,True,True,2.1,2.1,False,2,2,False,332,336,14,336,4.17%,130,2962,4.39%
+thesis_003,exact_match,18,18,Политики маршрутизации,Политики маршрутизации,True,True,True,True,2.2,2.2,False,2,1,True,110,110,1,110,0.91%,5,927,0.54%
+thesis_003,exact_match,19,19,Маршрутизация на основе правил и весов,Маршрутизация на основе правил и весов,True,True,True,True,2.2.1,2.2.1,False,2,4,True,342,344,3,344,0.87%,2,2953,0.07%
+thesis_003,exact_match,20,20,Преимущества и ограничения,Преимущества и ограничения,True,True,True,True,,,False,2,1,True,31,31,1,31,3.23%,1,285,0.35%
+thesis_003,exact_match,21,21,Малая языковая модель как маршрутизатор,Малая языковая модель как маршрутизатор,True,True,True,True,2.2.2,2.2.2,False,2,3,True,57,57,0,57,0.00%,0,419,0.00%
+thesis_003,exact_match,22,22,Структура системного промпта,Структура системного промпта,True,True,True,True,,,False,2,1,True,207,207,0,207,0.00%,2,1588,0.13%
+thesis_003,exact_match,23,23,Преимущества и ограничения,Преимущества и ограничения,True,True,True,True,,,False,2,4,True,139,137,2,137,1.46%,8,1119,0.71%
+thesis_003,exact_match,24,24,Генерация синтетических данных,Генерация синтетических данных,True,True,True,True,2.3,2.3,False,2,1,True,74,74,0,74,0.00%,0,636,0.00%
+thesis_003,exact_match,25,25,Пространство датасета,Пространство датасета,True,True,True,True,2.3.1,2.3.1,False,2,1,True,92,92,7,92,7.61%,49,853,5.74%
+thesis_003,exact_match,26,26,Pydantic-модели генерации,Pydantic-модели генерации,True,True,True,True,2.3.2,2.3.2,False,2,2,False,66,66,0,66,0.00%,0,585,0.00%
+thesis_003,exact_match,27,27,Асинхронный генератор,Асинхронный генератор,True,True,True,True,2.3.3,2.3.3,False,2,4,True,133,133,1,133,0.75%,1,1142,0.09%
+thesis_003,exact_match,28,28,ЭКСПЕРИМЕНТАЛЬНАЯ ЧАСТЬ,ЭКСПЕРИМЕНТАЛЬНАЯ ЧАСТЬ,True,True,True,True,3,3,False,1,4,True,92,92,0,92,0.00%,0,778,0.00%
+thesis_003,exact_match,29,29,Методология экспериментов,Методология экспериментов,True,True,True,True,3.1,3.1,False,2,2,False,0,0,0,0,n/a,0,0,n/a
+thesis_003,exact_match,30,30,Датасет,Датасет,True,True,True,True,3.1.1,3.1.1,False,3,3,False,63,64,6,64,9.38%,11,513,2.14%
+thesis_003,exact_match,31,31,Реестр моделей,Реестр моделей,True,True,True,True,3.1.2,3.1.2,False,3,3,False,88,88,3,88,3.41%,6,575,1.04%
+thesis_003,mistral_only,32,,PeKHMbI MapIpyTn3aIIN,,False,False,False,False,3.1.3,,,1,,,,,,,,,,
+thesis_003,exact_match,33,33,Методология оценки,Методология оценки,True,True,True,True,3.1.4,3.1.4,False,2,4,True,418,203,220,203,108.37%,1691,1700,99.47%
+thesis_003,exact_match,34,37,Результаты: качество ответов при разных режимах маршрутизации,Результаты: качество ответов при разных режимах маршрутизации,True,True,True,True,3.2,3.2,False,2,1,True,214,214,0,214,0.00%,0,1195,0.00%
+thesis_003,mistral_only,35,,AHaJIIN3pe3yJIbTaTOB: 3aJaHa IpepepaHJxHPOBaHH,,False,False,False,False,3.2.1,,,1,,,,,,,,,,
+thesis_003,exact_match,36,39,Анализ результатов: задача сжатия контекста,Анализ результатов: задача сжатия контекста,True,True,True,True,3.2.2,3.2.2,False,2,2,False,739,743,17,743,2.29%,53,4759,1.11%
+thesis_003,exact_match,37,40,Результаты: задержка и стоимость инференса,Результаты: задержка и стоимость инференса,True,True,True,True,3.3,3.3,False,2,2,False,810,812,11,812,1.35%,28,5201,0.54%
+thesis_003,exact_match,38,41,Анализ эффективности маршрутизации,Анализ эффективности маршрутизации,True,True,True,True,3.4,3.4,False,2,2,False,32,32,0,32,0.00%,0,235,0.00%
+thesis_003,exact_match,39,42,Метрики эффективности маршрутизации,Метрики эффективности маршрутизации,True,True,True,True,3.4.1,3.4.1,False,2,2,False,452,462,25,462,5.41%,84,3031,2.77%
+thesis_003,exact_match,40,43,Компромисс качества против экономии,Компромисс качества против экономии,True,True,True,True,3.4.2,3.4.2,False,2,2,False,275,275,1,275,0.36%,10,2055,0.49%
+thesis_003,exact_match,41,44,ОБСУЖДЕНИЕ И НАПРАВЛЕНИЯ РАЗВИТИЯ,ОБСУЖДЕНИЕ И НАПРАВЛЕНИЯ РАЗВИТИЯ,True,True,True,True,4,4,False,1,3,True,47,47,0,47,0.00%,0,466,0.00%
+thesis_003,exact_match,42,45,Анализ ограничений предложенного подхода,Анализ ограничений предложенного подхода,True,True,True,True,4.1,4.1,False,2,1,True,0,0,0,0,n/a,0,0,n/a
+thesis_003,exact_match,43,46,Ограничения синтетического датасета,Ограничения синтетического датасета,True,True,True,True,4.1.1,4.1.1,False,3,3,False,321,320,7,320,2.19%,31,2735,1.13%
+thesis_003,exact_match,44,47,Ручная настройка порогов в эвристической политике,Ручная настройка порогов в эвристической политике,True,True,True,True,4.1.2,4.1.2,False,2,2,False,288,289,8,289,2.77%,39,2513,1.55%
+thesis_003,exact_match,45,48,ЗАКЛЮЧЕНИЕ,ЗАКЛЮЧЕНИЕ,True,True,True,True,,,False,1,4,True,536,537,17,537,3.17%,75,4576,1.64%
+thesis_003,exact_match,46,49,СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ,СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ,True,True,True,True,,,False,1,2,True,933,933,14,933,1.50%,14,6264,0.22%
+thesis_003,marker_only,,6,,RAG-пайплайны: архитектура и задачи,False,False,False,False,,1.1,,,2,,,,,,,,,
+thesis_003,marker_only,,32,,Режимы маршрутизации,False,False,False,False,,3.1.3,,,1,,,,,,,,,
+thesis_003,marker_only,,34,,Общие метрики (применяются ко всем режимам и обеим задачам):,False,False,False,False,,,,,3,,,,,,,,,
+thesis_003,marker_only,,35,,Метрики задачи reranking:,False,False,False,False,,,,,1,,,,,,,,,
+thesis_003,marker_only,,36,,Метрики задачи context\compression:,False,False,False,False,,,,,1,,,,,,,,,
+thesis_003,marker_only,,38,,Анализ результатов: задача переранжирования,False,False,False,False,,3.2.1,,,4,,,,,,,,,
+thesis_004,exact_match,1,4,REPORT,REPORT,True,True,True,True,,,False,1,1,False,48,44,4,44,9.09%,18,279,6.45%
+thesis_004,exact_match,2,5,Table of Contents,Table of Contents,True,True,True,True,,,False,1,2,True,262,272,10,272,3.68%,162,1477,10.97%
+thesis_004,exact_match,3,6,Introduction,Introduction,True,True,True,True,,,False,1,1,False,398,397,3,397,0.76%,9,2428,0.37%
+thesis_004,exact_match,4,7,Background and Related Work,Background and Related Work,True,True,True,True,1,1,False,1,1,False,0,0,0,0,n/a,0,0,n/a
+thesis_004,exact_match,5,8,Hallucinations in Large Language Models,Hallucinations in Large Language Models,True,True,True,True,1.1,1.1,False,1,1,False,135,135,1,135,0.74%,1,887,0.11%
+thesis_004,exact_match,6,9,Hallucinations in Code Generation,Hallucinations in Code Generation,True,True,True,True,1.2,1.2,False,1,1,False,104,104,0,104,0.00%,0,715,0.00%
+thesis_004,exact_match,7,10,Multi-Agent Systems for Software Engineering,Multi-Agent Systems for Software Engineering,True,True,True,True,1.3,1.3,False,1,1,False,85,85,0,85,0.00%,0,546,0.00%
+thesis_004,exact_match,8,11,Self-Correction and Iterative Refinement,Self-Correction and Iterative Refinement,True,True,True,True,1.4,1.4,False,1,1,False,83,83,0,83,0.00%,0,490,0.00%
+thesis_004,exact_match,9,12,LLM-as-a-Judge,LLM-as-a-Judge,True,True,True,True,1.5,1.5,False,1,1,False,104,104,0,104,0.00%,0,640,0.00%
+thesis_004,exact_match,10,13,SWE-bench,SWE-bench,True,True,True,True,1.6,1.6,False,2,1,True,47,47,0,47,0.00%,0,271,0.00%
+thesis_004,exact_match,11,14,System Architecture,System Architecture,True,True,True,True,2,2,False,2,1,True,0,0,0,0,n/a,0,0,n/a
+thesis_004,exact_match,12,15,Overview,Overview,True,True,True,True,2.1,2.1,False,3,2,True,86,86,0,86,0.00%,0,524,0.00%
+thesis_004,exact_match,13,16,LangGraph Orchestration,LangGraph Orchestration,True,True,True,True,2.2,2.2,False,3,2,True,80,79,1,79,1.27%,8,484,1.65%
+thesis_004,exact_match,14,17,ChatState Schema,ChatState Schema,True,True,True,True,2.3,2.3,False,3,2,True,127,127,0,127,0.00%,0,843,0.00%
+thesis_004,exact_match,15,18,Specialized Agents,Specialized Agents,True,True,True,True,2.4,2.4,False,1,2,True,89,89,0,89,0.00%,0,637,0.00%
+thesis_004,exact_match,16,19,Memory Architecture,Memory Architecture,True,True,True,True,2.5,2.5,False,1,2,True,79,79,0,79,0.00%,0,511,0.00%
+thesis_004,exact_match,17,20,The Lightweight Hallucination Detection Algorithm,The Lightweight Hallucination Detection Algorithm,True,True,True,True,3,3,False,1,1,False,0,0,0,0,n/a,0,0,n/a
+thesis_004,exact_match,18,21,Design Principles,Design Principles,True,True,True,True,3.1,3.1,False,2,2,False,108,106,3,106,2.83%,7,670,1.04%
+thesis_004,exact_match,19,22,The Five-Dimension Rubric,The Five-Dimension Rubric,True,True,True,True,3.2,3.2,False,2,2,False,175,174,3,174,1.72%,24,1063,2.26%
+thesis_004,exact_match,20,23,LLM-Judge Implementation,LLM-Judge Implementation,True,True,True,True,3.3,3.3,False,1,2,True,91,91,0,91,0.00%,2,565,0.35%
+thesis_004,exact_match,21,24,Score-Driven Refine Loop,Score-Driven Refine Loop,True,True,True,True,3.4,3.4,False,1,1,False,134,133,2,133,1.50%,1,782,0.13%
+thesis_004,exact_match,22,25,The Hallucination Bridge for Action Agents,The Hallucination Bridge for Action Agents,True,True,True,True,3.5,3.5,False,1,1,False,139,139,0,139,0.00%,0,904,0.00%
+thesis_004,exact_match,23,26,Implementation Details,Implementation Details,True,True,True,True,4,4,False,2,1,True,0,0,0,0,n/a,0,0,n/a
+thesis_004,exact_match,24,27,Technology Stack,Technology Stack,True,True,True,True,4.1,4.1,False,3,1,True,57,57,0,57,0.00%,0,339,0.00%
+thesis_004,exact_match,25,28,LLM Configuration,LLM Configuration,True,True,True,True,4.2,4.2,False,3,1,True,63,63,0,63,0.00%,0,379,0.00%
+thesis_004,exact_match,26,29,OpenHands SDK Integration,OpenHands SDK Integration,True,True,True,True,4.3,4.3,False,3,1,True,113,113,0,113,0.00%,0,764,0.00%
+thesis_004,exact_match,27,30,Engineering Migrations,Engineering Migrations,True,True,True,True,4.4,4.4,False,2,1,True,96,96,0,96,0.00%,0,583,0.00%
+thesis_004,exact_match,28,31,Experimental Methodology,Experimental Methodology,True,True,True,True,5,5,False,1,1,False,0,0,0,0,n/a,0,0,n/a
+thesis_004,exact_match,29,32,Three-Condition Design,Three-Condition Design,True,True,True,True,5.1,5.1,False,1,1,False,176,230,54,230,23.48%,326,1410,23.12%
+thesis_004,exact_match,30,33,Five Controlled Sweeps,Five Controlled Sweeps,True,True,True,True,5.2,5.2,False,1,1,False,118,116,16,116,13.79%,90,740,12.16%
+thesis_004,exact_match,31,34,Dataset,Dataset,True,True,True,True,5.3,5.3,False,1,1,False,202,66,136,66,206.06%,827,463,178.62%
+thesis_004,exact_match,32,37,Results,Results,True,True,True,True,6,6,False,1,1,False,0,0,0,0,n/a,0,0,n/a
+thesis_004,exact_match,33,38,"Phase 1: Conditions A, B, C at Threshold 0.70","Phase 1: Conditions A, B, C at Threshold 0.70",True,True,True,True,6.1,6.1,False,1,2,True,222,222,15,222,6.76%,70,1130,6.19%
+thesis_004,exact_match,34,39,Threshold Sensitivity: Condition B,Threshold Sensitivity: Condition B,True,True,True,True,6.2,6.2,False,1,2,True,407,406,1,406,0.25%,13,2140,0.61%
+thesis_004,exact_match,35,40,Threshold Sensitivity: Condition C,Threshold Sensitivity: Condition C,True,True,True,True,6.3,6.3,False,1,3,True,279,262,19,262,7.25%,120,1426,8.42%
+thesis_004,exact_match,36,41,Judge Separation: Reviewer Value vs Generator Quality,Judge Separation: Reviewer Value vs Generator Quality,True,True,True,True,6.4,6.4,False,1,2,True,241,241,8,241,3.32%,63,1283,4.91%
+thesis_004,exact_match,37,42,Summary of All Sweeps,Summary of All Sweeps,True,True,True,True,6.5,6.5,False,1,4,True,94,94,0,94,0.00%,0,327,0.00%
+thesis_004,exact_match,38,43,Discussion,Discussion,True,True,True,True,7,7,False,1,1,False,0,0,0,0,n/a,0,0,n/a
+thesis_004,exact_match,39,44,The Refine Loop as a Score Floor,The Refine Loop as a Score Floor,True,True,True,True,7.1,7.1,False,1,4,True,152,150,3,150,2.00%,7,889,0.79%
+thesis_004,exact_match,40,45,Threshold Calibration Is Architecture-Dependent,Threshold Calibration Is Architecture-Dependent,True,True,True,True,7.2,7.2,False,1,4,True,125,125,0,125,0.00%,0,791,0.00%
+thesis_004,exact_match,41,46,Reviewer Contribution and Generator Quality,Reviewer Contribution and Generator Quality,True,True,True,True,7.3,7.3,False,2,3,True,129,129,3,129,2.33%,25,800,3.12%
+thesis_004,exact_match,42,47,Bimodality in Condition C,Bimodality in Condition C,True,True,True,True,7.4,7.4,False,2,2,False,225,109,116,109,106.42%,780,666,117.12%
+thesis_004,exact_match,43,49,Conclusions,Conclusions,True,True,True,True,8,8,False,1,2,True,217,216,4,216,1.85%,17,1336,1.27%
+thesis_004,exact_match,44,50,Summary,Summary,True,True,True,True,9,9,False,1,2,True,163,163,0,163,0.00%,0,1131,0.00%
+thesis_004,exact_match,45,51,Bibliography,Bibliography,True,True,True,True,10,10,False,1,2,True,418,418,0,418,0.00%,0,2514,0.00%
+thesis_004,marker_only,,1,,Ministry of Science and Higher,False,False,False,False,,,,,3,,,,,,,,,
+thesis_004,marker_only,,2,,Education of the Russian Federation,False,False,False,False,,,,,3,,,,,,,,,
+thesis_004,marker_only,,3,,ITMO University,False,False,False,False,,,,,3,,,,,,,,,
+thesis_004,marker_only,,35,,Metrics,False,False,False,False,,5.4,,,2,,,,,,,,,
+thesis_004,marker_only,,36,,Hardware and Infrastructure,False,False,False,False,,5.5,,,2,,,,,,,,,
+thesis_004,marker_only,,48,,Limitations,False,False,False,False,,7.5,,,2,,,,,,,,,
+thesis_005,exact_match,1,1,TABLE OF CONTENTS,TABLE OF CONTENTS,True,True,True,True,,,False,1,2,True,2308,214,2094,214,978.50%,14369,1224,1173.94%
+thesis_005,exact_match,2,6,Survey of the Large Language Models,Survey of the Large Language Models,True,True,True,True,1.1,1.1,False,3,2,True,981,960,27,960,2.81%,134,6549,2.05%
+thesis_005,exact_match,3,7,Prompt Optimization Problem Formalization,Prompt Optimization Problem Formalization,True,True,True,True,1.2,1.2,False,3,2,True,2117,2037,122,2037,5.99%,614,13225,4.64%
+thesis_005,exact_match,4,8,Automatic Prompt Engineering Methods,Automatic Prompt Engineering Methods,True,True,True,True,1.3,1.3,False,3,2,True,896,74,822,74,1110.81%,5055,535,944.86%
+thesis_005,exact_match,5,10,Automatic Meta-Prompt Generation Methods,Automatic Meta-Prompt Generation Methods,True,True,True,True,1.3.2,1.3.2,False,4,2,True,740,740,0,740,0.00%,2,4817,0.04%
+thesis_005,exact_match,6,11,Strategic Search and Replanning Methods,Strategic Search and Replanning Methods,True,True,True,True,1.3.3,1.3.3,False,4,2,True,565,565,0,565,0.00%,1,3690,0.03%
+thesis_005,exact_match,7,12,Conclusion on Related Work,Conclusion on Related Work,True,True,True,True,1.4,1.4,False,3,2,True,293,285,9,285,3.16%,53,1980,2.68%
+thesis_005,exact_match,8,14,Problem Statement,Problem Statement,True,True,True,True,2.1,2.1,False,3,2,True,286,282,4,282,1.42%,21,1816,1.16%
+thesis_005,exact_match,9,16,OPRO: Optimization by Prompting,OPRO: Optimization by Prompting,True,True,True,True,2.2.1,2.2.1,False,4,3,True,545,537,10,537,1.86%,42,3307,1.27%
+thesis_005,exact_match,10,17,CriSPO: Critique-Suggestion Prompt Optimization,CriSPO: Critique-Suggestion Prompt Optimization,True,True,True,True,2.2.2,2.2.2,False,4,2,True,515,514,2,514,0.39%,1,3413,0.03%
+thesis_005,exact_match,11,18,CriSPO-AST: Automatic Suffix Tuning,CriSPO-AST: Automatic Suffix Tuning,True,True,True,True,2.2.3,2.2.3,False,4,2,True,451,447,5,447,1.12%,29,2822,1.03%
+thesis_005,exact_match,12,19,From Baselines to the Multi-Metric Optimization Problem,From Baselines to the Multi-Metric Optimization Problem,True,True,True,True,2.3,2.3,False,3,1,True,1391,1380,31,1380,2.25%,182,8603,2.12%
+thesis_005,exact_match,13,20,Research Hypotheses,Research Hypotheses,True,True,True,True,2.4,2.4,False,3,2,True,309,309,0,309,0.00%,0,2044,0.00%
+thesis_005,exact_match,14,21,Design Rationale and Scope,Design Rationale and Scope,True,True,True,True,2.5,2.5,False,3,2,True,843,838,7,838,0.84%,29,5435,0.53%
+thesis_005,exact_match,15,23,Proposed Method,Proposed Method,True,True,True,True,3.1,3.1,False,3,2,True,557,528,47,528,8.90%,284,3203,8.87%
+thesis_005,exact_match,16,24,Optimization Procedure,Optimization Procedure,True,True,True,True,3.2,3.2,False,3,2,True,747,726,52,726,7.16%,255,4507,5.66%
+thesis_005,exact_match,17,25,Multi-Metric Ranking,Multi-Metric Ranking,True,True,True,True,3.3,3.3,False,3,2,True,345,345,0,345,0.00%,1,2143,0.05%
+thesis_005,exact_match,18,26,Implementation Details,Implementation Details,True,True,True,True,3.4,3.4,False,1,2,True,421,421,0,421,0.00%,0,2735,0.00%
+thesis_005,exact_match,19,27,Discussion and Limitations,Discussion and Limitations,True,True,True,True,3.5,3.5,False,3,2,True,695,691,4,691,0.58%,14,4479,0.31%
+thesis_005,exact_match,20,28,Summary of the Proposed Method,Summary of the Proposed Method,True,True,True,True,3.6,3.6,False,3,2,True,211,208,3,208,1.44%,21,1290,1.63%
+thesis_005,exact_match,21,30,Experimental Setup,Experimental Setup,True,True,True,True,4.1,4.1,False,3,2,True,1374,1367,14,1367,1.02%,90,9016,1.00%
+thesis_005,exact_match,22,31,Experimental Results,Experimental Results,True,True,True,True,4.2,4.2,False,3,2,True,1941,1936,67,1936,3.46%,185,11918,1.55%
+thesis_005,exact_match,23,32,Discussion and Summary of Findings,Discussion and Summary of Findings,True,True,True,True,4.3,4.3,False,3,2,True,3642,777,2866,777,368.85%,19691,4884,403.17%
+thesis_005,exact_match,24,36,Meta-Prompt Specifications,Meta-Prompt Specifications,True,True,True,True,,,False,3,2,True,1511,81,1432,81,1767.90%,9913,610,1625.08%
+thesis_005,marker_only,,2,,TERMS AND DEFINITIONS,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,3,,ABBREVIATIONS,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,4,,INTRODUCTION,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,5,,RELATED WORK,False,False,False,False,,1,,,2,,,,,,,,,
+thesis_005,marker_only,,9,,Heuristic Meta-Prompt Methods,False,False,False,False,,1.3.1,,,2,,,,,,,,,
+thesis_005,marker_only,,13,,MULTI-OBJECTIVE RECEPTIVE AUTOMATIC SUFFIX TUNING,False,False,False,False,,2,,,2,,,,,,,,,
+thesis_005,marker_only,,15,,Baseline Methods,False,False,False,False,,2.2,,,3,,,,,,,,,
+thesis_005,marker_only,,22,,FRAMEWORK IMPLEMENTATION,False,False,False,False,,3,,,2,,,,,,,,,
+thesis_005,marker_only,,29,,EXPERIMENTAL STUDY,False,False,False,False,,4,,,2,,,,,,,,,
+thesis_005,marker_only,,33,,CONCLUSION,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,34,,REFERENCES,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,35,,APPENDIX A,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,37,,Your goals:,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,38,,Output format:,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,39,,Evaluate:,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,40,,Return:,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,41,,Base Prompts,False,False,False,False,,,,,2,,,,,,,,,
+thesis_005,marker_only,,42,,"Optimized Prompts, Results, and Computational Environment",False,False,False,False,,,,,2,,,,,,,,,
+thesis_006,exact_match,1,1,ОПРЕДЕЛЕНИЯ,ОПРЕДЕЛЕНИЯ,True,True,True,True,,,False,1,2,True,302,302,0,302,0.00%,0,2635,0.00%
+thesis_006,exact_match,2,2,ОБОЗНАЧЕНИЯ И СОКРАЩЕНИЯ,ОБОЗНАЧЕНИЯ И СОКРАЩЕНИЯ,True,True,True,True,,,False,1,2,True,389,50,341,50,682.00%,2712,417,650.36%
+thesis_006,exact_match,3,4,ВВЕДЕНИЕ,ВВЕДЕНИЕ,True,True,True,True,,,False,1,2,True,855,857,4,857,0.47%,11,7747,0.14%
+thesis_006,exact_match,4,5,Анализ предметной области и архитектура разработанной системы,Анализ предметной области и архитектура разработанной системы,True,True,True,True,1,1,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_006,exact_match,5,6,Корпоративная среда разработки и предпосылки,Корпоративная среда разработки и предпосылки,True,True,True,True,1.1,1.1,False,2,2,False,209,209,0,209,0.00%,1,1852,0.05%
+thesis_006,exact_match,6,7,Архитектура и реализация группы микросервисов,Архитектура и реализация группы микросервисов,True,True,True,True,1.2,1.2,False,2,3,True,0,0,0,0,n/a,0,0,n/a
+thesis_006,exact_match,7,8,Общая архитектура решения,Общая архитектура решения,True,True,True,True,1.2.1,1.2.1,False,3,3,False,244,248,149,248,60.08%,1124,2077,54.12%
+thesis_006,exact_match,8,9,Архитектурный паттерн: мультиагентный граф состояний,Архитектурный паттерн: мультиагентный граф состояний,True,True,True,True,1.2.2,1.2.2,False,2,1,True,158,158,0,158,0.00%,4,1316,0.30%
+thesis_006,exact_match,9,10,Сервис автоматизированного ревью кода,Сервис автоматизированного ревью кода,True,True,True,True,1.2.3,1.2.3,False,2,3,True,357,357,100,357,28.01%,718,2846,25.23%
+thesis_006,exact_match,10,11,Сервис детекции использования платформенных компонентов,Сервис детекции использования платформенных компонентов,True,True,True,True,1.2.4,1.2.4,False,2,2,False,364,366,123,366,33.61%,971,3212,30.23%
+thesis_006,exact_match,11,12,Сервис каталога функциональных компонентов,Сервис каталога функциональных компонентов,True,True,True,True,1.2.5,1.2.5,False,2,2,False,89,726,668,726,92.01%,5545,6117,90.65%
+thesis_006,mistral_only,12,,"3TaII aHaJIIN3a (analysis). 3TaII aHaJIIN3a peaJIIN3OBaH KaK map-reduce KOHBeIep IIO qaJIaM peIO3HTOpHc ITepaTHBbIM IocJIoHbIM yIy6JIeHNEM, YTO Heo6XoIIMO IJIa IIpoeKTOB H3 50-150 TbICrY cTpOK KoJa: o6pa6oTaTb peIO3HTOpHc IeJIHKOM B OJHOM o6paIeHHN K J3bIKOBOH MoJeJIH HeBO3MOJHO H3-3a OgrpaHnueHHn Ha IJIInHy KOHTeKCTa. JIoRnuecka cxema IIpNBedeHa Ha pnc. 4.",,False,False,False,False,,,,1,,,,,,,,,,
+thesis_006,mistral_only,13,,IcnoJIb3yEmbIe IaTTePbI IocTpoEHnI aReHTbIX cHCTeM,,False,False,False,False,1.2.6,,,1,,,,,,,,,,
+thesis_006,exact_match,14,14,Механизмы аудита в разработанной системе,Механизмы аудита в разработанной системе,True,True,True,True,1.3,1.3,False,2,2,False,132,132,0,132,0.00%,0,1098,0.00%
+thesis_006,exact_match,15,15,Механизмы унификации в разработанной системе,Механизмы унификации в разработанной системе,True,True,True,True,1.4,1.4,False,2,2,False,235,235,0,235,0.00%,0,1849,0.00%
+thesis_006,exact_match,16,16,Применяемые подходы к оценке качества автоматической разметки и их ограничения,Применяемые подходы к оценке качества автоматической разметки и их ограничения,True,True,True,True,1.5,1.5,False,2,2,False,201,201,4,201,1.99%,31,1625,1.91%
+thesis_006,exact_match,17,17,Обзор смежных подходов к тестированию конвейеров на основе БЯМ,Обзор смежных подходов к тестированию конвейеров на основе БЯМ,True,True,True,True,1.6,1.6,False,2,2,False,57,57,10,57,17.54%,85,494,17.21%
+thesis_006,mistral_only,18,,Приименене 60Льших язбковьх мОделak ka K aHHOta-TOPOB,,False,False,False,False,1.6.1,,,1,,,,,,,,,,
+thesis_006,exact_match,19,19,Модели-оценщики и систематические смещения,Модели-оценщики и систематические смещения,True,True,True,True,1.6.2,1.6.2,False,2,2,False,342,340,4,340,1.18%,2,2770,0.07%
+thesis_006,exact_match,20,20,Ансамблевые методы агрегации,Ансамблевые методы агрегации,True,True,True,True,1.6.3,1.6.3,False,2,4,True,240,239,2,239,0.84%,1,2026,0.05%
+thesis_006,exact_match,21,21,Метрики согласия аннотаторов и метрики качества кластеризации,Метрики согласия аннотаторов и метрики качества кластеризации,True,True,True,True,1.6.4,1.6.4,False,2,3,True,480,484,112,484,23.14%,561,4015,13.97%
+thesis_006,mistral_only,22,,1.7.Постановka 3aДачи проектирования,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_006,exact_match,23,23,Проектирование функциональности подсистемы аудита и унификации,Проектирование функциональности подсистемы аудита и унификации,True,True,True,True,2,2,False,2,1,True,57,57,0,57,0.00%,0,518,0.00%
+thesis_006,exact_match,24,24,Требования к подсистеме аудита и унификации,Требования к подсистеме аудита и унификации,True,True,True,True,2.1,2.1,False,2,2,False,0,0,0,0,n/a,0,0,n/a
+thesis_006,exact_match,25,25,Функциональные требования,Функциональные требования,True,True,True,True,2.1.1,2.1.1,False,3,3,False,178,178,0,178,0.00%,2,1460,0.14%
+thesis_006,exact_match,26,26,Нефункциональные требования,Нефункциональные требования,True,True,True,True,2.1.2,2.1.2,False,2,3,True,109,109,0,109,0.00%,0,883,0.00%
+thesis_006,exact_match,27,27,Предлагаемые изменения в структуре системы,Предлагаемые изменения в структуре системы,True,True,True,True,2.2,2.2,False,2,3,True,324,325,174,325,53.54%,1084,2838,38.20%
+thesis_006,mistral_only,28,,2.3.ПpeДлaraeMbIe H3MeHeHnB JIoRnKe pa6oTbI cnCTeMbI,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_006,exact_match,29,29,Концептуальная схема версионирования,Концептуальная схема версионирования,True,True,True,True,2.3.1,2.3.1,False,2,4,True,134,134,0,134,0.00%,0,1139,0.00%
+thesis_006,exact_match,30,30,Правила сопоставимости результатов между выпусками,Правила сопоставимости результатов между выпусками,True,True,True,True,2.3.2,2.3.2,False,2,2,False,188,191,6,191,3.14%,53,1679,3.16%
+thesis_006,exact_match,31,31,Выводы по проектированию подсистемы аудита и унификации,Выводы по проектированию подсистемы аудита и унификации,True,True,True,True,2.4,2.4,False,2,2,False,75,75,0,75,0.00%,0,739,0.00%
+thesis_006,mistral_only,32,,Pa3pa6oTka MeToIOJIoTHn TeCTnpoBaHnI TOUHOCTN,,False,False,False,False,3,,,1,,,,,,,,,,
+thesis_006,mistral_only,33,,CoCTaB KOHTypOB TeCTnpoBaHnI,,False,False,False,False,3.1,,,1,,,,,,,,,,
+thesis_006,exact_match,34,34,Состав метрик,Состав метрик,True,True,True,True,3.2,3.2,False,2,2,False,504,485,65,485,13.40%,514,3476,14.79%
+thesis_006,exact_match,35,35,Правила проведения тестирования,Правила проведения тестирования,True,True,True,True,3.3,3.3,False,2,2,False,121,121,0,121,0.00%,0,1047,0.00%
+thesis_006,exact_match,36,36,Обеспечение отслеживаемости влияния изменений,Обеспечение отслеживаемости влияния изменений,True,True,True,True,3.4,3.4,False,2,2,False,175,175,4,175,2.29%,26,1494,1.74%
+thesis_006,exact_match,37,37,Выводы по разработке методологии тестирования точности,Выводы по разработке методологии тестирования точности,True,True,True,True,3.5,3.5,False,2,2,False,89,89,0,89,0.00%,1,781,0.13%
+thesis_006,exact_match,38,38,Реализация инфраструктуры отслеживаемости и экспериментальная проверка,Реализация инфраструктуры отслеживаемости и экспериментальная проверка,True,True,True,True,4,4,False,1,2,True,59,59,0,59,0.00%,0,544,0.00%
+thesis_006,exact_match,39,39,Воспроизведение эксперимента в системе наблюдаемости,Воспроизведение эксперимента в системе наблюдаемости,True,True,True,True,4.1,4.1,False,2,2,False,257,257,0,257,0.00%,0,2125,0.00%
+thesis_006,exact_match,40,40,Ограничения и обобщаемость методологии,Ограничения и обобщаемость методологии,True,True,True,True,4.2,4.2,False,2,2,False,1061,1051,24,1051,2.28%,153,8180,1.87%
+thesis_006,mistral_only,41,,Эмпирическая проверка контуров D₁ и D₂ на трёх моделях-кандидатах,,False,False,False,False,4.3,,,2,,,,,,,,,,
+thesis_006,exact_match,42,42,Апробация результатов работы в производственной среде,Апробация результатов работы в производственной среде,True,True,True,True,4.4,4.4,False,2,2,False,296,295,2,295,0.68%,3,2668,0.11%
+thesis_006,exact_match,43,43,Применимость методологии и обобщаемость на смежные задачи,Применимость методологии и обобщаемость на смежные задачи,True,True,True,True,4.5,4.5,False,2,2,False,222,222,1,222,0.45%,4,1995,0.20%
+thesis_006,exact_match,44,44,Выводы по реализации и экспериментальной проверке,Выводы по реализации и экспериментальной проверке,True,True,True,True,4.6,4.6,False,2,2,False,15,148,133,148,89.86%,1074,1200,89.50%
+thesis_006,exact_match,45,45,ЗАКЛЮЧЕНИЕ,ЗАКЛЮЧЕНИЕ,True,True,True,True,,,False,1,2,True,2396,479,1917,479,400.21%,12935,4221,306.44%
+thesis_006,marker_only,,3,,СОДЕРЖАНИЕ,False,False,False,False,,,,,2,,,,,,,,,
+thesis_006,marker_only,,13,,Используемые паттерны построения агентных систем,False,False,False,False,,1.2.6,,,2,,,,,,,,,
+thesis_006,marker_only,,18,,Применение больших языковых моделей как аннотаторов,False,False,False,False,,1.6.1,,,2,,,,,,,,,
+thesis_006,marker_only,,22,,Постановка задачи проектирования,False,False,False,False,,1.7,,,3,,,,,,,,,
+thesis_006,marker_only,,28,,Предлагаемые изменения в логике работы системы,False,False,False,False,,2.3,,,1,,,,,,,,,
+thesis_006,marker_only,,32,,Разработка методологии тестирования точности,False,False,False,False,,3,,,2,,,,,,,,,
+thesis_006,marker_only,,33,,Состав контуров тестирования,False,False,False,False,,3.1,,,2,,,,,,,,,
+thesis_006,marker_only,,41,,Эмпирическая проверка контуров $D1$ и $D2$ на трёх моделях-кандидатах,False,False,False,False,,4.3,,,2,,,,,,,,,
+thesis_006,marker_only,,46,,СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ,False,False,False,False,,,,,2,,,,,,,,,
+thesis_007,mistral_only,1,,Список сокращений и условных обозначений,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_007,exact_match,2,3,ВВЕДЕНИЕ,ВВЕДЕНИЕ,True,True,True,True,,,False,1,2,True,871,868,8,868,0.92%,14,7423,0.19%
+thesis_007,exact_match,3,4,Обзор литературы,Обзор литературы,True,True,True,True,1,1,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_007,exact_match,4,5,Многоагентные системы на основе больших языковых моделей,Многоагентные системы на основе больших языковых моделей,True,True,True,True,1.1,1.1,False,2,2,False,421,421,0,421,0.00%,0,3571,0.00%
+thesis_007,exact_match,5,6,Многоагентные системы с предзаданной структурой взаимодействия,Многоагентные системы с предзаданной структурой взаимодействия,True,True,True,True,1.2,1.2,False,2,2,False,315,314,2,314,0.64%,1,2667,0.04%
+thesis_007,exact_match,6,7,Автоматическая генерация MAS: оптимизация и поиск,Автоматическая генерация MAS: оптимизация и поиск,True,True,True,True,1.3,1.3,False,2,2,False,415,415,0,415,0.00%,0,3272,0.00%
+thesis_007,exact_match,7,8,Zero-shot и обучаемые генераторы,Zero-shot и обучаемые генераторы,True,True,True,True,1.4,1.4,False,2,2,False,335,340,235,340,69.12%,1856,2754,67.39%
+thesis_007,exact_match,8,9,Стратегия генерации как объект алгоритмической селекции,Стратегия генерации как объект алгоритмической селекции,True,True,True,True,1.5,1.5,False,2,2,False,341,339,4,339,1.18%,31,2820,1.10%
+thesis_007,exact_match,9,10,Методология,Методология,True,True,True,True,2,2,False,2,4,True,0,0,0,0,n/a,0,0,n/a
+thesis_007,exact_match,10,11,Постановка задачи автоматической генерации MAS,Постановка задачи автоматической генерации MAS,True,True,True,True,2.1,2.1,False,3,4,True,457,455,4,455,0.88%,79,3545,2.23%
+thesis_007,exact_match,11,12,Стратегия кодогенерации многоагентного конвейера,Стратегия кодогенерации многоагентного конвейера,True,True,True,True,2.2,2.2,False,2,2,False,268,268,0,268,0.00%,0,2109,0.00%
+thesis_007,exact_match,12,13,Стратегия декларативной генерации DAG многоагентной системы,Стратегия декларативной генерации DAG многоагентной системы,True,True,True,True,2.3,2.3,False,2,1,True,308,306,3,306,0.98%,21,2413,0.87%
+thesis_007,exact_match,13,14,Принцип многоуровневой валидации кодогенерации,Принцип многоуровневой валидации кодогенерации,True,True,True,True,2.4,2.4,False,2,3,True,229,229,1,229,0.44%,3,1895,0.16%
+thesis_007,exact_match,14,15,Программная реализация,Программная реализация,True,True,True,True,3,3,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_007,mistral_only,15,,Кодогенерационная система: семиступенчатый конвейер с валидацией,,False,False,False,False,3.1,,,2,,,,,,,,,,
+thesis_007,exact_match,16,17,Декларативная система: двухстадийная генерация графа агентов,Декларативная система: двухстадийная генерация графа агентов,True,True,True,True,3.2,3.2,False,2,2,False,609,612,10,612,1.63%,77,4881,1.58%
+thesis_007,exact_match,17,18,Обобщённый механизм исправления ошибок исполнения,Обобщённый механизм исправления ошибок исполнения,True,True,True,True,3.3,3.3,False,2,2,False,501,498,9,498,1.81%,54,4206,1.28%
+thesis_007,exact_match,18,19,Интеграция инструментов и языковых моделей,Интеграция инструментов и языковых моделей,True,True,True,True,3.4,3.4,False,2,2,False,486,485,7,485,1.44%,17,3828,0.44%
+thesis_007,exact_match,19,20,Экспериментальное исследование,Экспериментальное исследование,True,True,True,True,4,4,False,1,4,True,0,0,0,0,n/a,0,0,n/a
+thesis_007,exact_match,20,21,Протокол экспериментов,Протокол экспериментов,True,True,True,True,4.1,4.1,False,2,3,True,337,336,2,336,0.60%,1,2588,0.04%
+thesis_007,exact_match,21,22,Кодогенерационная система на бенчмарке GAIA,Кодогенерационная система на бенчмарке GAIA,True,True,True,True,4.2,4.2,False,2,2,False,340,340,0,340,0.00%,0,2459,0.00%
+thesis_007,exact_match,22,23,Декларативная система на наборах поиска и рассуждения,Декларативная система на наборах поиска и рассуждения,True,True,True,True,4.3,4.3,False,2,1,True,0,0,0,0,n/a,0,0,n/a
+thesis_007,exact_match,23,24,Поиск по документам: HotpotQA и FinanceBench,Поиск по документам: HotpotQA и FinanceBench,True,True,True,True,4.3.1,4.3.1,False,3,1,True,828,880,380,880,43.18%,1931,5387,35.85%
+thesis_007,mistral_only,24,,"PaccyJdeHne: GSM8K, MATH, HumanEval, MultiArith",,False,False,False,False,4.3.2,,,1,,,,,,,,,,
+thesis_007,exact_match,25,26,Взаимодействие стратегии и задачи,Взаимодействие стратегии и задачи,True,True,True,True,4.4,4.4,False,2,2,False,1030,72,958,72,1330.56%,6657,571,1165.85%
+thesis_007,exact_match,26,28,ЗАКЛЮЧЕНИЕ,ЗАКЛЮЧЕНИЕ,True,True,True,True,,,False,1,2,True,640,638,10,638,1.57%,74,5393,1.37%
+thesis_007,exact_match,27,29,СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ,СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ,True,True,True,True,,,False,1,2,True,1145,1201,70,1201,5.83%,240,7893,3.04%
+thesis_007,marker_only,,1,,СОДЕРЖАНИЕ,False,False,False,False,,,,,2,,,,,,,,,
+thesis_007,marker_only,,2,,"<span id=""page-2-0""></span>Список сокращений и условных обозначений",False,False,False,False,,,,,2,,,,,,,,,
+thesis_007,marker_only,,16,,"<span id=""page-0-2""></span>3.1 Кодогенерационная система: семиступенчатый конвейер с валидацией",False,False,False,False,,,,,2,,,,,,,,,
+thesis_007,marker_only,,25,,"Рассуждение: GSM8K, MATH, HumanEval, MultiArith",False,False,False,False,,4.3.2,,,2,,,,,,,,,
+thesis_007,marker_only,,27,,Рассматриваются пять стратегий:,False,False,False,False,,,,,2,,,,,,,,,
+thesis_008,exact_match,1,1,СОДЕРЖАНИЕ,СОДЕРЖАНИЕ,True,True,True,True,,,False,1,2,True,509,509,0,509,0.00%,140,3000,4.67%
+thesis_008,mistral_only,2,,Список сокращений и условных обозначений,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_008,exact_match,3,3,ВВЕДЕНИЕ,ВВЕДЕНИЕ,True,True,True,True,,,False,1,2,True,744,531,219,531,41.24%,1786,4496,39.72%
+thesis_008,exact_match,4,5,Обзор литературы,Обзор литературы,True,True,True,True,1,1,False,1,3,True,0,0,0,0,n/a,0,0,n/a
+thesis_008,exact_match,5,6,Мультиагентные системы на основе больших языковых моделей,Мультиагентные системы на основе больших языковых моделей,True,True,True,True,1.1,1.1,False,2,1,True,289,286,12,286,4.20%,46,2382,1.93%
+thesis_008,exact_match,6,7,Структурная оптимизация мультиагентных систем,Структурная оптимизация мультиагентных систем,True,True,True,True,1.2,1.2,False,2,3,True,49,49,0,49,0.00%,0,402,0.00%
+thesis_008,exact_match,7,8,LLM как эволюционный оператор,LLM как эволюционный оператор,True,True,True,True,1.2.1,1.2.1,False,2,2,False,293,293,2,293,0.68%,4,2455,0.16%
+thesis_008,exact_match,8,9,Графовая оптимизация мультиагентных систем,Графовая оптимизация мультиагентных систем,True,True,True,True,1.2.2,1.2.2,False,2,1,True,354,354,11,354,3.11%,33,2825,1.17%
+thesis_008,exact_match,9,10,Итеративное уточнение,Итеративное уточнение,True,True,True,True,1.2.3,1.2.3,False,2,3,True,91,91,0,91,0.00%,0,742,0.00%
+thesis_008,exact_match,10,11,Оптимизация промптов,Оптимизация промптов,True,True,True,True,1.3,1.3,False,2,2,False,68,68,0,68,0.00%,0,589,0.00%
+thesis_008,exact_match,11,12,Базовые подходы к оптимизации промптов,Базовые подходы к оптимизации промптов,True,True,True,True,1.3.1,1.3.1,False,3,4,True,165,165,0,165,0.00%,0,1348,0.00%
+thesis_008,exact_match,12,13,Программные фреймворки оптимизации промптов,Программные фреймворки оптимизации промптов,True,True,True,True,1.3.2,1.3.2,False,2,1,True,195,195,1,195,0.51%,1,1695,0.06%
+thesis_008,exact_match,13,14,Рефлексивная эволюция промптов: GEPA,Рефлексивная эволюция промптов: GEPA,True,True,True,True,1.3.3,1.3.3,False,2,3,True,100,100,0,100,0.00%,0,781,0.00%
+thesis_008,exact_match,14,15,Оптимизация промптов в мультиагентных системах,Оптимизация промптов в мультиагентных системах,True,True,True,True,1.3.4,1.3.4,False,2,4,True,454,462,172,462,37.23%,965,3520,27.41%
+thesis_008,exact_match,15,16,Оценка качества мультиагентных систем и LLM-as-Judge,Оценка качества мультиагентных систем и LLM-as-Judge,True,True,True,True,1.4,1.4,False,2,2,False,67,66,4,66,6.06%,7,488,1.43%
+thesis_008,exact_match,16,17,LLM-as-Judge: подходы и ограничения,LLM-as-Judge: подходы и ограничения,True,True,True,True,1.4.1,1.4.1,False,2,2,False,162,162,2,162,1.23%,6,1261,0.48%
+thesis_008,exact_match,17,18,LLM-судья как суррогатная функция приспособленности в эволюционной оптимизации,LLM-судья как суррогатная функция приспособленности в эволюционной оптимизации,True,True,True,True,1.4.2,1.4.2,False,2,2,False,334,333,4,333,1.20%,6,2654,0.23%
+thesis_008,exact_match,18,19,Ансамбль специализированных судей (AutoPumpkin) как использованный инструмент,Ансамбль специализированных судей (AutoPumpkin) как использованный инструмент,True,True,True,True,1.4.3,1.4.3,False,2,2,False,205,205,3,205,1.46%,9,1442,0.62%
+thesis_008,exact_match,19,20,Выводы по главе,Выводы по главе,True,True,True,True,1.5,1.5,False,2,2,False,457,455,11,455,2.42%,25,3509,0.71%
+thesis_008,mistral_only,20,,MeToIOJIoRn,,False,False,False,False,2,,,1,,,,,,,,,,
+thesis_008,mistral_only,21,,IocTaHOBKn 3aJaU OITHMn3aIIN,,False,False,False,False,2.1,,,1,,,,,,,,,,
+thesis_008,exact_match,22,23,Структурная оптимизация в zero-shot сценарии,Структурная оптимизация в zero-shot сценарии,True,True,True,True,2.1.1,2.1.1,False,2,4,True,271,267,14,267,5.24%,128,2007,6.38%
+thesis_008,exact_match,23,24,Оптимизация промптов в сценарии с учителем,Оптимизация промптов в сценарии с учителем,True,True,True,True,2.1.2,2.1.2,False,2,3,True,204,202,4,202,1.98%,53,1404,3.77%
+thesis_008,exact_match,24,25,Эволюционный метод структурной оптимизации мультиагентной системы с LLM-судьёй,Эволюционный метод структурной оптимизации мультиагентной системы с LLM-судьёй,True,True,True,True,2.2,2.2,False,2,1,True,41,41,0,41,0.00%,0,303,0.00%
+thesis_008,exact_match,25,26,Общая схема эволюционного цикла,Общая схема эволюционного цикла,True,True,True,True,2.2.1,2.2.1,False,2,2,False,326,325,10,325,3.08%,64,2380,2.69%
+thesis_008,exact_match,26,27,Представление кандидата и операторы вариации,Представление кандидата и операторы вариации,True,True,True,True,2.2.2,2.2.2,False,2,2,False,366,361,19,361,5.26%,153,2745,5.57%
+thesis_008,exact_match,27,28,LLM как эволюционный оператор,LLM как эволюционный оператор,True,True,True,True,2.2.3,2.2.3,False,2,2,False,374,371,23,371,6.20%,80,3016,2.65%
+thesis_008,exact_match,28,29,LLM-судья как функция приспособленности,LLM-судья как функция приспособленности,True,True,True,True,2.2.4,2.2.4,False,2,2,False,602,535,249,535,46.54%,1519,4113,36.93%
+thesis_008,exact_match,29,30,Учёт стоимости вызовов,Учёт стоимости вызовов,True,True,True,True,2.2.5,2.2.5,False,2,2,False,359,337,26,337,7.72%,103,2570,4.01%
+thesis_008,exact_match,30,31,Метод итеративной регенерации мультиагентной системы с накоплением обратной связи,Метод итеративной регенерации мультиагентной системы с накоплением обратной связи,True,True,True,True,2.3,2.3,False,2,2,False,94,94,1,94,1.06%,3,686,0.44%
+thesis_008,exact_match,31,32,Общая схема итерационного процесса,Общая схема итерационного процесса,True,True,True,True,2.3.1,2.3.1,False,2,2,False,273,270,57,270,21.11%,449,1854,24.22%
+thesis_008,mistral_only,32,,CnHnI o6paTHoI cBra3n I erO poJIb B IINKJIe,,False,False,False,False,2.3.2,,,1,,,,,,,,,,
+thesis_008,exact_match,33,34,Метод оптимизации промптов агентов мультиагентной системы на основе рефлексивной эволюции,Метод оптимизации промптов агентов мультиагентной системы на основе рефлексивной эволюции,True,True,True,True,2.4,2.4,False,2,2,False,276,275,7,275,2.55%,17,2025,0.84%
+thesis_008,exact_match,34,35,Представление кандидата,Представление кандидата,True,True,True,True,2.4.1,2.4.1,False,2,2,False,267,264,10,264,3.79%,35,2020,1.73%
+thesis_008,exact_match,35,36,Сбор трасс и рефлексивная критика,Сбор трасс и рефлексивная критика,True,True,True,True,2.4.2,2.4.2,False,2,2,False,237,230,16,230,6.96%,70,1684,4.16%
+thesis_008,exact_match,36,37,Мутация промптов,Мутация промптов,True,True,True,True,2.4.3,2.4.3,False,2,2,False,216,208,9,208,4.33%,33,1559,2.12%
+thesis_008,exact_match,37,38,Селекция по Парето-фронту,Селекция по Парето-фронту,True,True,True,True,2.4.4,2.4.4,False,2,1,True,226,215,14,215,6.51%,84,1671,5.03%
+thesis_008,exact_match,38,39,Место метода в архитектуре FEDOT.MAS,Место метода в архитектуре FEDOT.MAS,True,True,True,True,2.4.5,2.4.5,False,2,1,True,228,228,8,228,3.51%,30,1800,1.67%
+thesis_008,exact_match,39,40,Выводы по главе,Выводы по главе,True,True,True,True,2.5,2.5,False,2,3,True,470,470,6,470,1.28%,28,3443,0.81%
+thesis_008,exact_match,40,41,Программная реализация,Программная реализация,True,True,True,True,3,3,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_008,exact_match,41,42,Обзор реализации,Обзор реализации,True,True,True,True,3.1,3.1,False,2,1,True,198,202,13,202,6.44%,44,1504,2.93%
+thesis_008,exact_match,42,43,Реализация эволюционного метода в AutoMAS,Реализация эволюционного метода в AutoMAS,True,True,True,True,3.2,3.2,False,2,3,True,48,48,0,48,0.00%,0,337,0.00%
+thesis_008,exact_match,43,44,Архитектура модулей,Архитектура модулей,True,True,True,True,3.2.1,3.2.1,False,2,2,False,370,364,93,364,25.55%,586,2899,20.21%
+thesis_008,mistral_only,44,,KJIIOueBbIe HHTepfeiCbI n fOpMaTbI daHHbIX,,False,False,False,False,3.2.2,,,1,,,,,,,,,,
+thesis_008,exact_match,45,46,Инженерные решения,Инженерные решения,True,True,True,True,3.2.3,3.2.3,False,2,2,False,449,448,4,448,0.89%,24,3469,0.69%
+thesis_008,exact_match,46,47,Реализация итеративной регенерации в AutoMAS,Реализация итеративной регенерации в AutoMAS,True,True,True,True,3.3,3.3,False,2,2,False,416,414,6,414,1.45%,37,3141,1.18%
+thesis_008,exact_match,47,48,Реализация оптимизатора в FEDOT.MAS,Реализация оптимизатора в FEDOT.MAS,True,True,True,True,3.4,3.4,False,2,2,False,49,49,0,49,0.00%,0,347,0.00%
+thesis_008,exact_match,48,49,Модуль fedotmas.optimize и интерфейс оптимизатора,Модуль fedotmas.optimize и интерфейс оптимизатора,True,True,True,True,3.4.1,3.4.1,False,2,2,False,433,422,117,422,27.73%,787,3404,23.12%
+thesis_008,exact_match,49,50,Реализация InstructionMutator,Реализация InstructionMutator,True,True,True,True,3.4.2,3.4.2,False,2,2,False,245,248,13,248,5.24%,46,2015,2.28%
+thesis_008,exact_match,50,51,"Состояние, кэш и Парето-архив","Состояние, кэш и Парето-архив",True,True,True,True,3.4.3,3.4.3,False,2,4,True,332,331,9,331,2.72%,59,2591,2.28%
+thesis_008,exact_match,51,52,Выводы по главе,Выводы по главе,True,True,True,True,3.5,3.5,False,2,4,True,265,268,4,268,1.49%,47,2083,2.26%
+thesis_008,exact_match,52,53,Экспериментальное исследование,Экспериментальное исследование,True,True,True,True,4,4,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_008,exact_match,53,54,Обзор экспериментального исследования,Обзор экспериментального исследования,True,True,True,True,4.1,4.1,False,2,2,False,157,157,1,157,0.64%,3,1128,0.27%
+thesis_008,exact_match,54,55,Эксперименты с эволюционным методом структурной оптимизации,Эксперименты с эволюционным методом структурной оптимизации,True,True,True,True,4.2,4.2,False,2,1,True,58,58,0,58,0.00%,2,385,0.52%
+thesis_008,exact_match,55,56,Бенчмарк и метрики,Бенчмарк и метрики,True,True,True,True,4.2.1,4.2.1,False,3,2,True,198,198,2,198,1.01%,4,1424,0.28%
+thesis_008,exact_match,56,57,Постановка экспериментов,Постановка экспериментов,True,True,True,True,4.2.2,4.2.2,False,2,2,False,202,193,10,193,5.18%,40,1359,2.94%
+thesis_008,exact_match,57,58,Результаты,Результаты,True,True,True,True,4.2.3,4.2.3,False,2,2,False,253,253,52,253,20.55%,292,1457,20.04%
+thesis_008,mistral_only,58,,O6cyKdHne,,False,False,False,False,4.2.4,,,1,,,,,,,,,,
+thesis_008,exact_match,59,60,Эксперименты с методом итеративной регенерации,Эксперименты с методом итеративной регенерации,True,True,True,True,4.3,4.3,False,2,1,True,64,64,0,64,0.00%,0,407,0.00%
+thesis_008,exact_match,60,61,Постановка экспериментов,Постановка экспериментов,True,True,True,True,4.3.1,4.3.1,False,2,4,True,199,198,7,198,3.54%,42,1353,3.10%
+thesis_008,exact_match,61,62,Результаты,Результаты,True,True,True,True,4.3.2,4.3.2,False,2,3,True,287,286,4,286,1.40%,19,1605,1.18%
+thesis_008,exact_match,62,59,Обсуждение,Обсуждение,True,True,False,False,4.3.3,4.2.4,True,2,2,False,322,381,361,381,94.75%,2310,3028,76.29%
+thesis_008,exact_match,63,64,Эксперименты с оптимизацией промптов в FEDOT.MAS,Эксперименты с оптимизацией промптов в FEDOT.MAS,True,True,True,True,4.4,4.4,False,2,2,False,74,74,0,74,0.00%,0,492,0.00%
+thesis_008,exact_match,64,65,Бенчмарки и метрики,Бенчмарки и метрики,True,True,True,True,4.4.1,4.4.1,False,2,1,True,222,222,0,222,0.00%,0,1655,0.00%
+thesis_008,exact_match,65,66,Постановка экспериментов,Постановка экспериментов,True,True,True,True,4.4.2,4.4.2,False,2,2,False,204,196,9,196,4.59%,46,1405,3.27%
+thesis_008,exact_match,66,67,Результаты,Результаты,True,True,True,True,4.4.3,4.4.3,False,2,2,False,388,386,26,386,6.74%,151,2137,7.07%
+thesis_008,mistral_only,67,,O6cyKdHne,,False,False,False,False,4.4.4,,,1,,,,,,,,,,
+thesis_008,exact_match,68,69,Выводы по главе,Выводы по главе,True,True,True,True,4.5,4.5,False,2,2,False,445,439,10,439,2.28%,48,2829,1.70%
+thesis_008,exact_match,69,70,ЗАКЛЮЧЕНИЕ,ЗАКЛЮЧЕНИЕ,True,True,True,True,,,False,1,2,True,660,657,13,657,1.98%,26,5013,0.52%
+thesis_008,exact_match,70,71,СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ,СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ,True,True,True,True,,,False,1,2,True,1306,1362,62,1362,4.55%,241,8989,2.68%
+thesis_008,marker_only,,2,,"<span id=""page-3-0""></span>Список сокращений и условных обозначений",False,False,False,False,,,,,2,,,,,,,,,
+thesis_008,marker_only,,4,,"Положения, выносимые на защиту:",False,False,False,False,,,,,3,,,,,,,,,
+thesis_008,marker_only,,21,,Методология,False,False,False,False,,2,,,2,,,,,,,,,
+thesis_008,marker_only,,22,,Постановки задач оптимизации,False,False,False,False,,2.1,,,2,,,,,,,,,
+thesis_008,marker_only,,33,,Сигнал обратной связи и его роль в цикле,False,False,False,False,,2.3.2,,,2,,,,,,,,,
+thesis_008,marker_only,,45,,Ключевые интерфейсы и форматы данных,False,False,False,False,,3.2.2,,,2,,,,,,,,,
+thesis_008,marker_only,,63,,Обсуждение,False,False,False,False,,4.3.3,,,2,,,,,,,,,
+thesis_008,marker_only,,68,,Обсуждение,False,False,False,False,,4.4.4,,,4,,,,,,,,,
+thesis_009,exact_match,1,4,ВВЕДЕНИЕ,ВВЕДЕНИЕ,True,True,True,True,,,False,1,2,True,909,843,97,843,11.51%,808,7364,10.97%
+thesis_009,exact_match,2,6,ОБЗОР ПРЕДМЕТНОЙ ОБЛАСТИ,ОБЗОР ПРЕДМЕТНОЙ ОБЛАСТИ,True,True,True,True,1,1,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_009,exact_match,3,7,Прогнозирование динамики заболеваемости ОРВИ: современные подходы,Прогнозирование динамики заболеваемости ОРВИ: современные подходы,True,True,True,True,1.1,1.1,False,2,2,False,1342,1953,722,1953,36.97%,3094,13168,23.50%
+thesis_009,exact_match,4,8,Физически-информированные нейронные сети (PINN) в эпидемиологии,Физически-информированные нейронные сети (PINN) в эпидемиологии,True,True,True,True,1.2,1.2,False,2,2,False,1249,1234,147,1234,11.91%,1036,10084,10.27%
+thesis_009,exact_match,5,9,Большие языковые модели и их применение в научных задачах,Большие языковые модели и их применение в научных задачах,True,True,True,True,1.3,1.3,False,2,2,False,1149,1147,24,1147,2.09%,145,9543,1.52%
+thesis_009,exact_match,6,10,Интеграция экспертных знаний в прогностические модели,Интеграция экспертных знаний в прогностические модели,True,True,True,True,1.4,1.4,False,2,2,False,496,494,9,494,1.82%,73,4305,1.70%
+thesis_009,exact_match,7,11,Выводы по главе,Выводы по главе,True,True,True,True,1.5,1.5,False,2,2,False,277,275,12,275,4.36%,62,2468,2.51%
+thesis_009,exact_match,8,12,МЕТОДЫ ИНТЕГРАЦИИ ЭКСПЕРТНЫХ ЗНАНИЙ В PINN С ИСПОЛЬЗОВАНИЕМ LLM,МЕТОДЫ ИНТЕГРАЦИИ ЭКСПЕРТНЫХ ЗНАНИЙ В PINN С ИСПОЛЬЗОВАНИЕМ LLM,True,True,True,True,2,2,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_009,exact_match,9,13,Постановка задачи и общая схема,Постановка задачи и общая схема,True,True,True,True,2.1,2.1,False,2,2,False,213,213,0,213,0.00%,0,1791,0.00%
+thesis_009,exact_match,10,14,Физически-информированная нейронная сеть,Физически-информированная нейронная сеть,True,True,True,True,2.2,2.2,False,2,2,False,438,751,319,751,42.48%,2043,5461,37.41%
+thesis_009,exact_match,11,15,Подход 1: модификация функции потерь PINN,Подход 1: модификация функции потерь PINN,True,True,True,True,2.3,2.3,False,2,2,False,310,310,5,310,1.61%,46,2487,1.85%
+thesis_009,exact_match,12,16,Классификация экспертных комментариев и правила модификации,Классификация экспертных комментариев и правила модификации,True,True,True,True,2.3.1,2.3.1,False,2,2,False,467,475,16,475,3.37%,9,3823,0.24%
+thesis_009,exact_match,13,17,Генерация модифицированной функции потерь через LLM,Генерация модифицированной функции потерь через LLM,True,True,True,True,2.3.2,2.3.2,False,2,2,False,408,254,155,254,61.02%,1228,2028,60.55%
+thesis_009,exact_match,14,20,Общая архитектура системы,Общая архитектура системы,True,True,True,True,2.4.2,2.4.2,False,2,2,False,360,354,6,354,1.69%,32,2875,1.11%
+thesis_009,exact_match,15,21,Выводы по главе,Выводы по главе,True,True,True,True,2.5,2.5,False,2,2,False,233,233,0,233,0.00%,0,2003,0.00%
+thesis_009,exact_match,16,22,ЭКСПЕРИМЕНТАЛЬНАЯ ОЦЕНКА РАЗРАБОТАННЫХ МЕТОДОВ,ЭКСПЕРИМЕНТАЛЬНАЯ ОЦЕНКА РАЗРАБОТАННЫХ МЕТОДОВ,True,True,True,True,3,3,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_009,exact_match,17,23,Постановка эксперимента,Постановка эксперимента,True,True,True,True,3.1,3.1,False,2,2,False,213,480,280,480,58.33%,2433,3978,61.16%
+thesis_009,mistral_only,18,,Метрики точности,,False,False,False,False,,,,2,,,,,,,,,,
+thesis_009,mistral_only,19,,Критерии валидации,,False,False,False,False,,,,2,,,,,,,,,,
+thesis_009,exact_match,20,24,Калибровка базовой PINN,Калибровка базовой PINN,True,True,True,True,3.2,3.2,False,2,2,False,521,521,6,521,1.15%,46,3552,1.30%
+thesis_009,exact_match,21,25,Результаты первого подхода: модификация функции потерь,Результаты первого подхода: модификация функции потерь,True,True,True,True,3.3,3.3,False,2,2,False,242,603,361,603,59.87%,2892,4779,60.51%
+thesis_009,mistral_only,22,,Примеры модификации прогнозов. Каждый результат взаимодействия с системой может быть отнесен к одной из трех категорий.,,False,False,False,False,,,,2,,,,,,,,,,
+thesis_009,mistral_only,23,,Успешный результат,,False,False,False,False,,,,3,,,,,,,,,,
+thesis_009,exact_match,24,26,Результаты второго подхода: модификация параметров,Результаты второго подхода: модификация параметров,True,True,True,True,3.4,3.4,False,2,2,False,109,109,0,109,0.00%,0,682,0.00%
+thesis_009,exact_match,25,27,ОБСУЖДЕНИЕ РЕЗУЛЬТАТОВ,ОБСУЖДЕНИЕ РЕЗУЛЬТАТОВ,True,True,True,True,4,4,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_009,exact_match,26,28,Интерпретация результатов первого подхода,Интерпретация результатов первого подхода,True,True,True,True,4.1,4.1,False,2,2,False,386,381,21,381,5.51%,100,3024,3.31%
+thesis_009,exact_match,27,29,Интерпретация результатов второго подхода,Интерпретация результатов второго подхода,True,True,True,True,4.2,4.2,False,2,2,False,247,247,6,247,2.43%,47,1961,2.40%
+thesis_009,exact_match,28,30,Сравнительный анализ подходов,Сравнительный анализ подходов,True,True,True,True,4.3,4.3,False,2,2,False,2541,314,2295,314,730.89%,16608,2693,616.71%
+thesis_009,marker_only,,1,,СОДЕРЖАНИЕ,False,False,False,False,,,,,2,,,,,,,,,
+thesis_009,marker_only,,2,,СПИСОК СОКРАЩЕНИЙ И УСЛОВНЫХ ОБОЗНАЧЕНИЙ,False,False,False,False,,,,,2,,,,,,,,,
+thesis_009,marker_only,,3,,термины и определения,False,False,False,False,,,,,2,,,,,,,,,
+thesis_009,marker_only,,5,,"Положения, выносимые на защиту:",False,False,False,False,,,,,2,,,,,,,,,
+thesis_009,marker_only,,18,,Подход 2: модификация эпидемиологических параметров PINN,False,False,False,False,,2.4,,,2,,,,,,,,,
+thesis_009,marker_only,,19,,Мотивация перехода от модификации функции потерь к модификации параметров,False,False,False,False,,2.4.1,,,2,,,,,,,,,
+thesis_009,marker_only,,31,,Ограничения исследования,False,False,False,False,,4.4,,,2,,,,,,,,,
+thesis_009,marker_only,,32,,Направления дальнейших исследований,False,False,False,False,,4.5,,,2,,,,,,,,,
+thesis_009,marker_only,,33,,ЗАКЛЮЧЕНИЕ,False,False,False,False,,,,,2,,,,,,,,,
+thesis_009,marker_only,,34,,СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ,False,False,False,False,,,,,2,,,,,,,,,
+thesis_010,exact_match,1,1,CONTENTS,CONTENTS,True,True,True,True,,,False,1,2,True,244,248,4,248,1.61%,153,1306,11.72%
+thesis_010,exact_match,2,2,INTRODUCTION,INTRODUCTION,True,True,True,True,,,False,1,2,True,680,679,2,679,0.29%,1,4516,0.02%
+thesis_010,mistral_only,3,,Chapter 1 Related Work,,False,False,False,False,,,,1,,,,,,,,,,
+thesis_010,exact_match,4,4,Large Language Models and Factual Knowledge in Parameters,Large Language Models and Factual Knowledge in Parameters,True,True,True,True,1.1,1.1,False,3,2,True,764,760,9,760,1.18%,75,4806,1.56%
+thesis_010,exact_match,5,5,Knowledge Editing,Knowledge Editing,True,True,True,True,1.2,1.2,False,2,2,False,841,1137,445,1137,39.14%,2323,6659,34.89%
+thesis_010,mistral_only,6,,Locality.,,False,False,False,False,,,,4,,,,,,,,,,
+thesis_010,mistral_only,7,,Forgetting.,,False,False,False,False,,,,4,,,,,,,,,,
+thesis_010,exact_match,8,6,Continual Learning,Continual Learning,True,True,True,True,1.3,1.3,False,3,2,True,697,693,13,693,1.88%,64,4621,1.38%
+thesis_010,exact_match,9,7,Main Types of Knowledge Editing Methods,Main Types of Knowledge Editing Methods,True,True,True,True,1.4,1.4,False,3,4,True,144,144,0,144,0.00%,0,888,0.00%
+thesis_010,exact_match,10,8,Fine-tuning-based methods,Fine-tuning-based methods,True,True,True,True,1.4.1,1.4.1,False,4,2,True,428,429,7,429,1.63%,46,2559,1.80%
+thesis_010,exact_match,11,9,Meta-learning and hypernetwork methods,Meta-learning and hypernetwork methods,True,True,True,True,1.4.2,1.4.2,False,4,1,True,220,220,0,220,0.00%,0,1337,0.00%
+thesis_010,exact_match,12,10,Locate-and-edit methods,Locate-and-edit methods,True,True,True,True,1.4.3,1.4.3,False,4,3,True,274,273,2,273,0.73%,1,1685,0.06%
+thesis_010,exact_match,13,11,Memory-based and retrieval-based methods,Memory-based and retrieval-based methods,True,True,True,True,1.4.4,1.4.4,False,1,2,True,511,859,351,859,40.86%,2251,5477,41.10%
+thesis_010,mistral_only,14,,Summary of method families,,False,False,False,False,1.4.5,,,1,,,,,,,,,,
+thesis_010,exact_match,15,12,CHAPTER 2. APPROACH FOR CATASTROPHIC FORGETTING MITIGATION,CHAPTER 2. APPROACH FOR CATASTROPHIC FORGETTING MITIGATION,True,True,True,True,,,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_010,exact_match,16,13,Baseline Method: WISE,Baseline Method: WISE,True,True,True,True,2.1,2.1,False,2,2,False,549,543,25,543,4.60%,110,3282,3.35%
+thesis_010,exact_match,17,14,Persistent Adam,Persistent Adam,True,True,True,True,2.2,2.2,False,1,2,True,547,530,44,530,8.30%,188,3092,6.08%
+thesis_010,exact_match,18,15,Reasons why persistence may help,Reasons why persistence may help,True,True,True,True,2.2.1,2.2.1,False,4,2,True,739,710,82,710,11.55%,312,4274,7.30%
+thesis_010,exact_match,19,16,Integration with WISE,Integration with WISE,True,True,True,True,2.2.2,2.2.2,False,4,2,True,369,350,39,350,11.14%,173,2093,8.27%
+thesis_010,exact_match,20,17,Joint optimization,Joint optimization,True,True,True,True,2.3,2.3,False,3,2,True,564,548,36,548,6.57%,182,3221,5.65%
+thesis_010,exact_match,21,18,Conclusion,Conclusion,True,True,True,True,2.4,2.4,False,1,1,False,525,508,38,508,7.48%,156,3183,4.90%
+thesis_010,exact_match,22,19,CHAPTER 3. IMPLEMENTATION DETAILS,CHAPTER 3. IMPLEMENTATION DETAILS,True,True,True,True,,,False,1,1,False,0,0,0,0,n/a,0,0,n/a
+thesis_010,exact_match,23,20,Code Implementation,Code Implementation,True,True,True,True,3.1,3.1,False,2,1,True,97,97,0,97,0.00%,0,704,0.00%
+thesis_010,exact_match,24,21,Data Preparation,Data Preparation,True,True,True,True,3.2,3.2,False,2,1,True,179,179,0,179,0.00%,0,1121,0.00%
+thesis_010,exact_match,25,22,Experimental Protocol,Experimental Protocol,True,True,True,True,3.3,3.3,False,2,1,True,966,958,46,958,4.80%,240,4150,5.78%
+thesis_010,exact_match,26,23,Hardware and Precision,Hardware and Precision,True,True,True,True,3.4,3.4,False,3,2,True,468,466,3,466,0.64%,69,2933,2.35%
+thesis_010,exact_match,27,24,Conclusion,Conclusion,True,True,True,True,3.5,3.5,False,3,4,True,174,174,0,174,0.00%,0,1247,0.00%
+thesis_010,exact_match,28,25,CHAPTER 4. EXPERIMENTS,CHAPTER 4. EXPERIMENTS,True,True,True,True,,,False,1,2,True,0,0,0,0,n/a,0,0,n/a
+thesis_010,exact_match,29,26,Data,Data,True,True,True,True,4.1,4.1,False,2,2,False,226,226,0,226,0.00%,0,1382,0.00%
+thesis_010,exact_match,30,27,Models,Models,True,True,True,True,4.2,4.2,False,2,4,True,324,326,47,326,14.42%,266,2058,12.93%
+thesis_010,exact_match,31,28,Persisted Adam experiments,Persisted Adam experiments,True,True,True,True,4.3,4.3,False,1,1,False,845,899,56,899,6.23%,369,4335,8.51%
+thesis_010,exact_match,32,29,Forgetting,Forgetting,True,True,True,True,4.3.1,4.3.1,False,1,2,True,830,879,52,879,5.92%,331,4426,7.48%
+thesis_010,exact_match,33,30,Updates at important parameters,Updates at important parameters,True,True,True,True,4.3.2,4.3.2,False,1,2,True,884,861,75,861,8.71%,335,5202,6.44%
+thesis_010,exact_match,34,31,Second-moments overlap with important weights,Second-moments overlap with important weights,True,True,True,True,4.3.3,4.3.3,False,2,2,False,696,682,38,682,5.57%,200,3765,5.31%
+thesis_010,exact_match,35,32,Adam moments ablation,Adam moments ablation,True,True,True,True,4.3.4,4.3.4,False,1,2,True,295,290,16,290,5.52%,49,1813,2.70%
+thesis_010,exact_match,36,33,Persistence and learning rate warm-up,Persistence and learning rate warm-up,True,True,True,True,4.3.5,4.3.5,False,1,2,True,266,266,0,266,0.00%,4,1646,0.24%
+thesis_010,exact_match,37,34,Persistence applied to other methods,Persistence applied to other methods,True,True,True,True,4.3.6,4.3.6,False,1,2,True,1579,11895,10443,11895,87.79%,39635,46352,85.51%
+thesis_010,exact_match,38,35,Joint optimization results,Joint optimization results,True,True,True,True,4.4,4.4,False,2,2,False,2477,2474,161,2474,6.51%,614,10713,5.73%
+thesis_010,exact_match,39,36,Joint optimization fault analysis,Joint optimization fault analysis,True,True,True,True,4.4.1,4.4.1,False,1,2,True,810,801,10,801,1.25%,59,5125,1.15%
+thesis_010,exact_match,40,37,Effects of joint optimization size,Effects of joint optimization size,True,True,True,True,4.4.2,4.4.2,False,1,2,True,470,469,2,469,0.43%,69,2748,2.51%
+thesis_010,exact_match,41,38,Conclusion,Conclusion,True,True,True,True,4.5,4.5,False,3,2,True,264,262,4,262,1.53%,10,1813,0.55%
+thesis_010,exact_match,42,39,CONCLUSION,CONCLUSION,True,True,True,True,,,False,1,2,True,656,656,0,656,0.00%,1,4426,0.02%
+thesis_010,exact_match,43,40,REFERENCES,REFERENCES,True,True,True,True,,,False,1,2,True,1353,1367,19,1367,1.39%,185,9120,2.03%
+thesis_010,marker_only,,3,,CHAPTER 1. RELATED WORK,False,False,False,False,,,,,2,,,,,,,,,
