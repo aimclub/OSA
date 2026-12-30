@@ -91,10 +91,12 @@ def test_parse_paper_cli_exports_a_rebuildable_graph(tmp_path, monkeypatch, caps
     responses = [{"success": True, "bbox_idx": 0, "result": '{"text":"Methods"}'}]
     if partial:
         extractor.get_bboxes.return_value.extend([{"name": "plain text", "page_num": 1} for _ in range(2)])
-        responses.extend([
-            {"success": False, "bbox_idx": 1, "error": "timeout"},
-            {"success": True, "bbox_idx": 2, "result": "[]"},
-        ])
+        responses.extend(
+            [
+                {"success": False, "bbox_idx": 1, "error": "timeout"},
+                {"success": True, "bbox_idx": 2, "result": "[]"},
+            ]
+        )
     describer.process_all_bboxes_async = AsyncMock(return_value=responses)
     describer.parse_json = json.loads
     describe = Mock(return_value=describer)
