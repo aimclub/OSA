@@ -75,7 +75,8 @@ def test_options_from_model_settings_ignores_placeholder_values():
     assert options.conf_threshold == pytest.approx(0.15)
 
 
-def test_parse_paper_cli_exports_a_rebuildable_graph(tmp_path, monkeypatch):
+@pytest.mark.parametrize("partial", [False, True])
+def test_parse_paper_cli_exports_a_rebuildable_graph(tmp_path, monkeypatch, capsys, partial):
     source = tmp_path / "paper.pdf"
     source.touch()
     config = tmp_path / "paper-parser.toml"
@@ -87,8 +88,15 @@ def test_parse_paper_cli_exports_a_rebuildable_graph(tmp_path, monkeypatch):
     extractor.get_bboxes.return_value = [{"name": "title", "page_num": 1, "image_bytes": "example crop"}]
     monkeypatch.setattr(pipeline, "LayoutExtractor", Mock(return_value=extractor))
     describer = Mock()
-    describer.process_all_bboxes_async = AsyncMock(return_value=[{"success": True, "bbox_idx": 0, "result": "{}"}])
-    describer.parse_json.return_value = {"text": "Methods", "description": ""}
+    responses = [{"success": True, "bbox_idx": 0, "result": '{"text":"Methods"}'}]
+    if partial:
+        extractor.get_bboxes.return_value.extend([{"name": "plain text", "page_num": 1} for _ in range(2)])
+        responses.extend([
+            {"success": False, "bbox_idx": 1, "error": "timeout"},
+            {"success": True, "bbox_idx": 2, "result": "[]"},
+        ])
+    describer.process_all_bboxes_async = AsyncMock(return_value=responses)
+    describer.parse_json = json.loads
     describe = Mock(return_value=describer)
     monkeypatch.setattr(pipeline, "ImageDescription", describe)
 
@@ -105,7 +113,10 @@ def test_parse_paper_cli_exports_a_rebuildable_graph(tmp_path, monkeypatch):
             str(destination),
         ],
     )
-    assert main() == 0
+    assert main() == (2 if partial else 0)
+    captured = capsys.readouterr()
+    assert captured.out.strip() == str(destination / "graph.json")
+    assert ("partial: described 1/3" if partial else "complete: described 1/1") in captured.err
     assert describe.call_args.kwargs["model_name"] == "vision-test"
     extractor.close.assert_called_once_with()
     assert (destination / "document.md").read_text(encoding="utf-8") == "## Methods"
@@ -192,3 +203,30 @@ def test_graph_preserves_cross_page_references_and_renders_caption_once():
     markdown = pipeline.PaperParsingPipeline.linearize(graph)
     assert "[Figure] Measured values. Figure 7. Results." in markdown
     assert markdown.count("Figure 7. Results.") == 1
+
+
+def test_nearby_bullets_and_heading_remain_separate_from_figure(monkeypatch):
+    from osa_tool.operations.analysis.repository_validation.paper_parsing import doc_layout
+
+    monkeypatch.setattr(doc_layout, "hf_hub_download", Mock())
+    monkeypatch.setattr(doc_layout, "YOLOv10", Mock())
+    extractor = doc_layout.LayoutExtractor()
+    extractor.doc_path = "paper.pdf"
+    extractor.encode_image = Mock(return_value="crop")
+    extractor._merge_related_bboxes = Mock()
+    bullets = "• weight-based SAC2 [54]"
+    extractor.bbox_json = [
+        {"name": name, "page_num": 0, "box": {"x1": 0, "x2": 200, "y1": y1, "y2": y2}, "text": text}
+        for name, y1, y2, text in [
+            ("plain text", 0, 10, bullets),
+            ("title", 11, 19, "Methods"),
+            ("figure", 20, 220, "FIGURE 8. Influence"),
+            ("figure_caption", 221, 230, ""),
+        ]
+    ]
+    report = extractor._process_bbox_results()
+    assert report[2]["captions"] == [3]
+    assert report[3]["ignore"]
+    markdown = pipeline.PaperParsingPipeline.linearize(pipeline.build_document_graph(report))
+    assert bullets in markdown.split("\n\n")
+    assert "## Methods" in markdown.split("\n\n")

@@ -60,23 +60,11 @@ class LayoutExtractor:
             9: "formula_caption",
         }
 
-        self.label_mapping = {
-            "figure_caption": "figure",
-            "table_caption": "table",
-            "table_footnote": "table",
-            "formula_caption": "isolate_formula",
-        }
-
         self.doc_path = None
         # Set by get_bboxes(): a PageStore for PDFs, left empty for single images
         # so the description stage skips the full-page context, as before.
         self.pages = []
         self.bbox_json = []
-
-        # Parts concatenation related
-        self.captions = []
-        self.specific_elems = []
-        self.relevant_pairs = []
 
     def get_bboxes(
         self,
@@ -124,9 +112,6 @@ class LayoutExtractor:
         self.close()
         self.doc_path = doc_path
         self.bbox_json = []
-        self.captions = []
-        self.specific_elems = []
-        self.relevant_pairs = []
 
         if self.doc_path.lower().endswith(".pdf"):
             self.pages = PageStore.from_pdf(
@@ -407,42 +392,29 @@ class LayoutExtractor:
         )
 
     def _find_closest_bboxes(self):
-        """Find related bboxes based on label_mapping and cosine similarity
-        of centroids.
-        """
-        for i in range(len(self.bbox_json)):
-            if self.bbox_json[i]["name"] in self.label_mapping:
-                self.captions.append(self.bbox_json[i])
-                self.bbox_json[i]["ignore"] = True  # because it'll be concatenated
-            elif self.bbox_json[i]["name"] in self.label_mapping.values():
-                self.specific_elems.append(self.bbox_json[i])
+        """Fold only matched detector captions. Unmatched captions still need OCR."""
 
-        for caption_id, caption in enumerate(self.captions):
-            max_similarity = -1
-            closest_elem_id = None
+        def region(elem):
+            box = elem["box"]
+            return elem["page_num"], box["x1"], box["y1"], box["x2"], box["y2"]
 
-            for elem_id, elem in enumerate(self.specific_elems):
-                if elem["name"] != self.label_mapping[caption["name"]]:
-                    continue
+        matched = set()
+        for caption in self.bbox_json:
+            if caption["name"] not in doc_geometry.CAPTION_TARGETS or caption.get("ignore"):
+                continue
+            target = doc_geometry.caption_target(caption, self.bbox_json)
+            if target is None or region(caption) in matched:
+                continue
+            self._record_caption_link(caption, self.bbox_json[target])
+            caption["ignore"] = True
+            matched.add(region(caption))
 
-                if elem["page_num"] != caption["page_num"]:
-                    continue
-
-                similarity = paper_utils.cosine_similarity(caption["centroid"], elem["centroid"])
-
-                if similarity > max_similarity:
-                    max_similarity = similarity
-                    closest_elem_id = elem_id
-
-            if closest_elem_id is not None:
-                self.relevant_pairs.append(
-                    {
-                        "caption_id": caption_id,
-                        "element_id": closest_elem_id,
-                        "similarity": max_similarity,
-                    }
-                )
-                self._record_caption_link(caption, self.specific_elems[closest_elem_id])
+        # A crop can be detected twice with different labels. Only suppress
+        # exact duplicates of a matched caption, never nearby paragraphs.
+        for elem in self.bbox_json:
+            if elem["name"] in ("plain text", "title") or elem["name"] in doc_geometry.CAPTION_TARGETS:
+                if region(elem) in matched:
+                    elem["ignore"] = True
 
     @staticmethod
     def _record_caption_link(caption: dict, element: dict) -> None:
@@ -462,18 +434,12 @@ class LayoutExtractor:
 
     def _merge_related_bboxes(self):
         """Method to merge related pairs of bboxes, which are found with _find_closest_bboxes."""
-        for pair in self.relevant_pairs:
-            caption_id = pair["caption_id"]
-            element_id = pair["element_id"]
-
-            try:
-                part1 = paper_utils.readb64(eval(self.captions[caption_id]["image_bytes"]))
-            except SyntaxError:
-                part1 = paper_utils.readb64(self.captions[caption_id]["image_bytes"])
-            try:
-                part2 = paper_utils.readb64(eval(self.specific_elems[element_id]["image_bytes"]))
-            except SyntaxError:
-                part2 = paper_utils.readb64(self.specific_elems[element_id]["image_bytes"])
+        for caption in self.bbox_json:
+            if caption.get("caption_for") is None:
+                continue
+            element = self.bbox_json[caption["caption_for"]]
+            part1 = paper_utils.readb64(paper_utils.to_base64_str(caption["image_bytes"]))
+            part2 = paper_utils.readb64(paper_utils.to_base64_str(element["image_bytes"]))
 
             height1, width1 = part1.shape[:2]
             height2, width2 = part2.shape[:2]
@@ -488,9 +454,7 @@ class LayoutExtractor:
 
             merged_parts = cv2.vconcat([part1, part2])
 
-            # rewrite the specific element with merged
-            changed_id = self.specific_elems[element_id]["bbox_idx"]
-            self.bbox_json[changed_id]["image_bytes"] = paper_utils.encode_bbox(merged_parts)
+            element["image_bytes"] = paper_utils.encode_bbox(merged_parts)
 
     def _merge_adjacent_plain_texts(self, bboxes: list = None, distance_ratio: float = 0.18, abs_gap_px: int = 18):
         """Merge vertically adjacent text fragments of the *same* kind.

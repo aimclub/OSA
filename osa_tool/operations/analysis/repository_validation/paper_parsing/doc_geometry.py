@@ -38,6 +38,78 @@ def distance(a: Tuple[float, float], b: Tuple[float, float]) -> float:
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
 
+CAPTION_TARGETS = {
+    "figure_caption": "figure",
+    "table_caption": "table",
+    "table_footnote": "table",
+    "formula_caption": "isolate_formula",
+}
+
+
+def _caption_cost(kind: str, cap: dict, box: dict) -> Optional[float]:
+    """Rank nearby boxes in page units. Lower is better, None means out of range."""
+    width, height = box["x2"] - box["x1"], box["y2"] - box["y1"]
+    cw, ch = cap["x2"] - cap["x1"], cap["y2"] - cap["y1"]
+    if min(width, height, cw, ch) <= 0:
+        return None
+
+    # As in the original surrounding-box search, scale the search margin
+    # with the target. Allow two caption heights for small diagrams.
+    margin = max(0.1 * max(width, height), 2 * ch)
+    x_overlap = min(box["x2"], cap["x2"]) - max(box["x1"], cap["x1"])
+    y_overlap = min(box["y2"], cap["y2"]) - max(box["y1"], cap["y1"])
+    if x_overlap < 0.5 * min(width, cw):
+        # Equation numbers often sit in the margin alongside the formula.
+        if kind == "formula_caption" and y_overlap >= 0.5 * min(height, ch) and -x_overlap <= width / 2:
+            return max(0, -x_overlap)
+        return None
+
+    gap = max(0, -y_overlap)
+    if gap > margin:
+        return None
+    # Captions between stacked targets can be closer to the wrong one.
+    # Prefer the conventional side by one caption height, without requiring it.
+    below = cap["y1"] + cap["y2"] >= box["y1"] + box["y2"]
+    wrong_side = (kind == "table_caption" and below) or (kind in ("figure_caption", "table_footnote") and not below)
+    alignment = abs(cap["x1"] + cap["x2"] - box["x1"] - box["x2"]) / 2
+    return gap + (ch if wrong_side else 0) + 0.1 * alignment
+
+
+def caption_target(caption: dict, elements: List[dict]) -> Optional[int]:
+    """Find a same-page, same-kind target for a detector-labelled caption."""
+    kind = caption.get("name")
+    if kind not in CAPTION_TARGETS:
+        return None
+    candidates = [
+        (idx, elem)
+        for idx, elem in enumerate(elements)
+        if elem.get("name") == CAPTION_TARGETS[kind]
+        and elem.get("page_num", 0) == caption.get("page_num", 0)
+        and is_content(elem)
+    ]
+    costs = []
+    for idx, elem in candidates:
+        if caption.get("box") and elem.get("box"):
+            cost = _caption_cost(kind, caption["box"], elem["box"])
+            if cost is not None:
+                costs.append((cost, idx))
+    if costs:
+        best = min(costs)[0]
+        winners = [idx for cost, idx in costs if cost == best]
+        return winners[0] if len(winners) == 1 else None
+    # Legacy reports may have only centroids. Never bypass a rejected
+    # surrounding-box search when both sides have geometry.
+    if caption.get("box") and any(elem.get("box") for _, elem in candidates):
+        return None
+    if len(candidates) == 1:
+        return candidates[0][0]
+    if caption.get("centroid"):
+        distances = [(distance(centroid(caption), centroid(e)), i) for i, e in candidates if e.get("centroid")]
+        if distances:
+            return min(distances)[1]
+    return None
+
+
 def reading_order_key(elem: dict) -> Tuple[float, float]:
     """Top-to-bottom, left-to-right sort key *within a single column*.
 

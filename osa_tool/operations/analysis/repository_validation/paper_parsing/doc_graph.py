@@ -6,6 +6,7 @@ from typing import Dict, List, Optional, Tuple
 from osa_tool.utils.logger import logger
 
 from osa_tool.operations.analysis.repository_validation.paper_parsing.doc_geometry import (
+    caption_target,
     centroid as _centroid,
     compute_reading_order_ranks,
     distance as _distance,
@@ -216,57 +217,22 @@ def _build_caption_edges(
     nodes: Dict[str, dict],
     edges: List[dict],
 ) -> None:
-    """Link caption elements to the figure / table / formula they belong to.
-
-    Structural parsing already resolves this: when ``LayoutExtractor`` folds a
-    caption into its element's crop it records the pairing as ``caption_for``.
-    That decision is authoritative — it is the one the VLM actually saw, since
-    the caption's pixels are inside the element's image — so it is used
-    directly. Only captions that structural parsing left unresolved fall back to
-    the nearest-captionable heuristic below.
-    """
-
-    resolved: set = set()
+    """Respect recorded crop pairings and use layout geometry for standalone captions."""
     for idx, elem in enumerate(report):
         target = elem.get("caption_for")
-        if target is None or target not in elem_id_map:
-            continue
-        resolved.add(idx)
-        _add_edge(
-            nodes,
-            edges,
-            elem_id_map[idx],
-            elem_id_map[target],
-            "caption_of",
-            origin="structural",
-        )
-
-    page_elements: Dict[int, List[Tuple[int, dict]]] = defaultdict(list)
-    for idx, elem in enumerate(report):
-        page_elements[elem.get("page_num", 0)].append((idx, elem))
-
-    for elems in page_elements.values():
-        captions = [(i, e) for i, e in elems if e.get("name") in _CAPTION_TYPES and i not in resolved]
-        targets = [(i, e) for i, e in elems if e.get("name") in _CAPTIONABLE_TYPES]
-
-        for ci, cap in captions:
-            cap_center = _centroid(cap)
-            best_idx = None
-            best_dist = float("inf")
-            for ti, tgt in targets:
-                d = _distance(cap_center, _centroid(tgt))
-                if d < best_dist:
-                    best_dist = d
-                    best_idx = ti
-            if best_idx is not None:
+        if target in elem_id_map:
+            _add_edge(nodes, edges, elem_id_map[idx], elem_id_map[target], "caption_of", origin="structural")
+        elif elem.get("name") in _CAPTION_TYPES:
+            target = caption_target(elem, report)
+            if target is not None:
                 _add_edge(
                     nodes,
                     edges,
-                    elem_id_map[ci],
-                    elem_id_map[best_idx],
+                    elem_id_map[idx],
+                    elem_id_map[target],
                     "caption_of",
                     origin="proximity",
-                    distance=round(best_dist, 2),
+                    distance=round(_distance(_centroid(elem), _centroid(report[target])), 2),
                 )
 
 
@@ -413,7 +379,7 @@ def _caption_numbers(report: List[dict]) -> dict[int, set[int]]:
             continue
         target = elem.get("caption_for")
         if target is None:
-            target = _nearest_captionable(report, idx)
+            target = caption_target(elem, report)
         if target is not None and 0 <= target < len(report):
             if _ELEM_TYPE_TO_CATEGORY.get(report[target].get("name")) == _ELEM_TYPE_TO_CATEGORY[elem["name"]]:
                 numbers[target].update(labels(elem))
@@ -422,24 +388,6 @@ def _caption_numbers(report: List[dict]) -> dict[int, set[int]]:
         if elem.get("name") in _CAPTIONABLE_TYPES and not numbers[idx]:
             numbers[idx] = labels(elem)
     return numbers
-
-
-def _nearest_captionable(report: List[dict], caption_idx: int) -> Optional[int]:
-    """Index of the closest captionable element on the caption's page, if any."""
-    caption = report[caption_idx]
-    page = caption.get("page_num", 0)
-    center = _centroid(caption)
-
-    best_idx: Optional[int] = None
-    best_dist = float("inf")
-    for idx, elem in enumerate(report):
-        if elem.get("page_num", 0) != page or elem.get("name") not in _CAPTIONABLE_TYPES:
-            continue
-        d = _distance(center, _centroid(elem))
-        if d < best_dist:
-            best_dist = d
-            best_idx = idx
-    return best_idx
 
 
 def _build_text_reference_edges(
