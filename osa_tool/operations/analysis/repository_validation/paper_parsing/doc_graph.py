@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-import re
 from collections import defaultdict
 from typing import Dict, List, Optional, Tuple
 
@@ -27,13 +26,6 @@ from osa_tool.operations.analysis.repository_validation.paper_parsing.graph_patt
     _REF_PATTERNS,
     _SECTION_MEMBER_TYPES,
 )
-
-
-def _extract_reference_number_from_caption(caption_text: str) -> Optional[int]:
-    """Try to pull a number out of a caption string, e.g.
-    'Figure 3: Comparison of …' → 3."""
-    m = re.search(r"(\d+)", caption_text or "")
-    return int(m.group(1)) if m else None
 
 
 def build_document_graph(
@@ -403,42 +395,33 @@ def _build_section_grouping_edges(
 # text-reference edges (regex)
 
 
-def _collect_caption_texts(report: List[dict]) -> Dict[int, str]:
-    """Map each captionable element index to the caption text describing it.
+def _caption_numbers(report: List[dict]) -> dict[int, set[int]]:
+    """Prefer separate caption labels, then OCR text, then the VLM description."""
+    patterns = dict(_REF_PATTERNS)
 
-    Where the number actually lives depends on what structural parsing did.
-    When ``LayoutExtractor`` folds a caption into its figure's crop, the caption
-    element is left empty and it is the *figure's* own VLM output that contains
-    "Figure 3: …" — so the element's own text is the primary source. A separate
-    caption element that survived with text of its own is used as well, since it
-    is the more precise signal when present.
+    def labels(elem: dict) -> set[int]:
+        pattern = patterns[_ELEM_TYPE_TO_CATEGORY[elem["name"]]]
+        for field in ("text", "description"):
+            numbers = {int(match[1]) for match in pattern.finditer(elem.get(field) or "")}
+            if numbers:
+                return numbers
+        return set()
 
-    Reading the number only from caption elements, as this used to, silently
-    yielded nothing for every folded caption and pushed all resolution onto
-    positional counting.
-    """
-    caption_texts: Dict[int, str] = {}
-
-    for idx, elem in enumerate(report):
-        if elem.get("name") not in _CAPTIONABLE_TYPES:
-            continue
-        own_text = (elem.get("text") or "") + " " + (elem.get("description") or "")
-        if own_text.strip():
-            caption_texts[idx] = own_text
-
+    numbers = defaultdict(set)
     for idx, elem in enumerate(report):
         if elem.get("name") not in _CAPTION_TYPES:
             continue
         target = elem.get("caption_for")
         if target is None:
             target = _nearest_captionable(report, idx)
-        if target is None:
-            continue
-        cap_text = (elem.get("text") or "") or (elem.get("description") or "")
-        if cap_text.strip():
-            caption_texts[target] = cap_text
+        if target is not None and 0 <= target < len(report):
+            if _ELEM_TYPE_TO_CATEGORY.get(report[target].get("name")) == _ELEM_TYPE_TO_CATEGORY[elem["name"]]:
+                numbers[target].update(labels(elem))
 
-    return caption_texts
+    for idx, elem in enumerate(report):
+        if elem.get("name") in _CAPTIONABLE_TYPES and not numbers[idx]:
+            numbers[idx] = labels(elem)
+    return numbers
 
 
 def _nearest_captionable(report: List[dict], caption_idx: int) -> Optional[int]:
@@ -466,38 +449,15 @@ def _build_text_reference_edges(
     edges: List[dict],
     order_ranks: Dict[int, int],
 ) -> None:
-    """Scan every ``plain text`` element's ``text`` field for patterns like
-    "Fig. 1", "Table 2", etc.  When a match is found, link the paragraph
-    to the *N*-th figure / table / formula in the document (counting in
-    reading order).
-
-    Numbering is 1-based and document-global (e.g., "Figure 3" is the 3rd
-    figure encountered across all pages).  A declared number found in the
-    caption wins; otherwise we fall back to positional counting.
-    """
-
-    # --- build lookup: category → ordinal → element index ----------------
-    category_by_number: Dict[str, Dict[int, int]] = defaultdict(dict)
+    """Resolve explicit labels first. Only unlabelled targets allow positional fallback."""
+    by_number = defaultdict(list)
     category_positional: Dict[str, List[int]] = defaultdict(list)
-
-    caption_texts = _collect_caption_texts(report)
-
-    # order captionable elements and assign numbers
-    all_captionables = [(idx, elem) for idx, elem in enumerate(report) if elem.get("name") in _CAPTIONABLE_TYPES]
-    all_captionables.sort(key=lambda t: order_ranks[t[0]])
-
-    positional_counter: Dict[str, int] = defaultdict(int)
-    for idx, elem in all_captionables:
-        cat = _ELEM_TYPE_TO_CATEGORY.get(elem.get("name", ""), "")
-        if not cat:
-            continue
-        positional_counter[cat] += 1
-        category_positional[cat].append(idx)
-
-        cap_text = caption_texts.get(idx, "")
-        num = _extract_reference_number_from_caption(cap_text)
-        if num is not None:
-            category_by_number[cat][num] = idx
+    numbers = _caption_numbers(report)
+    for idx in sorted(numbers, key=order_ranks.__getitem__):
+        category = _ELEM_TYPE_TO_CATEGORY[report[idx]["name"]]
+        category_positional[category].append(idx)
+        for number in numbers[idx]:
+            by_number[category, number].append(idx)
 
     already_linked: set = set()
 
@@ -512,10 +472,15 @@ def _build_text_reference_edges(
             for match in pattern.finditer(text):
                 ref_num = int(match.group(1))
                 target_idx: Optional[int] = None
-                if ref_num in category_by_number.get(ref_cat, {}):
-                    target_idx = category_by_number[ref_cat][ref_num]
-                elif 1 <= ref_num <= len(category_positional.get(ref_cat, [])):
-                    target_idx = category_positional[ref_cat][ref_num - 1]
+                matches = by_number.get((ref_cat, ref_num))
+                if matches:
+                    # Duplicate labels and crops containing multiple figures are ambiguous.
+                    if len(matches) == 1 and len(numbers[matches[0]]) == 1:
+                        target_idx = matches[0]
+                elif 1 <= ref_num <= len(category_positional[ref_cat]):
+                    candidate = category_positional[ref_cat][ref_num - 1]
+                    if not numbers[candidate]:
+                        target_idx = candidate
 
                 if target_idx is not None:
                     pair = (idx, target_idx)

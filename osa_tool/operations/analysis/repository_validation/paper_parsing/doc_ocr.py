@@ -9,12 +9,25 @@ import numpy as np
 import asyncio
 from typing import List, Optional
 
-from openai import OpenAI, AsyncOpenAI
+from openai import APIConnectionError, APIStatusError, AsyncOpenAI, OpenAI
 from tqdm import tqdm
 
 from osa_tool.utils.logger import logger
 
 from osa_tool.operations.analysis.repository_validation.paper_parsing import paper_utils
+
+
+MAX_RETRY_DELAY = 30.0
+
+
+class _EmptyResponse(ValueError):
+    """The endpoint returned no content for an otherwise valid request."""
+
+
+def _is_retryable(error: Exception) -> bool:
+    if isinstance(error, APIStatusError):
+        return error.status_code in {408, 409, 429} or 500 <= error.status_code < 600
+    return isinstance(error, (APIConnectionError, ConnectionError, TimeoutError, _EmptyResponse))
 
 
 class ImageDescription:
@@ -264,7 +277,7 @@ class ImageDescription:
 
         messages = self._build_messages(cropped_img_byte, sys_prompt, context_img_byte)
 
-        last_error: Exception | None = None
+        backoff = self.retry_delay
         for attempt in range(self.max_retries + 1):
             try:
                 response = await self.model.chat.completions.create(
@@ -276,8 +289,8 @@ class ImageDescription:
                 )
                 choice = response.choices[0]
                 output_text = choice.message.content
-                if not output_text:
-                    raise ValueError(
+                if not output_text or not output_text.strip():
+                    raise _EmptyResponse(
                         f"Empty LLM content for bbox_idx={bbox_idx}; " f"finish_reason={choice.finish_reason!r}"
                     )
                 if attempt:
@@ -286,14 +299,12 @@ class ImageDescription:
             except asyncio.CancelledError:
                 raise
             except Exception as error:
-                last_error = error
-                if attempt >= self.max_retries:
-                    break
-                # Exponential backoff with jitter: elements are described in
-                # parallel, so a shared cause (a rate limit, a stalled loop)
-                # fails many of them at once and a fixed delay would march the
-                # whole wave back into the same wall together.
-                delay = self.retry_delay * (2**attempt) * (0.5 + random.random())
+                if attempt >= self.max_retries or not _is_retryable(error):
+                    logger.error("VLM failed for bbox_idx %s after %s attempt(s): %s", bbox_idx, attempt + 1, error)
+                    raise
+                # Bound both the jittered sleep and the next exponential step.
+                delay = min(MAX_RETRY_DELAY, backoff * (0.5 + random.random()))
+                backoff = min(MAX_RETRY_DELAY, backoff * 2)
                 logger.warning(
                     "Async API call failed for bbox_idx %s (attempt %s/%s): %s; retrying in %.1fs",
                     bbox_idx,
@@ -303,14 +314,6 @@ class ImageDescription:
                     delay,
                 )
                 await asyncio.sleep(delay)
-
-        logger.error(
-            "Async API call failed for bbox_idx %s after %s attempt(s): %s",
-            bbox_idx,
-            self.max_retries + 1,
-            last_error,
-        )
-        raise last_error
 
     async def batch_inference_async(
         self,

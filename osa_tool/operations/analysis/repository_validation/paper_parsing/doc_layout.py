@@ -251,13 +251,10 @@ class LayoutExtractor:
     def _concatenate_parts(self) -> list:
         """Merge related layout parts detected across the pages.
 
-        Runs, in order:
-          1. caption/figure(table) pairing and vertical concatenation of their
-             crops (:meth:`_find_closest_bboxes` + :meth:`_merge_related_bboxes`),
-          2. merging of vertically adjacent paragraphs / titles
-             (:meth:`_merge_adjacent_plain_texts`),
-          3. attaching captions that sit around figures / tables / formulas
-             (:meth:`_detect_captions_around_figures`).
+        Pair detector-labelled captions with their targets and concatenate
+        their crops, then merge adjacent text fragments of the same kind.
+        Before OCR, proximity alone cannot distinguish a short paragraph or
+        heading from a caption. Keep both available for separate description.
 
         Must run after per-element ``image_bytes`` have been encoded, since the
         merge steps concatenate those crops. Mutates and returns ``bbox_json``.
@@ -270,7 +267,6 @@ class LayoutExtractor:
         self._find_closest_bboxes()
         self._merge_related_bboxes()
         self._merge_adjacent_plain_texts(distance_ratio=0.25, abs_gap_px=18)
-        self._detect_captions_around_figures(distance_ratio=0.1)
         self._reindex_elements()
         return self.bbox_json
 
@@ -664,132 +660,3 @@ class LayoutExtractor:
 
         self.bbox_json = [entry for k, entry in enumerate(self.bbox_json) if k not in removed]
         logger.debug(f"_merge_adjacent_plain_texts: removed {len(removed)}, total {len(self.bbox_json)}")
-
-    def _detect_captions_around_figures(
-        self,
-        bboxes: list = None,
-        distance_ratio: float = 0.1,
-        caption_height_ratio: float = 0.5,
-    ):
-        """Attach captions sitting around a figure / table / formula to it.
-
-        The element's box grows to cover its captions and its crop is re-cut from
-        the page so the VLM sees the pair as a unit; the caption elements are
-        then marked ``ignore`` and linked back with :meth:`_record_caption_link`.
-
-        Args:
-            distance_ratio: How far around the element to look for captions, as a
-                fraction of its longest side.
-            caption_height_ratio: A ``plain text`` / ``title`` neighbour is only
-                reclassified as a caption when it is no taller than this fraction
-                of the element. Without the guard, a formula sitting next to a
-                column of body text absorbs the whole column and that text is
-                dropped from the document. Neighbours the detector already
-                classified as captions are attached regardless of size.
-        """
-        if bboxes is None:
-            bboxes = self.bbox_json
-
-        caption_for = {
-            "figure": "figure_caption",
-            "table": "table_caption",
-            "isolate_formula": "formula_caption",
-        }
-        elements = [
-            (i, b) for i, b in enumerate(bboxes) if (not b.get("ignore", False)) and b["name"] in caption_for.keys()
-        ]
-        caption_candidates = [
-            (i, b)
-            for i, b in enumerate(bboxes)
-            if (not b.get("ignore", False))
-            and b["name"]
-            in (
-                "plain text",
-                "title",
-                "figure_caption",
-                "table_caption",
-                "formula_caption",
-            )
-        ]
-
-        def try_get_page_image(page_num):
-            """Raster the element's box was measured against.
-
-            Same source :meth:`encode_image` crops from, so the widened box and
-            the re-cut crop stay in register. This used to look for
-            ``page_images`` / ``page_rasters``, which the class never sets, so it
-            always returned ``None`` and the crop was never actually widened —
-            the absorbed caption was dropped from the text *and* missing from
-            the image the VLM saw.
-            """
-            if self.doc_path.lower().endswith(".pdf"):
-                return self.pages[page_num] if page_num < len(self.pages) else None
-            return cv2.imread(self.doc_path)
-
-        for elem_idx, elem in elements:
-            page = elem.get("page_num", 0)
-            elem_box = elem["box"]
-            w = elem_box["x2"] - elem_box["x1"]
-            h = elem_box["y2"] - elem_box["y1"]
-            expand = max(w, h) * distance_ratio
-            exp = {
-                "x1": elem_box["x1"] - expand,
-                "y1": elem_box["y1"] - expand,
-                "x2": elem_box["x2"] + expand,
-                "y2": elem_box["y2"] + expand,
-            }
-
-            nearby = []
-            for cand_idx, cand in caption_candidates:
-                if cand_idx == elem_idx or cand.get("page_num", 0) != page:
-                    continue
-                c = cand["box"]
-                if c["x2"] < exp["x1"] or c["x1"] > exp["x2"] or c["y2"] < exp["y1"] or c["y1"] > exp["y2"]:
-                    continue
-                # Body text merely adjacent to a formula is not its caption; only
-                # a short strip qualifies for reclassification.
-                if cand["name"] in ("plain text", "title") and (c["y2"] - c["y1"]) > caption_height_ratio * h:
-                    continue
-                nearby.append((cand_idx, cand))
-
-            if not nearby:
-                continue
-
-            all_x1 = [elem_box["x1"]] + [c[1]["box"]["x1"] for c in nearby]
-            all_y1 = [elem_box["y1"]] + [c[1]["box"]["y1"] for c in nearby]
-            all_x2 = [elem_box["x2"]] + [c[1]["box"]["x2"] for c in nearby]
-            all_y2 = [elem_box["y2"]] + [c[1]["box"]["y2"] for c in nearby]
-            merged_coords = {
-                "x1": min(all_x1),
-                "y1": min(all_y1),
-                "x2": max(all_x2),
-                "y2": max(all_y2),
-            }
-
-            page_img = try_get_page_image(page)
-            if page_img is not None and isinstance(page_img, (np.ndarray,)):
-                h_img, w_img = page_img.shape[:2]
-                mx1 = int(max(0, merged_coords["x1"]))
-                my1 = int(max(0, merged_coords["y1"]))
-                mx2 = int(min(w_img, merged_coords["x2"]))
-                my2 = int(min(h_img, merged_coords["y2"]))
-                if mx2 > mx1 and my2 > my1:
-                    crop = page_img[my1:my2, mx1:mx2].copy()
-                    try:
-                        self.bbox_json[elem_idx]["image_bytes"] = paper_utils.encode_bbox(crop)
-                    except Exception:
-                        pass
-
-            self.bbox_json[elem_idx]["box"] = merged_coords
-            self.bbox_json[elem_idx]["centroid"] = (
-                (merged_coords["x1"] + merged_coords["x2"]) / 2,
-                (merged_coords["y1"] + merged_coords["y2"]) / 2,
-            )
-
-            for cand_idx, _ in nearby:
-                if cand_idx != elem_idx:
-                    # rename if needed
-                    if self.bbox_json[cand_idx]["name"] in ("plain text", "title"):
-                        self.bbox_json[cand_idx]["name"] = caption_for.get(elem["name"], "figure_caption")
-                    self.bbox_json[cand_idx]["ignore"] = True
-                    self._record_caption_link(self.bbox_json[cand_idx], self.bbox_json[elem_idx])

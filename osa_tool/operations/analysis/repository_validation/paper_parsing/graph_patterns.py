@@ -8,7 +8,7 @@ _REF_PATTERNS: List[Tuple[str, re.Pattern]] = [
     (
         "figure",
         re.compile(
-            r"(?:fig(?:ure)?|рис(?:ун(?:ок|ке|ка))?)\s*\.?\s*(\d+)",
+            r"\b(?:fig(?:ure)?|рис(?:ун(?:ок|ке|ка))?)\s*\.?\s*(\d+)",
             re.IGNORECASE,
         ),
     ),
@@ -16,7 +16,7 @@ _REF_PATTERNS: List[Tuple[str, re.Pattern]] = [
     (
         "table",
         re.compile(
-            r"(?:tab(?:le)?|табл(?:иц[аеыу])?)\s*\.?\s*(\d+)",
+            r"\b(?:tab(?:le)?|табл(?:иц[аеыу])?)\s*\.?\s*(\d+)",
             re.IGNORECASE,
         ),
     ),
@@ -24,7 +24,7 @@ _REF_PATTERNS: List[Tuple[str, re.Pattern]] = [
     (
         "formula",
         re.compile(
-            r"(?:eq(?:uation)?|formula|формул[аеыу]?)\s*\.?\s*[(\[]?\s*(\d+)\s*[)\]]?",
+            r"\b(?:eq(?:uation)?|formula|формул[аеыу]?)\s*\.?\s*[(\[]?\s*(\d+)\s*[)\]]?",
             re.IGNORECASE,
         ),
     ),

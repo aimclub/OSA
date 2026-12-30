@@ -75,11 +75,12 @@ def main():
         from osa_tool.operations.analysis.repository_validation.paper_parsing.cli import run_paper_parsing
 
         try:
-            print(run_paper_parsing(args))
+            graph_path, exit_code = run_paper_parsing(args)
+            print(graph_path)
         except Exception as exc:
             logger.error("Paper parsing failed: %s", exc)
             return 1
-        return 0
+        return exit_code
     if getattr(args, "paper_parsing_output_dir", None):
         parser.error("--paper-parsing-output-dir requires --parse-paper or --build-paper-graph")
 

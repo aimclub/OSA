@@ -32,6 +32,16 @@ DocLayout-YOLO downloads its weights from Hugging Face Hub on the first run. Set
 repeated running headers before building the graph. To retain them, set
 `paper_parser_filter_running_headers = false`.
 
+OSA retries connection failures, timeouts, empty responses, and HTTP 408, 409, 429 and 5xx errors
+up to three times per element by default. Each backoff delay is capped at 30 seconds. Set
+`paper_parser_vlm_max_retries = 0` to disable retries.
+
+The CLI prints the graph path to stdout and the number of described/requested elements to stderr.
+Exit code 0 means complete extraction. Exit code 2 means partial extraction. OSA keeps the files
+below for inspection even when some requests failed or returned unusable JSON. If every request
+fails, parsing exits with code 1 before export. Python callers can check `result.status`
+(`complete` or `partial`), `result.described` and `result.requested`.
+
 | File | Contents |
 | --- | --- |
 | `document.md` | Reading-order text and descriptions of figures, tables, and formulas. |

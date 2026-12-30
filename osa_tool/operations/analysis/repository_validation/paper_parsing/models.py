@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PositiveInt
 
@@ -34,7 +34,7 @@ class PaperParsingOptions(StrictModel):
 
     # Retries per element. Every VLM call used to be one-shot, so a single
     # transient error cost that element its text for good.
-    vlm_max_retries: int = Field(default=15, ge=0)
+    vlm_max_retries: int = Field(default=3, ge=0)
     vlm_retry_delay: float = Field(default=2.0, ge=0.0)
     vlm_timeout: float = Field(default=120.0, gt=0.0)
 
@@ -62,3 +62,8 @@ class PaperParsingResult(StrictModel):
 
     requested: int = 0
     described: int = 0
+
+    @property
+    def status(self) -> Literal["complete", "partial"]:
+        """Total description failure raises DescriptionError before a result is built."""
+        return "partial" if self.described < self.requested else "complete"

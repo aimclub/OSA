@@ -231,7 +231,7 @@ class PaperParsingPipeline:
             report[idx]["description"] = description
             succeeded += 1
         if results and succeeded == 0:
-            raise DescriptionError("Every VLM description request failed")
+            raise DescriptionError(f"Every VLM description request failed (described 0/{len(results)} elements)")
         return succeeded
 
     @staticmethod
